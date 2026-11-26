@@ -783,26 +783,28 @@ function handleSceneChange(scene) {
     skipBtn.style.display = 'inline-flex';
   }
 
-  const isNarrator = (scene.character.toLowerCase() === 'narrator' || scene.character.toLowerCase() === 'god');
+  const characterName = scene.character || 'Narrator';
+  const subtitleHtml = scene.subtitle ? `<span class="scene-subtitle">${scene.subtitle}</span>` : '';
+  const isNarrator = (characterName.toLowerCase() === 'narrator' || characterName.toLowerCase() === 'god');
   
   if (isNarrator) {
     if (speechBubbleEl) speechBubbleEl.style.display = 'none';
     bubbleTargetObject = null;
 
     if (narrationEl) {
-      narrationEl.innerHTML = scene.text;
+      narrationEl.innerHTML = scene.text + subtitleHtml;
       narrationEl.classList.add('show');
     }
   } else {
     if (narrationEl) narrationEl.classList.remove('show');
 
     if (speechBubbleEl) {
-      speechBubbleEl.innerHTML = `<strong>${scene.character}</strong><br>${scene.text}`;
+      speechBubbleEl.innerHTML = `<strong>${characterName}</strong><br>${scene.text}${subtitleHtml}`;
       speechBubbleEl.style.display = 'block';
     }
 
     // Set bubble targets
-    const charName = scene.character.toLowerCase();
+    const charName = characterName.toLowerCase();
     if (charName === 'serpent') {
       bubbleTargetObject = window.sceneEngine.serpentHead;
     } else if (charName === 'eve') {

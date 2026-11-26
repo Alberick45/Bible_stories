@@ -27,6 +27,15 @@ An interactive, immersive 3D web-based experience illustrating the scriptural ac
 5. **Chapter 5: Genesis 11 &mdash; Tower of Babel**
    * Walk among the builders of Shinar as the monumental brick ziggurat ascends, witness the confusion of tongues, and discover the abandoned ruins scattered across the earth.
 
+6. **Chapter 6: Genesis 12 & 15 &mdash; The Call of Abram**
+   * Leave Ur and journey to Canaan under the covenant promise, then walk beneath the starry canopy as God pledges a countless seed.
+
+7. **Chapter 7: Genesis 22 &mdash; The Sacrifice of Isaac**
+   * Climb Mount Moriah with Abraham and Isaac, build the altar, and witness the angel's stay and the ram caught in the thicket.
+
+8. **Chapter 8: Genesis 28 &mdash; Jacob's Ladder**
+   * Rest at Bethel with Jacob, see the heavenly ladder and ascending/descending angels, and hear the LORD's promise over the pillow of stone.
+
 ---
 
 ## 🚀 Getting Started
@@ -47,6 +56,14 @@ An interactive, immersive 3D web-based experience illustrating the scriptural ac
    npm run dev
    ```
 4. Open the displayed local address (e.g. `http://localhost:5173`) in your browser.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+The build intentionally excludes the ~2.2 GB local FBX model library in `public/`; character models load from the Hugging Face CDN first. Only runtime movement animations (about 19 MB) are copied into `dist/`. For an offline demo that also bundles the local model fallbacks, build with `OFFLINE_ASSETS=1` (`$env:OFFLINE_ASSETS=1; npm run build` in PowerShell). This adds roughly 292 MB of fallback models.
 
 ---
 

@@ -14,7 +14,7 @@ The final image: someone opens the Timeline Hub, picks a moment in scripture, an
 
 ## Where We Are Now
 
-Five chapters are built and playable, covering the full primeval history of Genesis 1–11:
+Eight chapters are built and playable, covering Genesis 1–28:
 
 1. **Creation** (Genesis 1:1–2:7) — the Six Days rendered in 3D: light, sky, land, vegetation, celestial bodies, sea life, land animals, and the formation of Adam. Includes the interactive Sabbath Creature Discovery Quest where Adam explores the newly created Earth, finding and observing 5 creatures (Lion 🦁, Sheep 🐑, Cow 🐂, Deer 🦌, Dove 🕊️) with raycast tap/click interaction and proximity auto-discovery, transitioning into the Garden of Eden 2 seconds upon completion.
 2. **Eden & The Fall** (Genesis 2:8–3:24) — the Garden of Eden:
@@ -24,10 +24,13 @@ Five chapters are built and playable, covering the full primeval history of Gene
 3. **Cain & Abel** (Genesis 4:1–6:8) — the two altars of sacrifice, the confrontation in the fields, Abel's death, the Mark of Cain, and his exile to Nod.
 4. **Noah's Ark** (Genesis 6:13–9:13) — the Ark's construction, gathering of animals, the flood itself with real rain/water physics, and the altar at Ararat.
 5. **Tower of Babel** (Genesis 11:1–9) — the tower's construction, the confusion of language, and the silent ruins left behind.
+6. **The Call of Abram** (Genesis 12 & 15) — Abram departs for Canaan, builds an altar, and walks under the starry covenant promise.
+7. **The Sacrifice of Isaac** (Genesis 22) — Abraham and Isaac climb Mount Moriah, the altar is prepared, and the LORD provides the ram.
+8. **Jacob's Ladder** (Genesis 28) — Jacob rests at Bethel, beholds the ladder to heaven, and receives God's covenant promise.
 
 Every chapter is reachable from the Timeline Hub, has full scripture text available in-scene (tap the scripture label to open the KJV scroll), voiced dialogue and narration via distinct character voices, and free player movement (WASD + mouse look) with real collision against scene objects.
 
-**Known holes:** the Tower of Babel chapter is the most recently added and needs the most polish and testing. Beyond that, general bug-fixing and refinement passes are needed across the earlier chapters before we move forward with new content.
+**Known holes:** Jacob's Ladder (Bethel) is the most recently added chapter and needs polish/testing. Babel still needs a refinement pass. The app also needs performance/load work, Genesis 1–28 gap audits, and Ship-Ready checklist verification before adding new narrative content.
 
 ---
 
@@ -89,11 +92,11 @@ Core team is filled. We're past recruiting — this is a shipping phase now.
 
 ## What's Next
 
-**Immediate focus:** stabilize what's already built. Fix the known holes — starting with Babel, then a polish pass across all five chapters — before adding new narrative content. A working, bug-free five-chapter build is worth more right now than a sixth chapter bolted onto a shaky foundation.
+**Immediate focus:** stabilize the eight current chapters (Creation through Bethel), fix known defects, complete Genesis 1–28 gap audit, and improve performance/loading before adding new narrative content.
 
-**After that:** continue the narrative forward — the next natural arc moves from primeval history into the patriarchal narratives (Abraham onward).
+**After that (planning only, pending approval):** produce Genesis 29–50 and Exodus 1–40 beat lists, then build in batches of 3–4 chapters. Do not write new Genesis/Exodus scenes before the beat lists are reviewed.
 
-**Milestone target:** a fully stable, polished build of all five current chapters (Creation through Tower of Babel) by **August 31, 2026**. This is a working target, not fixed in stone — but it gives us something concrete to aim for as a team.
+**Stopping point for this pass:** build/dist pruning and first Part 1 fixes were applied (Adam voice, cache-key overflow/version, TTS cache prune, bogus Eve line removal, Genesis typos, Babel subtitle rendering, cainabel altar goal tag, Bethel Problems fixes). Remaining work includes the unresolved VS Code SceneData diagnostic, performance code-splitting/manualChunks/real loading progress/adaptive quality, environment/Tree of Knowledge upgrades, Genesis 1–28 gap audit, Genesis 29–50 and Exodus beat lists, Ship-Ready checklist table, and before/after performance measurements.
 
 ---
 

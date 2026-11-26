@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import gsap from 'gsap';
 import { CharacterModel } from './src/models/CharacterModel.js';
 
 export class BethelScene {
@@ -22,6 +21,7 @@ export class BethelScene {
     this.lastMouseX = 0;
     this.lastMouseY = 0;
     this.keys = {};
+    this.joystickVector = new THREE.Vector2(0, 0);
 
     this.init();
   }
@@ -292,7 +292,7 @@ export class BethelScene {
     this.jacob.lookAt(0, startY, 0);
     this.scene.add(this.jacob);
     this.player = this.jacob;
-    this.characterLoaded = true;
+    this.characterLoaded = false;
   }
 
   setupControls() {
@@ -310,7 +310,7 @@ export class BethelScene {
 
     // Mouse look drag
     this.onMouseDown = (e) => {
-      if (e.target.closest('#hud-panel, #hub-panel, #scroll-panel, #action-bar, #joystick-zone')) return;
+      if (e.target instanceof Element && e.target.closest('#hud-panel, #hub-panel, #scroll-panel, #action-bar, #joystick-zone')) return;
       this.isDragging = true;
       this.lastMouseX = e.clientX;
       this.lastMouseY = e.clientY;
@@ -332,19 +332,13 @@ export class BethelScene {
     window.addEventListener('mousemove', this.onMouseMove);
     window.addEventListener('mouseup', this.onMouseUp);
 
-    this.onResize = () => {
-      this.width = window.innerWidth;
-      this.height = window.innerHeight;
-      this.camera.aspect = this.width / this.height;
-      this.camera.updateProjectionMatrix();
-      this.renderer.setSize(this.width, this.height);
-    };
+    this.onResize = () => this.onWindowResize();
     window.addEventListener('resize', this.onResize);
   }
 
   setupZoomEvents() {
     this.onWheel = (e) => {
-      if (e.target.closest('#scroll-panel, #hub-panel')) return;
+      if (e.target instanceof Element && e.target.closest('#scroll-panel, #hub-panel')) return;
       e.preventDefault();
       const zoomDelta = e.deltaY * -0.0015;
       this.setZoom(this.zoomLevel + zoomDelta);
@@ -385,9 +379,18 @@ export class BethelScene {
     this.camera.fov = targetFov;
     this.camera.updateProjectionMatrix();
 
-    if (window.updateZoomUI) {
-      window.updateZoomUI(this.zoomLevel);
+    const windowWithZoom = /** @type {Window & { updateZoomUI?: (level: number) => void }} */ (window);
+    if (typeof windowWithZoom.updateZoomUI === 'function') {
+      windowWithZoom.updateZoomUI(this.zoomLevel);
     }
+  }
+
+  onWindowResize() {
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    this.camera.aspect = this.width / this.height;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(this.width, this.height);
   }
 
   update(elapsed, dt) {
@@ -395,6 +398,9 @@ export class BethelScene {
 
     if (this.jacobCharacter) {
       this.jacobCharacter.update(delta, elapsed);
+      if (!this.characterLoaded && this.jacobCharacter.isLoaded) {
+        this.characterLoaded = true;
+      }
     }
 
     // Portal rotation and heavenly glow pulsation
@@ -443,9 +449,9 @@ export class BethelScene {
       if (this.keys['a'] || this.keys['arrowleft']) moveX -= 1;
       if (this.keys['d'] || this.keys['arrowright']) moveX += 1;
 
-      if (window.joystickVector && (window.joystickVector.x !== 0 || window.joystickVector.y !== 0)) {
-        moveX = window.joystickVector.x;
-        moveZ = -window.joystickVector.y;
+      if (this.joystickVector.x !== 0 || this.joystickVector.y !== 0) {
+        moveX = this.joystickVector.x;
+        moveZ = -this.joystickVector.y;
       }
 
       const len = Math.hypot(moveX, moveZ);

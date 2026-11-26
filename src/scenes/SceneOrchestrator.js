@@ -108,10 +108,20 @@ export class SceneOrchestrator {
   async hydrateCacheStatus() {
     try {
       const keys = await TTSCache.getAllKeys();
+      const keySet = new Set(keys);
+      const validKeys = [];
+
       for (const scene of this.scenes.values()) {
-        if (scene.type === 'narrative' && keys.includes(scene.cacheKey)) {
+        if (scene.type !== 'narrative') continue;
+        validKeys.push(scene.cacheKey);
+        if (keySet.has(scene.cacheKey)) {
           scene.status = 'ready';
         }
+      }
+
+      const pruned = await TTSCache.prune(validKeys);
+      if (pruned > 0) {
+        console.log(`[Orchestrator] Pruned ${pruned} stale cached voice clip(s).`);
       }
     } catch (e) {
       console.warn('[Orchestrator] Failed to hydrate cache status:', e);

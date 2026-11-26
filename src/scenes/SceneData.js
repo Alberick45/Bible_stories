@@ -1,6 +1,7 @@
 export const CHARACTER_CONFIG = {
   narrator: { voice: 'af_heart', speed: 0.95 },
   god: { voice: 'am_echo', speed: 0.82 },
+  adam: { voice: 'am_adam', speed: 0.90 },
   eve: { voice: 'af_bella', speed: 0.95 },
   serpent: { voice: 'am_michael', speed: 0.78 },
   cain: { voice: 'am_michael', speed: 0.92 },
@@ -16,12 +17,12 @@ export const CHARACTER_CONFIG = {
   jacob: { voice: 'am_michael', speed: 0.92 }
 };
 
-export function makeCacheKey(text, voice, modelVersion = 'kokoro-q4-v1') {
+export function makeCacheKey(text, voice, modelVersion = 'kokoro-q4-v2') {
   const str = `${text}::${voice}::${modelVersion}`;
   let hash = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) {
     hash ^= str.charCodeAt(i);
-    hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+    hash = Math.imul(hash, 0x01000193);
   }
   return (hash >>> 0).toString(16);
 }
@@ -73,7 +74,6 @@ const rawScenes = [
   { chapterId: 'eden', type: 'narrative', text: 'Ye shall not surely die: For God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil.', character: 'Serpent' },
   { chapterId: 'eden', type: 'narrative', text: 'And when the woman saw that the tree was good for food, and that it was pleasant to the eyes...', character: 'Narrator' },
   { chapterId: 'eden', type: 'narrative', text: '...she took of the fruit thereof, and did eat...', character: 'Narrator' },
-  { chapterId: 'eden', type: 'narrative', text: 'Eat of it, and thine eyes shall be opened.', character: 'Eve' },
   { chapterId: 'eden', type: 'narrative', text: '...and gave also unto her husband with her; and he did eat.', character: 'Narrator' },
   { chapterId: 'eden', type: 'narrative', text: 'And the eyes of them both were opened, and they knew that they were naked.', character: 'Narrator' },
   { chapterId: 'eden', type: 'narrative', text: 'And they heard the voice of the LORD God walking in the garden in the cool of the day.', character: 'Narrator' },
@@ -86,7 +86,7 @@ const rawScenes = [
   { chapterId: 'eden', type: 'narrative', text: 'The serpent beguiled me, and I did eat.', character: 'Eve' },
   { chapterId: 'eden', type: 'narrative', text: 'And the LORD God said unto the serpent, "Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life..."', character: 'God' },
   { chapterId: 'eden', type: 'narrative', text: 'Unto the woman he said, "I will greatly multiply thy sorrow and thy conception; in sorrow thou shalt bring forth children..."', character: 'God' },
-  { chapterId: 'eden', type: 'narrative', text: 'And unto Adam he said, "Because thou has hearkened unto the voice of thy wife, and has eaten of the tree... cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life..."', character: 'God' },
+  { chapterId: 'eden', type: 'narrative', text: 'And unto Adam he said, "Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree... cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life..."', character: 'God' },
   { chapterId: 'eden', type: 'narrative', text: 'Therefore the LORD God sent him forth from the garden of Eden, to till the ground from whence he was taken.', character: 'Narrator' },
   { chapterId: 'eden', type: 'narrative', text: 'So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.', character: 'Narrator' },
 
@@ -99,7 +99,7 @@ const rawScenes = [
   { chapterId: 'cainabel', type: 'narrative', text: 'And Abel was a keeper of sheep, but Cain was a tiller of the ground.', character: 'Narrator' },
   { chapterId: 'cainabel', type: 'narrative', text: 'And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the LORD.', character: 'Narrator' },
   { chapterId: 'cainabel', type: 'narrative', text: 'And Abel, he also brought of the firstlings of his flock and of the fat thereof.', character: 'Narrator' },
-  { chapterId: 'cainabel', type: 'interactive', target: 'altar', instruction: 'Walk to the central Altar of Stones to present your offering.' },
+  { chapterId: 'cainabel', type: 'interactive', target: 'altar', instruction: '<span class="goal-tag">🎯 GOAL</span> Walk to the central Altar of Stones to present your offering.' },
   { chapterId: 'cainabel', type: 'narrative', text: 'And the LORD had respect unto Abel and to his offering...', character: 'Narrator' },
   { chapterId: 'cainabel', type: 'narrative', text: 'But unto Cain and to his offering he had not respect.', character: 'Narrator' },
   { chapterId: 'cainabel', type: 'narrative', text: 'And Cain was very wroth, and his countenance fell.', character: 'Narrator' },
@@ -158,9 +158,9 @@ const rawScenes = [
   { chapterId: 'babel', type: 'narrative', text: 'And they said, "...and let us make us a name, lest we be scattered abroad upon the face of the whole earth."', character: 'Narrator' },
   { chapterId: 'babel', type: 'narrative', text: 'And the LORD came down to see the city and the tower, which the children of men builded.', character: 'Narrator' },
   { chapterId: 'babel', type: 'narrative', text: '"Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do. Go to, let us go down, and there confound their language, that they may not understand one another\'s speech."', character: 'God' },
-  { chapterId: 'babel', type: 'narrative', text: 'Δόξα τῷ Θεῷ! (Wait, what did you say?)', character: 'Worker' },
-  { chapterId: 'babel', type: 'narrative', text: 'Quid agis? (I cannot understand you!)', character: 'Worker' },
-  { chapterId: 'babel', type: 'narrative', text: 'Baga bo pi do! (What is this gibberish?!)', character: 'Worker' },
+  { chapterId: 'babel', type: 'narrative', text: 'Δόξα τῷ Θεῷ!', subtitle: 'Wait, what did you say?', character: 'Worker' },
+  { chapterId: 'babel', type: 'narrative', text: 'Quid agis?', subtitle: 'I cannot understand you!', character: 'Worker' },
+  { chapterId: 'babel', type: 'narrative', text: 'Baga bo pi do!', subtitle: 'What is this gibberish?!', character: 'Worker' },
   { chapterId: 'babel', type: 'narrative', text: 'And there the LORD did confound the language of all the earth...', character: 'Narrator' },
   { chapterId: 'babel', type: 'narrative', text: 'So the LORD scattered them abroad from thence upon the face of all the earth: and they left off to build the city.', character: 'Narrator' },
   { chapterId: 'babel', type: 'interactive', target: 'ruins', instruction: '<span class="goal-tag">🎯 GOAL</span> Walk among the builders of Shinar at the foundation of the Tower (<span id="babel-count">0</span>/3). Approach 3 builders to hear their confounded tongues.' },
@@ -192,7 +192,7 @@ const rawScenes = [
   { chapterId: 'moriah', type: 'interactive', target: 'altar', instruction: '<span class="goal-tag">🎯 GOAL</span> Approach the altar on the heights of Mount Moriah to behold the ram provided by the LORD.' },
 
   // ==========================================
-  // JACOB\'S LADDER AT BETHEL (GENESIS 28)
+  // JACOB'S LADDER AT BETHEL (GENESIS 28)
   // ==========================================
   { chapterId: 'bethel', type: 'narrative', text: 'And Jacob went out from Beersheba, and went toward Haran.', character: 'Narrator' },
   { chapterId: 'bethel', type: 'narrative', text: 'And he lighted upon a certain place, and tarried there all night, because the sun was set; and he took of the stones of that place, and put them for his pillows, and lay down in that place to sleep.', character: 'Narrator' },
@@ -205,7 +205,7 @@ const rawScenes = [
 export const scenes = rawScenes.map((s, idx) => {
   const id = idx + 1;
   if (s.type === 'narrative') {
-    const charName = s.character.toLowerCase();
+    const charName = (s.character || 'Narrator').toLowerCase();
     const config = CHARACTER_CONFIG[charName] || CHARACTER_CONFIG.narrator;
     const cacheKey = makeCacheKey(s.text, config.voice);
     return {

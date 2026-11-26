@@ -688,6 +688,15 @@ canvas {
   width: 0;
 }
 
+.scene-subtitle {
+  display: block;
+  margin-top: 6px;
+  color: var(--color-gold);
+  font-size: 0.85em;
+  font-style: italic;
+  line-height: 1.35;
+}
+
 /* --- Cinematic Book Cover & Loading Sequence Styling --- */
 
 #book-container {
