@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
+import { createSeededRandom } from '../../utils/seededRandom.js';
+import { placeQuestCreatures } from '../../utils/questPlacement.js';
+import { isDebugMode, updateDebugOverlay, createColliderDebugGroup, createCreatureDebugMarkers } from '../../utils/debug.js';
 
 export class CreationScene {
   constructor(container) {
@@ -12,19 +16,28 @@ export class CreationScene {
     this.movementEnabled = false;
     this.keys = {};
     this.joystickVector = new THREE.Vector2(0, 0);
-    
+
     // Third person camera follow variables
-    this.yaw = Math.PI; // Camera horizontal rotation
-    this.pitch = 0.22; // Elevated camera angle looking down/forward
+    this.yaw = Math.PI;
+    this.pitch = 0.22;
     this.targetYaw = Math.PI;
     this.targetPitch = 0.22;
-    
-    // Camera mode ('thirdPerson' or 'firstPerson')
     this.cameraMode = 'thirdPerson';
-    
     this.isDragging = false;
     this.lastMouseX = 0;
     this.lastMouseY = 0;
+
+    this.debugMode = isDebugMode();
+    this.colliders = new SpatialHash2D(8);
+    this.collisionQuery = [];
+    this.debugColliderGroup = null;
+    this.debugCreatureGroup = null;
+    this._camObstacles = [];
+    this._fpsAccum = 0;
+    this._fpsFrames = 0;
+    this._fps = 0;
+    this.questHintShown = false;
+    this.questStartTime = 0;
     
     this.init();
   }
@@ -533,25 +546,42 @@ export class CreationScene {
     this.animalGroup = new THREE.Group();
     this.animalGroup.visible = false;
     
-    // 5 interactable goal creatures placed across the landscape around Adam at (0, 4)
-    const goalFauna = [
-      { index: 0, name: 'Lion', icon: '🦁', x: -11, z: 0 },
-      { index: 7, name: 'Sheep', icon: '🐑', x: 9, z: 12 },
-      { index: 9, name: 'Cow', icon: '🐂', x: -8, z: 14 },
-      { index: 10, name: 'Deer', icon: '🦌', x: 12, z: -4 },
-      { index: 48, name: 'Dove', icon: '🕊️', x: 0, z: 13 }
+    this.buildWorldColliders();
+    // 5 interactable goal creatures: seeded, spread, occluded from spawn, reachable
+    this.questSpecs = [
+      { index: 0, name: 'Lion', icon: '🦁' },
+      { index: 7, name: 'Sheep', icon: '🐑' },
+      { index: 9, name: 'Cow', icon: '🐂' },
+      { index: 10, name: 'Deer', icon: '🦌' },
+      { index: 48, name: 'Dove', icon: '🕊️' }
     ];
+    this.questPositions = placeQuestCreatures({
+      seed: 'creation-find-animals-v1',
+      count: this.questSpecs.length,
+      center: { x: 0, z: 4 },
+      spawn: { x: 0, y: this.getTerrainHeight(0, 4), z: 4 },
+      minDist: 30, maxDist: 85, minSeparation: 32,
+      getTerrainHeight: (x, z) => this.getTerrainHeight(x, z),
+      colliders: this.colliders,
+      scene: this.scene,
+      avoidCenterRadius: 14
+    });
 
-    goalFauna.forEach((spec) => {
-      const animal = this.createProceduralFauna(spec.index, spec.x, spec.z);
+    this.questSpecs.forEach((spec, i) => {
+      const p = this.questPositions[i] || { x: spec.x || 20 + i * 10, z: spec.z || 20 };
+      const animal = this.createProceduralFauna(spec.index, p.x, p.z);
       animal.name = spec.name;
       animal.userData.isInteractable = true;
       animal.userData.name = spec.name;
       animal.userData.icon = spec.icon;
       animal.userData.found = false;
       animal.userData.speed = 0.12;
-      animal.lookAt(0, this.getTerrainHeight(spec.x, spec.z), 4);
+      animal.userData.questIndex = i;
+      animal.userData.cuePlayed = false;
+      animal.lookAt(0, this.getTerrainHeight(p.x, p.z), 4);
       this.attachBeacon(animal, spec.index === 48);
+      // Hide initially - reveal cue at 12-15m, full visibility only after found/cue
+      animal.visible = false;
       this.animalGroup.add(animal);
     });
 
@@ -649,6 +679,64 @@ export class CreationScene {
            Math.cos(x * 0.1) * Math.sin(z * 0.08) * 0.5;
   }
 
+
+  buildWorldColliders() {
+    this.colliders.clear();
+    // Trees from procedural foliage group
+    if (this.foliageGroup) {
+      this.foliageGroup.children.forEach(obj => {
+        const pos = new THREE.Vector3();
+        obj.getWorldPosition(pos);
+        const r = (obj.userData.type === 'tree' ? 0.9 : (obj.userData.type === 'rock' ? 0.7 : 0.35)) * (obj.scale?.x || 1);
+        if (obj.userData.type === 'tree' || obj.userData.type === 'rock') this.colliders.insert(pos.x, pos.z, r, obj);
+      });
+    }
+    // Organic trees group (instanced) - approximate by stored positions if available
+    if (this.organicTrees && this.organicTrees.positions) {
+      this.organicTrees.positions.forEach(p => this.colliders.insert(p.x, p.z, p.r || 0.9, this.organicTrees));
+    }
+    // Rocks/static props - any mesh named rock
+    this.scene.traverse(obj => {
+      if (obj.userData && obj.userData.colliderRadius) {
+        const pos = new THREE.Vector3(); obj.getWorldPosition(pos);
+        this.colliders.insert(pos.x, pos.z, obj.userData.colliderRadius, obj);
+      }
+    });
+    if (this.debugMode) this.refreshDebugColliders();
+  }
+
+  refreshDebugColliders() {
+    if (this.debugColliderGroup) { this.scene.remove(this.debugColliderGroup); this.debugColliderGroup = null; }
+    if (!this.debugMode) return;
+    this.debugColliderGroup = createColliderDebugGroup(this.colliders, 0x00ff88);
+    this.debugColliderGroup.position.y = 0.05;
+    this.scene.add(this.debugColliderGroup);
+  }
+
+  checkCollision(x, z, radius = 0.45) {
+    const res = resolveCircleCollisions(x, z, radius, this.colliders, this.collisionQuery);
+    return res;
+  }
+
+  applyCameraObstacleAvoidance(desired, target) {
+    if (!this.colliders) return desired;
+    const dir = new THREE.Vector3().subVectors(desired, target);
+    const dist = dir.length();
+    if (dist < 0.001) return desired;
+    dir.normalize();
+    const ray = new THREE.Raycaster(target, dir, 0.5, dist);
+    // Check against tree/rock meshes in foliage
+    const obstacles = [];
+    if (this.foliageGroup) obstacles.push(this.foliageGroup);
+    if (this.organicTrees && this.organicTrees.group) obstacles.push(this.organicTrees.group);
+    const hits = ray.intersectObjects(obstacles, true);
+    if (hits.length > 0) {
+      const hit = hits[0];
+      const safeDist = Math.max(0.8, hit.distance - 0.35);
+      return target.clone().add(dir.multiplyScalar(safeDist));
+    }
+    return desired;
+  }
   getTerrainHeight(x, z) {
     return this.getSurfaceHeight(x, z) + this.ground.position.y;
   }
@@ -1014,6 +1102,21 @@ export class CreationScene {
           }
         }
 
+        // Quest cue: reveal/hide by distance and play subtle rustle
+        if (animal.userData && animal.userData.isInteractable && !animal.userData.found) {
+          const d = this.adam ? animal.position.distanceTo(this.adam.position) : 999;
+          if (d < 14) {
+            animal.visible = true;
+            if (!animal.userData.cuePlayed) {
+              animal.userData.cuePlayed = true;
+              if (typeof window.playQuestCue === 'function') window.playQuestCue(animal.userData.type || 'animal');
+              // subtle leaf rustle visual: quick scale pulse
+              gsap.fromTo(animal.scale, { x: animal.scale.x * 0.96, z: animal.scale.z * 0.96 }, { x: animal.scale.x, z: animal.scale.z, duration: 0.35, ease: 'sine.out' });
+            }
+          } else if (d > 20) {
+            animal.visible = false;
+          }
+        }
         // Animate beacon pillar and glowing star
         if (animal.userData && animal.userData.beaconHolder && !animal.userData.found) {
           if (animal.userData.beaconPillar) {
@@ -1129,7 +1232,8 @@ export class CreationScene {
           Math.cos(this.yaw) * Math.cos(this.pitch) * springArmDist
         );
         
-        const targetCamPos = this.adam.position.clone().add(camOffset);
+        let targetCamPos = this.adam.position.clone().add(camOffset);
+        targetCamPos = this.applyCameraObstacleAvoidance(targetCamPos, new THREE.Vector3(this.adam.position.x, this.adam.position.y + 1.5, this.adam.position.z));
         this.camera.position.lerp(targetCamPos, 0.15);
         
         const lookTarget = new THREE.Vector3(this.adam.position.x, this.adam.position.y + 1.4, this.adam.position.z);
@@ -1208,6 +1312,8 @@ export class CreationScene {
   startFindingMode() {
     this.isFindingModeActive = true;
     this.foundCount = 0;
+    this.questStartTime = performance.now();
+    this.questHintShown = false;
     this.unlockControls();
     this.targetPitch = 0.22;
     if (this.animalGroup) {
