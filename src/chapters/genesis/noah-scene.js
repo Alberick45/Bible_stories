@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
-import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from './src/models/index.js';
-import { stormAudio } from './src/audio/StormSoundEngine.js';
+import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { stormAudio } from '../../audio/StormSoundEngine.js';
 
 export class NoahScene {
   constructor(container) {

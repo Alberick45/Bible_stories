@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { CharacterModel } from './src/models/CharacterModel.js';
+import { CharacterModel } from '../../models/CharacterModel.js';
 
 export class AbramScene {
   constructor(container) {

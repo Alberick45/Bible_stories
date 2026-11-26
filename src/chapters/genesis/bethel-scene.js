@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CharacterModel } from './src/models/CharacterModel.js';
+import { CharacterModel } from '../../models/CharacterModel.js';
 
 export class BethelScene {
   constructor(container) {

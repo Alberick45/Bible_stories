@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
-import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from './src/models/index.js';
+import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
 
 export class CainAbelScene {
   constructor(container) {
