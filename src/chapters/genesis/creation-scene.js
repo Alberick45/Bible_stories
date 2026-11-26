@@ -264,10 +264,10 @@ export class CreationScene {
     // 2. Scene
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x000000);
-    this.scene.fog = new THREE.FogExp2(0x000000, 0.005);
+    this.scene.fog = new THREE.FogExp2(0x000000, 0.0015);
     
     // 3. Camera
-    this.camera = new THREE.PerspectiveCamera(55, this.width / this.height, 0.1, 2000);
+    this.camera = new THREE.PerspectiveCamera(55, this.width / this.height, 0.08, 1200);
     this.camera.position.set(0, 1.6, 8); // Start positioned back looking at Adam
     
     // 4. Lights
@@ -1170,7 +1170,7 @@ export class CreationScene {
         this.adam.position.add(move);
         
         // Lock Adam to terrain height
-        this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z);
+        this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z) + 0.02;
         
         // Rotate Adam to face movement direction
         const targetAngle = Math.atan2(move.x, move.z);
@@ -1254,7 +1254,15 @@ export class CreationScene {
     if (this.postFX) {
       this.postFX.render();
     } else {
-      this.renderer.render(this.scene, this.camera);
+      
+    // Safety: keep active player above terrain
+    const _p = this.adam || this.noah;
+    if (_p && this.getTerrainHeight) {
+      const ty = this.getTerrainHeight(_p.position.x, _p.position.z);
+      if (_p.position.y < ty - 2) _p.position.y = ty + 0.05;
+      if (_p.position.y > ty + 8) _p.position.y = ty + 0.05;
+    }
+    this.renderer.render(this.scene, this.camera);
     }
   }
 

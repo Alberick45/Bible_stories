@@ -39,9 +39,9 @@ export class EdenScene {
     this.scene = new THREE.Scene();
     
     this.scene.background = new THREE.Color(0xdce6f0);
-    this.scene.fog = new THREE.FogExp2(0xdce6f0, 0.005);
+    this.scene.fog = new THREE.FogExp2(0xdce6f0, 0.0022);
     
-    this.camera = new THREE.PerspectiveCamera(55, this.width / this.height, 0.1, 2000);
+    this.camera = new THREE.PerspectiveCamera(55, this.width / this.height, 0.08, 1200);
     this.camera.position.set(0, 1.6, 12);
     
     this.hemiLight = new THREE.HemisphereLight(0xfff5e6, 0x3d4f30, 0.95);
@@ -667,7 +667,7 @@ export class EdenScene {
         duration: 3.5,
         ease: 'power1.inOut',
         onUpdate: () => {
-          this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z);
+          this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z) + 0.02;
         },
         onComplete: () => {
           if (this.adamCharacter && this.adamCharacter.playAnimation) {
@@ -748,7 +748,7 @@ export class EdenScene {
         duration: 5.5,
         ease: 'power1.inOut',
         onUpdate: () => {
-          this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z);
+          this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z) + 0.02;
         },
         onComplete: () => {
           if (this.adamCharacter && this.adamCharacter.playAnimation) {
@@ -1132,7 +1132,7 @@ export class EdenScene {
         
         const next=this.checkCollision(newX,newZ,0.45);
         this.adam.position.x=next.x; this.adam.position.z=next.z;
-        this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z);
+        this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z) + 0.02;
         
         const targetAngle = Math.atan2(move.x, move.z);
         this.adam.rotation.y = targetAngle;
@@ -1227,7 +1227,15 @@ export class EdenScene {
     if (this.postFX) {
       this.postFX.render();
     } else {
-      this.renderer.render(this.scene, this.camera);
+      
+    // Safety: keep active player above terrain
+    const _p = this.adam || this.noah;
+    if (_p && this.getTerrainHeight) {
+      const ty = this.getTerrainHeight(_p.position.x, _p.position.z);
+      if (_p.position.y < ty - 2) _p.position.y = ty + 0.05;
+      if (_p.position.y > ty + 8) _p.position.y = ty + 0.05;
+    }
+    this.renderer.render(this.scene, this.camera);
     }
   }
 

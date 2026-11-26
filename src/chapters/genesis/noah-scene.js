@@ -57,9 +57,9 @@ export class NoahScene {
     
     // Clear and bright overcast sky
     this.scene.background = new THREE.Color(0xdce5ed); 
-    this.scene.fog = new THREE.FogExp2(0xdce5ed, 0.003);
+    this.scene.fog = new THREE.FogExp2(0xdce5ed, 0.0018);
     
-    this.camera = new THREE.PerspectiveCamera(55, this.width / this.height, 0.1, 2000);
+    this.camera = new THREE.PerspectiveCamera(55, this.width / this.height, 0.08, 1200);
     this.camera.position.set(-16, 4.0, 24);
     
     this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x5a7082, 1.45);
@@ -1511,7 +1511,7 @@ export class NoahScene {
           if (distToHouse < 3.2) {
             targetY = Math.max(targetY, this.getTerrainHeight(18.0, 12.0) + 0.2);
           }
-          this.noah.position.y = targetY;
+          this.noah.position.y = targetY + 0.02;
         }
         
         const targetAngle = Math.atan2(move.x, move.z);
@@ -1577,6 +1577,14 @@ export class NoahScene {
       }
     }
     
+    
+    // Safety: keep active player above terrain
+    const _p = this.adam || this.noah;
+    if (_p && this.getTerrainHeight) {
+      const ty = this.getTerrainHeight(_p.position.x, _p.position.z);
+      if (_p.position.y < ty - 2) _p.position.y = ty + 0.05;
+      if (_p.position.y > ty + 8) _p.position.y = ty + 0.05;
+    }
     this.renderer.render(this.scene, this.camera);
   }
 
