@@ -2,14 +2,23 @@ import * as THREE from 'three';
 import { orchestrator } from './scenes/SceneOrchestrator.js';
 import { ttsEngine } from './tts/TTSEngine.js';
 import { makeCacheKey } from './scenes/SceneData.js';
-import { CreationScene } from './chapters/genesis/creation-scene.js';
-import { EdenScene } from './chapters/genesis/eden-scene.js';
-import { CainAbelScene } from './chapters/genesis/cain-abel-scene.js';
-import { NoahScene } from './chapters/genesis/noah-scene.js';
-import { BabelScene } from './chapters/genesis/babel-scene.js';
-import { AbramScene } from './chapters/genesis/abram-scene.js';
-import { MoriahScene } from './chapters/genesis/moriah-scene.js';
-import { BethelScene } from './chapters/genesis/bethel-scene.js';
+const SCENE_LOADERS = {
+  creation: () => import('./chapters/genesis/creation-scene.js'),
+  eden: () => import('./chapters/genesis/eden-scene.js'),
+  cainabel: () => import('./chapters/genesis/cain-abel-scene.js'),
+  noah: () => import('./chapters/genesis/noah-scene.js'),
+  babel: () => import('./chapters/genesis/babel-scene.js'),
+  abram: () => import('./chapters/genesis/abram-scene.js'),
+  moriah: () => import('./chapters/genesis/moriah-scene.js'),
+  bethel: () => import('./chapters/genesis/bethel-scene.js'),
+};
+async function createScene(sceneName, container) {
+  const loader = SCENE_LOADERS[sceneName];
+  if (!loader) throw new Error('Unknown scene: ' + sceneName);
+  const mod = await loader();
+  const Ctor = mod.CreationScene || mod.EdenScene || mod.CainAbelScene || mod.NoahScene || mod.BabelScene || mod.AbramScene || mod.MoriahScene || mod.BethelScene || Object.values(mod)[0];
+  return new Ctor(container);
+}
 import { preloadSceneAssets } from './models/index.js';
 import { stormAudio } from './audio/StormSoundEngine.js';
 import gsap from 'gsap';
