@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
+import { createSeededRandom } from '../../utils/seededRandom.js';
+import { placeQuestCreatures } from '../../utils/questPlacement.js';
+import { isDebugMode, updateDebugOverlay, createColliderDebugGroup, createCreatureDebugMarkers } from '../../utils/debug.js';
 import { stormAudio } from '../../audio/StormSoundEngine.js';
 
 export class NoahScene {
@@ -312,24 +316,28 @@ export class NoahScene {
     this.arkGroup.position.set(0.0, this.getTerrainHeight(0, 0) - 0.2, 0.0);
     this.scene.add(this.arkGroup);
     
-    // --- 30 PAIRS OF ANIMALS INCLUDING FLAPPING BIRDS ---
+    // --- ANIMALS (quest pairs spread/hidden + ambient) ---
     this.animals = new THREE.Group();
     this.pairInstances = [];
-    
-    for (let p = 0; p < 30; p++) {
-      const qz = (p % 2 === 0) ? -1.0 : 1.0;
-      const qx = 10.0 + p * 0.95;
-      
-      const male = this.createProceduralFauna(p, qx, qz);
-      const female = this.createProceduralFauna(p, qx + 0.3, qz * -1.0);
-      
-      male.lookAt(6.5, male.position.y, 0.0);
-      female.lookAt(6.5, female.position.y, 0.0);
-      
-      this.animals.add(male, female);
-      this.pairInstances.push(male, female);
+    this.questPairs = [];
+    const pairSpecs = [0,7,9,10,48]; // lion,sheep,cow,deer,dove-like
+    const pairPos = placeQuestCreatures({ seed:'noah-herd-pairs-v1', count:5, center:{x:8,z:0}, spawn:{x:14,y:this.getTerrainHeight(14,6),z:6}, minDist:20,maxDist:55,minSeparation:28, getTerrainHeight:(x,z)=>this.getTerrainHeight(x,z), colliders:this.colliders, scene:this.scene, avoidCenterRadius:10 });
+    for (let i=0;i<5;i++){
+      const p = pairPos[i] || {x:10+i*8, z:(i%2?8:-8)};
+      const male = this.createProceduralFauna(pairSpecs[i], p.x, p.z);
+      const female = this.createProceduralFauna(pairSpecs[i], p.x+0.8, p.z+0.6);
+      [male,female].forEach(a=>{ a.userData.isQuestPair=true; a.userData.pairId=i; a.userData.herded=false; a.userData.cuePlayed=false; a.visible=false; });
+      male.lookAt(0,male.position.y,0); female.lookAt(0,female.position.y,0);
+      this.animals.add(male,female); this.pairInstances.push(male,female); this.questPairs.push({id:i,male,female,herded:false});
     }
-    this.animals.visible = true; // Show animals from startup
+    for (let p = 5; p < 20; p++) {
+      const a = (p/20)*Math.PI*2; const r=25+ (p*7)%60; const qx=Math.cos(a)*r, qz=Math.sin(a)*r;
+      const male = this.createProceduralFauna(p, qx, qz);
+      const female = this.createProceduralFauna(p, qx + 0.8, qz + 0.6);
+      male.userData.isQuestPair=false; female.userData.isQuestPair=false;
+      this.animals.add(male, female); this.pairInstances.push(male, female);
+    }
+    this.animals.visible = true;
     this.scene.add(this.animals);
     
     // --- 3D GLOWING COVENANT RAINBOW (EPILOGUE) ---

@@ -105,7 +105,7 @@ const rawGenesisScenes = [
   { chapterId: 'noah', type: 'narrative', text: 'And Noah did according unto all that the LORD commanded him.', character: 'Narrator' },
   { chapterId: 'noah', type: 'narrative', text: 'Thus did Noah; according to all that God commanded him, so did he.', character: 'Narrator' },
   { chapterId: 'noah', type: 'narrative', text: 'And the LORD said unto Noah, "Come thou and all thy house into the ark; for thee have I seen righteous before me in this generation."', character: 'God' },
-  { chapterId: 'noah', type: 'interactive', target: 'animals', instruction: '<span class="goal-tag">🎯 GOAL</span> Guide Noah to the animal pairs to herd them into the Ark.' },
+  { chapterId: 'noah', type: 'interactive', target: 'animals', instruction: '<span class="goal-tag">🎯 GOAL</span> Herd 5 hidden animal pairs into the Ark (<span id="quest-counter">0</span>/5). Approach a pair to guide it; listen for rustles when close.' },
   { chapterId: 'noah', type: 'narrative', text: "And Noah went in, and his sons, and his wife, and his sons' wives with him, into the ark, because of the waters of the flood.", character: 'Narrator' },
   { chapterId: 'noah', type: 'narrative', text: '...and the LORD shut him in.', character: 'Narrator' },
   { chapterId: 'noah', type: 'narrative', text: '...the same day were all the fountains of the great deep broken up, and the windows of heaven were opened.', character: 'Narrator' },

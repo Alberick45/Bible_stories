@@ -487,21 +487,39 @@ function setupInteractiveGameplay(scene) {
 
     interactiveInterval = setInterval(() => {
       if (!window.sceneEngine || !window.sceneEngine.noah) return;
+      const engine = window.sceneEngine;
+      if (engine.questPairs) {
+        let herded = 0;
+        engine.questPairs.forEach(pair => {
+          const px = (pair.male.position.x + pair.female.position.x) / 2;
+          const pz = (pair.male.position.z + pair.female.position.z) / 2;
+          const dNoah = Math.hypot(engine.noah.position.x - px, engine.noah.position.z - pz);
+          if (dNoah < 14 && !pair.cuePlayed) { pair.cuePlayed=true; pair.male.visible=true; pair.female.visible=true; if(typeof window.playQuestCue==='function') window.playQuestCue('animal'); }
+          if (dNoah < 6.5 && !pair.herded) { pair.herded=true; pair.male.userData.herded=true; pair.female.userData.herded=true; }
+          const target = pair.herded ? {x:0,z:0} : (dNoah < 8 ? {x:6.5,z:0} : null);
+          [pair.male,pair.female].forEach((a,idx)=>{
+            if (target) {
+              const tx=target.x + (idx?0.8:-0.2), tz=target.z + (idx?0.6:-0.6);
+              const dx=tx-a.position.x, dz=tz-a.position.z; const dd=Math.hypot(dx,dz);
+              if (dd>0.6) { a.position.x += (dx/dd)*0.08; a.position.z += (dz/dd)*0.08; a.position.y = engine.getTerrainHeight(a.position.x,a.position.z); a.lookAt(tx,a.position.y,tz); }
+              if (pair.herded && Math.hypot(a.position.x, a.position.z) < 3.5) a.visible = false;
+            }
+          });
+          if (pair.herded) herded++;
+        });
+        const el = document.getElementById('quest-counter'); if (el) el.textContent = herded + '/5';
+        if (herded >= 5) {
+          clearInterval(interactiveInterval);
+          movementHintEl.classList.remove('show');
+          engine.movementEnabled = false; if (engine.keys) engine.keys={}; if (engine.joystickVector) engine.joystickVector.set(0,0);
+          if (engine.noahCharacter?.playAnimation) engine.noahCharacter.playAnimation('idle');
+          orchestrator.next();
+        }
+        return;
+      }
       const nPos = window.sceneEngine.noah.position;
       const distToAnimals = Math.sqrt((nPos.x - 10.0) * (nPos.x - 10.0) + nPos.z * nPos.z);
-      if (distToAnimals < 4.8) {
-        clearInterval(interactiveInterval);
-        movementHintEl.classList.remove('show');
-        if (window.sceneEngine) {
-          window.sceneEngine.movementEnabled = false;
-          if (window.sceneEngine.keys) window.sceneEngine.keys = {};
-          if (window.sceneEngine.joystickVector) window.sceneEngine.joystickVector.set(0, 0);
-          if (window.sceneEngine.noahCharacter && window.sceneEngine.noahCharacter.playAnimation) {
-            window.sceneEngine.noahCharacter.playAnimation('idle');
-          }
-        }
-        orchestrator.next();
-      }
+      if (distToAnimals < 4.8) { clearInterval(interactiveInterval); movementHintEl.classList.remove('show'); if (window.sceneEngine) { window.sceneEngine.movementEnabled = false; if (window.sceneEngine.keys) window.sceneEngine.keys = {}; if (window.sceneEngine.joystickVector) window.sceneEngine.joystickVector.set(0, 0); if (window.sceneEngine.noahCharacter?.playAnimation) window.sceneEngine.noahCharacter.playAnimation('idle'); } orchestrator.next(); }
     }, 150);
   } 
   else if (scene.chapterId === 'babel') {
