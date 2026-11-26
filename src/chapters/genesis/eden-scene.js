@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
+import { createSeededRandom } from '../../utils/seededRandom.js';
+import { placeQuestCreatures } from '../../utils/questPlacement.js';
+import { isDebugMode, updateDebugOverlay, createColliderDebugGroup } from '../../utils/debug.js';
 
 export class EdenScene {
   constructor(container) {
@@ -12,23 +16,14 @@ export class EdenScene {
     this.movementEnabled = false;
     this.keys = {};
     this.joystickVector = new THREE.Vector2(0, 0);
-    
-    this.yaw = Math.PI;
-    this.pitch = 0.28;
-    this.targetYaw = Math.PI;
-    this.targetPitch = 0.28;
-    
-    // Camera mode ('thirdPerson' or 'firstPerson')
+    this.yaw = Math.PI; this.pitch = 0.28; this.targetYaw = Math.PI; this.targetPitch = 0.28;
     this.cameraMode = 'thirdPerson';
-    
-    this.isDragging = false;
-    this.lastMouseX = 0;
-    this.lastMouseY = 0;
-    
-    this.isFallen = false;
-    this.fruitInHand = null;
-    this.isNamingModeActive = false;
-    this.namedCount = 0;
+    this.isDragging = false; this.lastMouseX = 0; this.lastMouseY = 0;
+    this.isFallen = false; this.fruitInHand = null;
+    this.isNamingModeActive = false; this.namedCount = 0;
+    this.debugMode = isDebugMode();
+    this.colliders = new SpatialHash2D(8); this.collisionQuery = [];
+    this._fpsAccum=0; this._fpsFrames=0; this._fps=0; this.questHintShown=false; this.questStartTime=0;
     
     this.init();
   }
@@ -456,34 +451,26 @@ export class EdenScene {
     // Animals: 5 Distinct Named Creatures (Genesis 2:19-20) + Ambient Animals
     this.animalGroup = new THREE.Group();
     
-    // 1. Five Special Interactive Named Creatures placed around Adam's clearing (-9, y, 9)
+    this.buildWorldColliders();
     const interactableCreatures = [
-      { type: 'dove', name: 'Dove', icon: '🕊️', x: -8.0, z: 7.0, speed: 0, highBeacon: false, meshFn: () => this.createDoveMesh() },
-      { type: 'sheep', name: 'Lamb', icon: '🐑', x: -12.0, z: 7.5, speed: 0.16, highBeacon: false, meshFn: () => this.createLambMesh() },
-      { type: 'lion', name: 'Lion', icon: '🦁', x: -5.5, z: 6.0, speed: 0.18, highBeacon: false, meshFn: () => this.createLionMesh() },
-      { type: 'deer', name: 'Stag', icon: '🦌', x: -13.5, z: 12.0, speed: 0.20, highBeacon: true, meshFn: () => this.createStagMesh() },
-      { type: 'ox', name: 'Ox', icon: '🐂', x: -6.0, z: 13.5, speed: 0.15, highBeacon: true, meshFn: () => this.createOxMesh() }
+      { type: 'dove', name: 'Dove', icon: '🕊️', speed: 0, highBeacon: false, meshFn: () => this.createDoveMesh() },
+      { type: 'sheep', name: 'Lamb', icon: '🐑', speed: 0.16, highBeacon: false, meshFn: () => this.createLambMesh() },
+      { type: 'lion', name: 'Lion', icon: '🦁', speed: 0.18, highBeacon: false, meshFn: () => this.createLionMesh() },
+      { type: 'deer', name: 'Stag', icon: '🦌', speed: 0.20, highBeacon: true, meshFn: () => this.createStagMesh() },
+      { type: 'ox', name: 'Ox', icon: '🐂', speed: 0.15, highBeacon: true, meshFn: () => this.createOxMesh() }
     ];
+    this.questPositions = placeQuestCreatures({ seed:'eden-name-animals-v1', count:5, center:{x:-9,z:9}, spawn:{x:-9,y:this.getTerrainHeight(-9,9),z:9}, minDist:28, maxDist:75, minSeparation:30, getTerrainHeight:(x,z)=>this.getTerrainHeight(x,z), colliders:this.colliders, scene:this.scene, avoidCenterRadius:12 });
 
     interactableCreatures.forEach((spec, idx) => {
+      const pos = this.questPositions[idx] || {x:-8+idx*3,z:7+idx*2};
       const animal = spec.meshFn();
-      const ay = this.getTerrainHeight(spec.x, spec.z);
-      animal.position.set(spec.x, ay, spec.z);
-      animal.lookAt(-9.0, ay, 9.0); // Facing towards Adam
+      const ay = this.getTerrainHeight(pos.x, pos.z);
+      animal.position.set(pos.x, ay, pos.z);
+      animal.lookAt(-9.0, ay, 9.0);
       animal.scale.setScalar(spec.type === 'dove' ? 1.0 : 0.95);
-      
-      animal.userData = {
-        id: `named_animal_${spec.type}`,
-        type: spec.type,
-        name: spec.name,
-        icon: spec.icon,
-        isInteractable: true,
-        named: false,
-        wanderAngle: Math.random() * Math.PI * 2,
-        speed: spec.speed
-      };
-
+      animal.userData = { id: 'named_animal_'+spec.type, type: spec.type, name: spec.name, icon: spec.icon, isInteractable: true, named: false, wanderAngle: Math.random()*Math.PI*2, speed: spec.speed, cuePlayed:false };
       this.attachBeacon(animal, spec.highBeacon);
+      animal.visible = false;
       this.animalGroup.add(animal);
     });
 
@@ -582,6 +569,16 @@ export class EdenScene {
     }
   }
   
+
+  buildWorldColliders() {
+    this.colliders.clear();
+    if (this.treeGroup) this.treeGroup.children.forEach(obj => { const pos=new THREE.Vector3(); obj.getWorldPosition(pos); this.colliders.insert(pos.x,pos.z,0.9,obj); });
+    if (this.organicTrees?.positions) this.organicTrees.positions.forEach(p=>this.colliders.insert(p.x,p.z,p.r||0.9,this.organicTrees));
+    this.scene.traverse(obj => { if (obj.userData?.colliderRadius) { const pos=new THREE.Vector3(); obj.getWorldPosition(pos); this.colliders.insert(pos.x,pos.z,obj.userData.colliderRadius,obj); } });
+    if (this.debugMode) { if(this.debugColliderGroup){this.scene.remove(this.debugColliderGroup);} this.debugColliderGroup=createColliderDebugGroup(this.colliders); this.scene.add(this.debugColliderGroup); }
+  }
+  checkCollision(x,z,r=0.45){ return resolveCircleCollisions(x,z,r,this.colliders,this.collisionQuery); }
+  applyCameraObstacleAvoidance(desired,target){ const dir=new THREE.Vector3().subVectors(desired,target); const dist=dir.length(); if(dist<0.001) return desired; dir.normalize(); const ray=new THREE.Raycaster(target,dir,0.5,dist); const obs=[]; if(this.treeGroup) obs.push(this.treeGroup); if(this.organicTrees?.group) obs.push(this.organicTrees.group); const hits=ray.intersectObjects(obs,true); if(hits.length){ return target.clone().add(dir.multiplyScalar(Math.max(0.8,hits[0].distance-0.35))); } return desired; }
   getTerrainHeight(x, z) {
     const h = Math.sin(x * 0.012) * Math.cos(z * 0.012) * 5.0 + 
               Math.sin(x * 0.06 + z * 0.04) * 1.2;
@@ -1127,11 +1124,9 @@ export class EdenScene {
         const newX = this.adam.position.x + move.x;
         const newZ = this.adam.position.z + move.z;
         
-        if (!this.checkCollision(newX, newZ)) {
-          this.adam.position.x = newX;
-          this.adam.position.z = newZ;
-          this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z);
-        }
+        const next=this.checkCollision(newX,newZ,0.45);
+        this.adam.position.x=next.x; this.adam.position.z=next.z;
+        this.adam.position.y = this.getTerrainHeight(this.adam.position.x, this.adam.position.z);
         
         const targetAngle = Math.atan2(move.x, move.z);
         this.adam.rotation.y = targetAngle;
@@ -1176,6 +1171,18 @@ export class EdenScene {
       }
     }
     
+    if (this.isNamingModeActive && !this.questHintShown && this.questStartTime && (performance.now()-this.questStartTime>60000)) {
+      const remaining = this.animalGroup?this.animalGroup.children.filter(a=>a.userData?.isInteractable && !a.userData.named):[];
+      if (remaining.length && typeof window.showInstructionBanner==='function') {
+        const nearest = remaining.sort((a,b)=>a.position.distanceTo(this.adam.position)-b.position.distanceTo(this.adam.position))[0];
+        const dir=new THREE.Vector3().subVectors(nearest.position,this.adam.position); dir.y=0; dir.normalize();
+        const camF=new THREE.Vector3(); this.camera.getWorldDirection(camF); camF.y=0; camF.normalize();
+        const dot=camF.dot(dir); const cross=camF.x*dir.z-camF.z*dir.x;
+        const hint = dot>0.5?'ahead':(dot<-0.5?'behind you':(cross>0?'to your right':'to your left'));
+        window.showInstructionBanner('<span class="goal-tag">Hint</span> Listen closely... a creature stirs ' + hint + '.'); this.questHintShown=true;
+      }
+    }
+    this._fpsAccum+=dt; this._fpsFrames++; if(this._fpsAccum>=0.5){ this._fps=Math.round(this._fpsFrames/this._fpsAccum); this._fpsAccum=0; this._fpsFrames=0; if(this.debugMode){ const found=this.animalGroup?this.animalGroup.children.filter(a=>a.userData?.isInteractable&&a.userData.named).length:0; updateDebugOverlay(['FPS: '+this._fps,'Quest: '+found+'/5','Colliders: '+(this.colliders?.cells?.size||0)+' cells']); }}
     // Update modular models
     if (this.grassField) this.grassField.update(elapsed);
     if (this.organicTrees) this.organicTrees.update(dt, elapsed);
@@ -1441,6 +1448,8 @@ export class EdenScene {
   startNamingMode() {
     this.isNamingModeActive = true;
     this.namedCount = 0;
+    this.questStartTime = performance.now();
+    this.questHintShown = false;
     this.unlockControls();
     this.targetPitch = 0.22;
     if (this.animalGroup) {

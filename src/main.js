@@ -169,6 +169,23 @@ function playSyntheticAnimalBleat() {
   osc.stop(now + 0.45);
 }
 
+window.playQuestCue = function(kind='animal') {
+  if (!audioContext) { const A = window.AudioContext || window.webkitAudioContext; if (A) audioContext = new A(); }
+  if (!audioContext) return;
+  if (audioContext.state === 'suspended') audioContext.resume();
+  const now = audioContext.currentTime;
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(kind==='bird'?1200:420, now);
+  osc.frequency.exponentialRampToValueAtTime(kind==='bird'?900:260, now+0.18);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.015, now+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now+0.22);
+  osc.connect(gain); gain.connect(audioContext.destination);
+  osc.start(now); osc.stop(now+0.24);
+};
+
 window.playNamingChime = function() {
   if (!audioContext) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
