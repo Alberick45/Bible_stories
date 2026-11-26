@@ -359,6 +359,7 @@ export class NoahScene {
     this.altar.position.set(-35, this.getTerrainHeight(-35, -30), -30);
     this.altar.visible = false;
     this.scene.add(this.altar);
+    this.buildWorldColliders();
     
     // --- FLYING DOVE MODEL (EPILOGUE) ---
     this.dove = new THREE.Group();
@@ -1307,7 +1308,10 @@ export class NoahScene {
     this.targetPitch = -0.15;
   }
   
-  checkCollision(newX, newZ) {
+  buildWorldColliders(){ this.colliders.clear(); if(this.treeGroup) this.treeGroup.children.forEach(obj=>{const pos=new THREE.Vector3(); obj.getWorldPosition(pos); this.colliders.insert(pos.x,pos.z,0.9,obj);}); if(this.arkGroup){ const p=new THREE.Vector3(); this.arkGroup.getWorldPosition(p); this.colliders.insert(p.x,p.z,7.5,this.arkGroup);} if(this.altar){const p=new THREE.Vector3(); this.altar.getWorldPosition(p); this.colliders.insert(p.x,p.z,1.2,this.altar);} if(this.houseGroup){const p=new THREE.Vector3(); this.houseGroup.getWorldPosition(p); this.colliders.insert(p.x,p.z,3.2,this.houseGroup);} if(this.debugMode){ if(this.debugColliderGroup){this.scene.remove(this.debugColliderGroup);} this.debugColliderGroup=createColliderDebugGroup(this.colliders); this.scene.add(this.debugColliderGroup);} }
+  checkCollision(x,z,r=0.45){ return resolveCircleCollisions(x,z,r,this.colliders,this.collisionQuery); }
+  applyCameraObstacleAvoidance(desired,target){ const dir=new THREE.Vector3().subVectors(desired,target); const dist=dir.length(); if(dist<0.001) return desired; dir.normalize(); const ray=new THREE.Raycaster(target,dir,0.5,dist); const obs=[]; if(this.treeGroup) obs.push(this.treeGroup); if(this.arkGroup) obs.push(this.arkGroup); if(this.houseGroup) obs.push(this.houseGroup); const hits=ray.intersectObjects(obs,true); if(hits.length){ return target.clone().add(dir.multiplyScalar(Math.max(0.8,hits[0].distance-0.35))); } return desired; }
+  checkCollisionLegacy(newX, newZ) {
     // 1. World bounds
     const distFromCenter = Math.sqrt(newX * newX + newZ * newZ);
     if (distFromCenter > 200) return true;
@@ -1489,18 +1493,9 @@ export class NoahScene {
         const newX = this.noah.position.x + move.x;
         const newZ = this.noah.position.z + move.z;
         
-        let moved = false;
-        if (!this.checkCollision(newX, newZ)) {
-          this.noah.position.x = newX;
-          this.noah.position.z = newZ;
-          moved = true;
-        } else if (!this.checkCollision(newX, this.noah.position.z)) {
-          this.noah.position.x = newX;
-          moved = true;
-        } else if (!this.checkCollision(this.noah.position.x, newZ)) {
-          this.noah.position.z = newZ;
-          moved = true;
-        }
+        const next=this.checkCollision(newX,newZ,0.45);
+        const moved = (next.x!==this.noah.position.x || next.z!==this.noah.position.z);
+        this.noah.position.x=next.x; this.noah.position.z=next.z;
 
         if (moved) {
           let targetY = this.getTerrainHeight(this.noah.position.x, this.noah.position.z);
