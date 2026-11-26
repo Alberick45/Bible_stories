@@ -4,7 +4,7 @@ import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '..
 import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
 import { createSeededRandom } from '../../utils/seededRandom.js';
 import { placeQuestCreatures } from '../../utils/questPlacement.js';
-import { isDebugMode, updateDebugOverlay, createColliderDebugGroup } from '../../utils/debug.js';
+import { isDebugMode, updateDebugOverlay, createColliderDebugGroup, createCreatureDebugMarkers } from '../../utils/debug.js';
 
 export class EdenScene {
   constructor(container) {
@@ -576,6 +576,12 @@ export class EdenScene {
     if (this.organicTrees?.positions) this.organicTrees.positions.forEach(p=>this.colliders.insert(p.x,p.z,p.r||0.9,this.organicTrees));
     this.scene.traverse(obj => { if (obj.userData?.colliderRadius) { const pos=new THREE.Vector3(); obj.getWorldPosition(pos); this.colliders.insert(pos.x,pos.z,obj.userData.colliderRadius,obj); } });
     if (this.debugMode) { if(this.debugColliderGroup){this.scene.remove(this.debugColliderGroup);} this.debugColliderGroup=createColliderDebugGroup(this.colliders); this.scene.add(this.debugColliderGroup); }
+    if (this.debugMode && this.animalGroup) {
+      if (this.debugCreatureGroup) this.scene.remove(this.debugCreatureGroup);
+      const pts = this.animalGroup.children.filter(a=>a.userData?.isInteractable).map(a=>({x:a.position.x,y:a.position.y,z:a.position.z}));
+      this.debugCreatureGroup = createCreatureDebugMarkers(pts, 0xff4444);
+      this.scene.add(this.debugCreatureGroup);
+    }
   }
   checkCollision(x,z,r=0.45){ return resolveCircleCollisions(x,z,r,this.colliders,this.collisionQuery); }
   applyCameraObstacleAvoidance(desired,target){ const dir=new THREE.Vector3().subVectors(desired,target); const dist=dir.length(); if(dist<0.001) return desired; dir.normalize(); const ray=new THREE.Raycaster(target,dir,0.5,dist); const obs=[]; if(this.treeGroup) obs.push(this.treeGroup); if(this.organicTrees?.group) obs.push(this.organicTrees.group); const hits=ray.intersectObjects(obs,true); if(hits.length){ return target.clone().add(dir.multiplyScalar(Math.max(0.8,hits[0].distance-0.35))); } return desired; }
