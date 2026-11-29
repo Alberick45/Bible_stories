@@ -404,7 +404,46 @@ window.loadScene = loadScene;
 window.orchestrator = orchestrator;
 
 // Proximity monitor loops for interactive gameplay checkpoints
+
+// Generic "gather N items" phase. Final-goal intervals stay gated until all items are collected.
+let collectInterval = null;
+function startCollectPhase(scene, player, { label, noun, instruction }) {
+  clearInterval(collectInterval);
+  const engine = window.sceneEngine;
+  const items = engine && engine.collectibles;
+  if (!items || !items.length) return;
+  const total = items.length;
+  let got = 0;
+  const banner = () => showInstructionBanner(`<span class="goal-tag">🎯 GOAL</span> ${label} (<span id="collect-count">${got}</span>/${total})`);
+  banner();
+  collectInterval = setInterval(() => {
+    const eng = window.sceneEngine;
+    const pl = eng && (eng.player || eng.playerGroup);
+    if (!eng || eng !== engine || !pl) { clearInterval(collectInterval); return; }
+    for (const it of items) {
+      if (it.userData.collected) continue;
+      if (Math.hypot(pl.position.x - it.position.x, pl.position.z - it.position.z) < 2.3) {
+        it.userData.collected = true;
+        it.visible = false;
+        got++;
+        if (window.playNamingChime) window.playNamingChime();
+        if (window.showCameraToast) window.showCameraToast(`${noun} gathered (${got}/${total})`);
+        banner();
+        if (got >= total) {
+          clearInterval(collectInterval);
+          showInstructionBanner(instruction);
+        }
+      }
+    }
+  }, 120);
+}
+const collectionPending = () => {
+  const items = window.sceneEngine && window.sceneEngine.collectibles;
+  return !!(items && items.some(c => !c.userData.collected));
+};
+
 function setupInteractiveGameplay(scene) {
+  clearInterval(collectInterval);
   clearInterval(interactiveInterval);
   window.isCinematicActive = false;
   
@@ -686,6 +725,7 @@ function setupInteractiveGameplay(scene) {
     }
     movementHintEl.classList.add('show');
     scriptureLabelEl.classList.add('show');
+    startCollectPhase(scene, null, { label: 'Gather wood for the burnt offering', noun: 'Wood', instruction: scene.instruction });
 
     interactiveInterval = setInterval(() => {
       if (!window.sceneEngine) return;
@@ -693,13 +733,14 @@ function setupInteractiveGameplay(scene) {
       if (!player) return;
 
       const pPos = player.position;
+      if (collectionPending()) return;
       const distToAltar = Math.hypot(pPos.x - 0, pPos.z - (-4.0));
       const distToRam = Math.hypot(pPos.x - (-4.5), pPos.z - (-4.5));
 
       if (distToAltar < 4.8 || distToRam < 4.8) {
         clearInterval(interactiveInterval);
         if (window.sceneEngine.celestialRay) {
-          window.sceneEngine.celestialRay.material.opacity = 0.85;
+          window.sceneEngine.celestialRay.material.opacity = 0.32;
         }
         if (window.playNamingChime) window.playNamingChime();
 
@@ -735,6 +776,7 @@ function setupInteractiveGameplay(scene) {
     }
     movementHintEl.classList.add('show');
     scriptureLabelEl.classList.add('show');
+    startCollectPhase(scene, null, { label: 'Gather three stones of that place for thy pillow', noun: 'Stone', instruction: scene.instruction });
 
     interactiveInterval = setInterval(() => {
       if (!window.sceneEngine) return;
@@ -742,6 +784,7 @@ function setupInteractiveGameplay(scene) {
       if (!player) return;
 
       const pPos = player.position;
+      if (collectionPending()) return;
       const distToPillar = Math.hypot(pPos.x - 0, pPos.z - (-4.0));
 
       if (distToPillar < 4.8) {

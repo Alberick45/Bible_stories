@@ -62,6 +62,9 @@ Each Exodus chapter populates `src/scenes/data/exodus.js` (currently empty) and 
 | Collision + quest placement on Creation, Eden, Noah | Done |
 | Collision on Cain/Abel, Babel, Abram, Moriah, Bethel | Open |
 | Tree of Knowledge visual upgrade | Open |
+| Angels (ladder + Moriah) | Done |
+| Gather quests at Bethel and Moriah | Done |
+| Cain & Abel offering choice | Open |
 | Bethel and Babel polish pass | Open |
 | Gen 5/10/13–21/23–27 gap chapters | Awaiting approval |
 | Gen 29–50 and Exodus chapters | Awaiting beat-list approval |

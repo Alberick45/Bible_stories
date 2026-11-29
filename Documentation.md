@@ -30,6 +30,8 @@ Eight chapters are built and playable, covering Genesis 1–28:
 
 Every chapter is reachable from the Timeline Hub, has full scripture text available in-scene (tap the scripture label to open the KJV scroll), voiced dialogue and narration via distinct character voices, and free player movement (WASD + mouse look) with real collision against scene objects.
 
+**Recent updates:** procedural fauna/fish/birds with walk and flap animation (`src/models/FaunaModels.js`), GPU water, Eden rivers carved into the terrain with plant exclusion, tree and Tree-of-Knowledge collision, winged angels (`src/models/AngelModel.js`) on Jacob's ladder and above the Moriah altar, and gather-quests (three stones at Bethel, wood bundles at Moriah) before the final goal.
+
 **Known holes:** Jacob's Ladder (Bethel) is the most recently added chapter and needs polish/testing. Babel still needs a refinement pass. The app also needs performance/load work, Genesis 1–28 gap audits, and Ship-Ready checklist verification before adding new narrative content.
 
 ---

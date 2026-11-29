@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { createGlowStone, animateCollectibles } from '../../models/QuestProps.js';
+import { createAngel, animateAngel } from '../../models/AngelModel.js';
 import { CharacterModel } from '../../models/CharacterModel.js';
 
 export class BethelScene {
@@ -210,7 +212,7 @@ export class BethelScene {
     this.ladderGroup.add(this.portalRing);
 
     // 6. Ascending & Descending Angel Light Particles
-    const angelCount = 64;
+    const angelCount = 36;
     this.angelParticles = [];
     const angelMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
@@ -222,8 +224,8 @@ export class BethelScene {
       transparent: true,
       opacity: 0.45
     });
-    const sphereGeo = new THREE.SphereGeometry(0.32, 12, 12);
-    const glowGeo = new THREE.SphereGeometry(0.75, 12, 12);
+    const sphereGeo = new THREE.SphereGeometry(0.1, 8, 8);
+    const glowGeo = new THREE.SphereGeometry(0.28, 8, 8);
 
     for (let a = 0; a < angelCount; a++) {
       const angelMesh = new THREE.Group();
@@ -247,6 +249,21 @@ export class BethelScene {
       this.angelParticles.push(angelMesh);
     }
 
+    // 6b. Real angels ascending and descending the ladder (Genesis 28:12)
+    this.angels = [];
+    for (let a = 0; a < 14; a++) {
+      const angel = createAngel({ scale: 1.5, wingSpan: 1.0 });
+      const dir = a % 2 === 0 ? 1 : -1; // even ascend, odd descend
+      angel.userData.ladder = {
+        progress: (a / 14 + Math.random() * 0.05) % 1,
+        speed: 0.0007 * dir * (0.8 + Math.random() * 0.5),
+        lateral: ((a % 3) - 1) * 0.95,
+        maxSteps: stepCount
+      };
+      this.ladderGroup.add(angel);
+      this.angels.push(angel);
+    }
+
     // 7. Interactive Waypoint Indicator at Bethel
     const ringGeo = new THREE.RingGeometry(1.6, 2.2, 32);
     ringGeo.rotateX(-Math.PI / 2);
@@ -256,6 +273,15 @@ export class BethelScene {
     );
     this.targetMarker.position.set(pillarX, pillarY + 0.12, pillarZ + 3.0);
     this.scene.add(this.targetMarker);
+
+    // Quest: gather three stones of that place (Genesis 28:11) for Jacob's pillow
+    this.collectibles = [];
+    [[-11, -9], [9, -15], [4, 7]].forEach(([cx, cz]) => {
+      const st = createGlowStone();
+      st.position.set(cx, this.getTerrainHeight(cx, cz), cz);
+      this.scene.add(st);
+      this.collectibles.push(st);
+    });
 
     // 8. Initialize Jacob CharacterModel
     this.initJacob();
@@ -425,6 +451,22 @@ export class BethelScene {
         const x = angel.userData.lateral + Math.cos(elapsed * 2 + p * 8) * 0.2;
 
         angel.position.set(x, y, z);
+      }
+    }
+
+    animateCollectibles(this.collectibles, elapsed);
+
+    // Animate the winged angels on the ladder
+    if (this.angels) {
+      for (const angel of this.angels) {
+        const L = angel.userData.ladder;
+        L.progress += L.speed;
+        if (L.progress > 1) L.progress = 0; else if (L.progress < 0) L.progress = 1;
+        const stepIdx = L.progress * L.maxSteps;
+        angel.position.set(L.lateral, stepIdx * 1.8 + 0.5 + Math.sin(elapsed * 1.8 + L.lateral * 3) * 0.12, -stepIdx * 1.6);
+        angel.rotation.y = L.speed > 0 ? Math.PI : 0; // ascending faces up the stair, descending faces the player
+        angel.rotation.x = L.speed > 0 ? -0.18 : 0.18;
+        animateAngel(angel, elapsed);
       }
     }
 

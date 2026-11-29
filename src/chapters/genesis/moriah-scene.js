@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { createWoodBundle, animateCollectibles } from '../../models/QuestProps.js';
+import { createAngel, animateAngel } from '../../models/AngelModel.js';
 import { createRam, animateFauna } from '../../models/FaunaModels.js';
 import gsap from 'gsap';
 import { CharacterModel } from '../../models/CharacterModel.js';
@@ -105,10 +107,16 @@ export class MoriahScene {
     const rayGeo = new THREE.CylinderGeometry(0.8, 4.5, 35, 16, 1, true);
     this.celestialRay = new THREE.Mesh(
       rayGeo,
-      new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false })
     );
     this.celestialRay.position.set(altarX, altarY + 17.5, altarZ);
     this.scene.add(this.celestialRay);
+
+    // The Angel of the LORD, hovering in the beam above the altar
+    this.angel = createAngel({ scale: 2.6, wingSpan: 1.15 });
+    this.angel.position.set(altarX, altarY + 9, altarZ);
+    this.angel.visible = false;
+    this.scene.add(this.angel);
 
     // 4. Thicket with Ram caught by its horns
     this.thicketGroup = new THREE.Group();
@@ -130,6 +138,15 @@ export class MoriahScene {
     this.ram.rotation.y = 0.6;
     this.thicketGroup.add(this.ram);
     this.scene.add(this.thicketGroup);
+
+    // Quest: gather wood for the burnt offering (Genesis 22:3, 22:9)
+    this.collectibles = [];
+    [[-9, -7], [8, 6], [11, -11]].forEach(([cx, cz]) => {
+      const w = createWoodBundle();
+      w.position.set(cx, this.getTerrainHeight(cx, cz), cz);
+      this.scene.add(w);
+      this.collectibles.push(w);
+    });
 
     // 5. Patriarch Abraham and Isaac
     this.abrahamCharacter = new CharacterModel({
@@ -271,7 +288,7 @@ export class MoriahScene {
 
   animateAngelVoice() {
     // Divine Ray shines down upon the altar
-    gsap.to(this.celestialRay.material, { opacity: 0.75, duration: 1.5, ease: 'power2.out' });
+    gsap.to(this.celestialRay.material, { opacity: 0.3, duration: 1.5, ease: 'power2.out' });
     gsap.to(this.camera.position, {
       x: 0, y: 6.2, z: 9.5, duration: 3.5, ease: 'power2.inOut',
       onUpdate: () => {
@@ -298,6 +315,16 @@ export class MoriahScene {
     // Divine ray subtle pulse
     if (this.celestialRay && this.celestialRay.material.opacity > 0) {
       this.celestialRay.rotation.y = elapsed * 0.2;
+    }
+    animateCollectibles(this.collectibles, elapsed);
+    if (this.angel) {
+      const on = this.celestialRay && this.celestialRay.material.opacity > 0.05;
+      this.angel.visible = on;
+      if (on) {
+        animateAngel(this.angel, elapsed);
+        this.angel.position.y += (this.getTerrainHeight(this.angel.position.x, this.angel.position.z) + 9 + Math.sin(elapsed * 1.2) * 0.4 - this.angel.position.y) * 0.05;
+        this.angel.rotation.y = Math.atan2(this.camera.position.x - this.angel.position.x, this.camera.position.z - this.angel.position.z);
+      }
     }
 
     // Player Movement
