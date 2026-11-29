@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createRam, animateFauna } from '../../models/FaunaModels.js';
 import gsap from 'gsap';
 import { CharacterModel } from '../../models/CharacterModel.js';
 
@@ -123,23 +124,11 @@ export class MoriahScene {
       this.thicketGroup.add(bush);
     }
 
-    // Ram model (fleece body, head, curved horns)
-    const ramMat = new THREE.MeshStandardMaterial({ color: 0xd9d3c5, roughness: 0.9 });
-    const hornMat = new THREE.MeshStandardMaterial({ color: 0x3d352b, roughness: 0.6 });
-    const ramBody = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.65, 1.2), ramMat);
-    ramBody.position.y = 0.7;
-
-    const ramHead = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.5), ramMat);
-    ramHead.position.set(0, 1.1, 0.6);
-
-    const hornL = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.06, 6, 8, Math.PI * 1.4), hornMat);
-    hornL.position.set(-0.25, 1.2, 0.55);
-    hornL.rotation.y = -Math.PI / 4;
-    const hornR = hornL.clone();
-    hornR.position.x = 0.25;
-    hornR.rotation.y = Math.PI / 4;
-
-    this.thicketGroup.add(ramBody, ramHead, hornL, hornR);
+    // Ram caught by its horns
+    this.ram = createRam({ scale: 1.15 });
+    this.ram.position.set(0, 0.05, 0);
+    this.ram.rotation.y = 0.6;
+    this.thicketGroup.add(this.ram);
     this.scene.add(this.thicketGroup);
 
     // 5. Patriarch Abraham and Isaac
@@ -302,6 +291,7 @@ export class MoriahScene {
   }
 
   update(elapsed, dt) {
+    if (this.ram) { animateFauna(this.ram, elapsed, 0); this.ram.rotation.z = Math.sin(elapsed * 4) * 0.03; }
     if (this.abrahamCharacter) this.abrahamCharacter.update(dt, elapsed);
     if (this.isaacCharacter) this.isaacCharacter.update(dt, elapsed);
 

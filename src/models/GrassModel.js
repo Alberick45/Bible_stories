@@ -12,6 +12,7 @@ export class GrassField {
     this.bladeWidth = options.bladeWidth || 0.042;
     this.bladeHeight = options.bladeHeight || 1.25;
     this.heightAt = options.heightAt || ((x, z) => 0);
+    this.exclude = options.exclude || null;
     
     this.timeUniform = { value: 0 };
     this.group = new THREE.Group();
@@ -82,9 +83,13 @@ export class GrassField {
     for (let i = 0; i < this.count; i++) {
       const r = Math.sqrt(Math.random()) * this.radius;
       const a = Math.random() * Math.PI * 2;
-      const x = Math.cos(a) * r;
-      const z = Math.sin(a) * r;
-      const y = this.heightAt(x, z);
+      let x = Math.cos(a) * r;
+      let z = Math.sin(a) * r;
+      for (let t = 0; t < 8 && this.exclude && this.exclude(x, z); t++) {
+        const rr = Math.sqrt(Math.random()) * this.radius, aa = Math.random() * Math.PI * 2;
+        x = Math.cos(aa) * rr; z = Math.sin(aa) * rr;
+      }
+      const y = this.exclude && this.exclude(x, z) ? -500 : this.heightAt(x, z);
 
       dummy.position.set(x, y, z);
       // Random yaw rotation + slight lean tilt for natural organic clump look

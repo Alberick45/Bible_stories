@@ -1,10 +1,26 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { createWaterMaterial, updateWaterMaterial, createFaunaByIndex, createDoveMesh as buildDove, animateFauna } from '../../models/FaunaModels.js';
 import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
 import { createSeededRandom } from '../../utils/seededRandom.js';
 import { placeQuestCreatures } from '../../utils/questPlacement.js';
 import { isDebugMode, updateDebugOverlay, createColliderDebugGroup, createCreatureDebugMarkers } from '../../utils/debug.js';
+
+// ---- Terrain + rivers (shared so ground mesh, player, animals and plants all agree) ----
+const RIVER_START = 34, RIVER_END = 115, WATER_Y = -1.0, RIVER_HALF_WIDTH = 6.5;
+const _smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+function riverDistance(x, z) {
+  const ax = Math.abs(x), az = Math.abs(z);
+  const seg = (t, o) => Math.hypot(t - Math.min(Math.max(t, RIVER_START), RIVER_END), o);
+  return Math.min(seg(az, ax), seg(ax, az));
+}
+function isNearWater(x, z, margin = 2.5) { return riverDistance(x, z) < RIVER_HALF_WIDTH + margin; }
+function edenTerrain(x, z) {
+  const h = Math.sin(x * 0.012) * Math.cos(z * 0.012) * 5.0 + Math.sin(x * 0.06 + z * 0.04) * 1.2;
+  const w = 1 - _smooth(3.0, 13.0, riverDistance(x, z)); // carve a smooth channel
+  return h + ((WATER_Y - 0.65) - h) * w;
+}
 
 export class EdenScene {
   constructor(container) {
@@ -62,16 +78,14 @@ export class EdenScene {
     this.scene.add(this.presenceLight.target);
     
     // Terrain / Ground
-    const groundGeo = new THREE.PlaneGeometry(450, 450, 80, 80);
+    const groundGeo = new THREE.PlaneGeometry(450, 450, 220, 220);
     groundGeo.rotateX(-Math.PI / 2);
     
     const posAttr = groundGeo.attributes.position;
     for (let i = 0; i < posAttr.count; i++) {
       const x = posAttr.getX(i);
       const z = posAttr.getZ(i);
-      const h = Math.sin(x * 0.012) * Math.cos(z * 0.012) * 5.0 + 
-                Math.sin(x * 0.06 + z * 0.04) * 1.2;
-      posAttr.setY(i, h);
+      posAttr.setY(i, edenTerrain(x, z));
     }
     groundGeo.computeVertexNormals();
     
@@ -90,6 +104,7 @@ export class EdenScene {
       count: 45000,
       radius: 120,
       heightAt: (x, z) => this.getTerrainHeight(x, z),
+      exclude: (x, z) => isNearWater(x, z, 1.5),
       baseColor: 0x4e8533
     });
     this.grassField.addTo(this.scene);
@@ -99,6 +114,7 @@ export class EdenScene {
       count: 65,
       radius: 115,
       minDistFromCenter: 12,
+      exclude: (x, z) => isNearWater(x, z, 3.0),
       heightAt: (x, z) => this.getTerrainHeight(x, z)
     });
     this.organicTrees.addTo(this.scene);
@@ -111,22 +127,16 @@ export class EdenScene {
     });
     
     // Four Rivers of Eden
-    this.waterMat = new THREE.MeshStandardMaterial({
-      color: 0x125166,
-      roughness: 0.08,
-      metalness: 0.1,
-      transparent: true,
-      opacity: 0.72,
-      flatShading: true
-    });
+    this.waterMat = createWaterMaterial({ color: 0x1a6b7a, opacity: 0.78, amplitude: 0.14, frequency: 0.12, speed: 0.9, roughness: 0.06 });
     
     this.riversGroup = new THREE.Group();
     for (let r = 0; r < 4; r++) {
-      const riverGeo = new THREE.PlaneGeometry(12, 220);
+      const riverGeo = new THREE.PlaneGeometry(RIVER_HALF_WIDTH * 2 + 1, RIVER_END - RIVER_START, 24, 120);
       riverGeo.rotateX(-Math.PI / 2);
       const river = new THREE.Mesh(riverGeo, this.waterMat);
-      river.rotation.y = (r * Math.PI) / 2;
-      river.position.set(0, -1.45, 0);
+      const rot = (r * Math.PI) / 2, mid = (RIVER_START + RIVER_END) / 2;
+      river.rotation.y = rot;
+      river.position.set(Math.sin(rot) * mid, WATER_Y, Math.cos(rot) * mid);
       this.riversGroup.add(river);
     }
     this.scene.add(this.riversGroup);
@@ -150,6 +160,7 @@ export class EdenScene {
       const radius = 6 + Math.random() * 95;
       const gx = Math.cos(angle) * radius;
       const gz = Math.sin(angle) * radius;
+      if (isNearWater(gx, gz, 1.0)) continue;
       const gy = this.getTerrainHeight(gx, gz);
       grass.position.set(gx, gy, gz);
       grass.scale.setScalar(0.8 + Math.random() * 0.6);
@@ -171,6 +182,7 @@ export class EdenScene {
       const radius = 5 + Math.random() * 80;
       const fx = Math.cos(angle) * radius;
       const fz = Math.sin(angle) * radius;
+      if (isNearWater(fx, fz, 1.0)) continue;
       const fy = this.getTerrainHeight(fx, fz);
       flower.position.set(fx, fy, fz);
       flower.scale.setScalar(0.8 + Math.random() * 0.6);
@@ -203,6 +215,7 @@ export class EdenScene {
       const radius = 18 + Math.random() * 95;
       const tx = Math.cos(angle) * radius;
       const tz = Math.sin(angle) * radius;
+      if (isNearWater(tx, tz, 3.0)) continue;
       const ty = this.getTerrainHeight(tx, tz);
       tree.position.set(tx, ty, tz);
       tree.scale.setScalar(0.8 + Math.random() * 0.9);
@@ -574,6 +587,7 @@ export class EdenScene {
     this.colliders.clear();
     if (this.treeGroup) this.treeGroup.children.forEach(obj => { const pos=new THREE.Vector3(); obj.getWorldPosition(pos); this.colliders.insert(pos.x,pos.z,0.9,obj); });
     if (this.organicTrees?.positions) this.organicTrees.positions.forEach(p=>this.colliders.insert(p.x,p.z,p.r||0.9,this.organicTrees));
+    this.colliders.insert(0, 0, 1.4, this.centerTree); // Tree of Knowledge trunk
     this.scene.traverse(obj => { if (obj.userData?.colliderRadius) { const pos=new THREE.Vector3(); obj.getWorldPosition(pos); this.colliders.insert(pos.x,pos.z,obj.userData.colliderRadius,obj); } });
     if (this.debugMode) { if(this.debugColliderGroup){this.scene.remove(this.debugColliderGroup);} this.debugColliderGroup=createColliderDebugGroup(this.colliders); this.scene.add(this.debugColliderGroup); }
     if (this.debugMode && this.animalGroup) {
@@ -586,16 +600,7 @@ export class EdenScene {
   checkCollision(x,z,r=0.45){ return resolveCircleCollisions(x,z,r,this.colliders,this.collisionQuery); }
   applyCameraObstacleAvoidance(desired,target){ const dir=new THREE.Vector3().subVectors(desired,target); const dist=dir.length(); if(dist<0.001) return desired; dir.normalize(); const ray=new THREE.Raycaster(target,dir,0.5,dist); const obs=[]; if(this.treeGroup) obs.push(this.treeGroup); if(this.organicTrees?.group) obs.push(this.organicTrees.group); const hits=ray.intersectObjects(obs,true); if(hits.length){ return target.clone().add(dir.multiplyScalar(Math.max(0.8,hits[0].distance-0.35))); } return desired; }
   getTerrainHeight(x, z) {
-    const h = Math.sin(x * 0.012) * Math.cos(z * 0.012) * 5.0 + 
-              Math.sin(x * 0.06 + z * 0.04) * 1.2;
-    return h + this.ground.position.y;
-  }
-  
-  checkCollision(newX, newZ) {
-    // Tree of Knowledge center check
-    const dist = Math.sqrt(newX * newX + newZ * newZ);
-    if (dist < 1.35) return true;
-    return false;
+    return edenTerrain(x, z) + this.ground.position.y;
   }
   
   onWindowResize() {
@@ -859,7 +864,10 @@ export class EdenScene {
           duration: 3.0 + index,
           onUpdate: () => {
             animal.position.y = this.getTerrainHeight(animal.position.x, animal.position.z);
-            animal.lookAt(this.adam.position.x, animal.position.y, this.adam.position.z);
+            if (this.adam && this.adam.position) {
+              const lookTarget = new THREE.Vector3(this.adam.position.x, animal.position.y, this.adam.position.z);
+              animal.lookAt(lookTarget);
+            }
           }
         });
       });
@@ -907,8 +915,8 @@ export class EdenScene {
   async animateCreationOfEve() {
     return new Promise(resolve => {
       // Golden divine glow on Adam's side
-      const glowGeo = new THREE.SphereGeometry(1.2, 32, 32);
-      const glowMat = new THREE.MeshBasicMaterial({ color: 0xffeebb, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending });
+      const glowGeo = new THREE.SphereGeometry(0.9, 32, 32);
+      const glowMat = new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false, fog: true });
       const glow = new THREE.Mesh(glowGeo, glowMat);
       if (this.adam) {
         glow.position.copy(this.adam.position);
@@ -916,8 +924,8 @@ export class EdenScene {
       }
       this.scene.add(glow);
 
-      gsap.to(glowMat, { opacity: 0.9, duration: 3.0, yoyo: true, repeat: 1 });
-      gsap.to(glow.scale, { x: 2.5, y: 2.5, z: 2.5, duration: 6.0 });
+      gsap.to(glowMat, { opacity: 0.32, duration: 3.0, yoyo: true, repeat: 1 });
+      gsap.to(glow.scale, { x: 1.8, y: 1.8, z: 1.8, duration: 6.0 });
 
       // After 3 seconds (peak of glow), Eve appears
       setTimeout(() => {
@@ -965,18 +973,7 @@ export class EdenScene {
   update(time, dt) {
     const elapsed = time;
     
-    // Wave animation on rivers
-    this.riversGroup.children.forEach(river => {
-      const riverPos = river.geometry.attributes.position;
-      for (let i = 0; i < riverPos.count; i++) {
-        const x = riverPos.getX(i);
-        const z = riverPos.getZ(i);
-        const wave = Math.sin(x * 0.04 + elapsed * 0.8) * Math.cos(z * 0.04 + elapsed * 0.7) * 0.18;
-        riverPos.setY(i, wave);
-      }
-      river.geometry.computeVertexNormals();
-      riverPos.needsUpdate = true;
-    });
+    updateWaterMaterial(this.waterMat, elapsed);
     
     // Pulse Knowledge fruits
     if (this.forbiddenFruits && !this.isFallen) {
@@ -1007,6 +1004,8 @@ export class EdenScene {
         // Animate hovering beacon above interactable creatures
         if (animal.userData && animal.userData.beacon) {
           animal.userData.beacon.rotation.y = elapsed * 2.5;
+          // never let the additive beacon wash out the screen when the camera is near it
+          if (animal.userData.beaconHolder) animal.userData.beaconHolder.visible = this.camera.position.distanceTo(animal.position) > 3.0;
           animal.userData.beacon.position.y = (animal.userData.type === 'dove' ? 1.05 : 1.35) + Math.sin(elapsed * 3.5 + idx) * 0.08;
         }
 
@@ -1019,6 +1018,7 @@ export class EdenScene {
         }
 
         const speed = animal.userData.speed || 0;
+        animateFauna(animal, elapsed, speed > 0 ? 1 : 0);
         if (speed > 0) {
           if (!this.isFallen && Math.random() < 0.015) {
             animal.userData.wanderAngle += (Math.random() - 0.5) * 2.0;
@@ -1239,172 +1239,23 @@ export class EdenScene {
     }
   }
 
-  createLionMesh() {
-    const group = new THREE.Group();
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xd6993a, roughness: 0.8 });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.55, 1.2), bodyMat);
-    body.position.y = 0.65;
-    body.castShadow = true;
-    group.add(body);
-
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.42), bodyMat);
-    head.position.set(0, 0.95, 0.58);
-    head.castShadow = true;
-    group.add(head);
-
-    const maneMat = new THREE.MeshStandardMaterial({ color: 0x4a2a14, roughness: 0.9 });
-    const mane = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.52, 0.62, 8), maneMat);
-    mane.position.set(0, 0.95, 0.44);
-    mane.rotation.x = Math.PI / 3;
-    mane.castShadow = true;
-    group.add(mane);
-
-    const legGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.55, 5);
-    const legPositions = [[-0.25, 0.28, 0.38], [0.25, 0.28, 0.38], [-0.25, 0.28, -0.38], [0.25, 0.28, -0.38]];
-    legPositions.forEach(pos => {
-      const leg = new THREE.Mesh(legGeo, bodyMat);
-      leg.position.set(...pos);
-      group.add(leg);
-    });
-
-    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 4), bodyMat);
-    tail.position.set(0, 0.65, -0.7);
-    tail.rotation.x = -Math.PI / 4;
-    group.add(tail);
-    return group;
-  }
-
-  createLambMesh() {
-    const group = new THREE.Group();
-    const woolMat = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.95, flatShading: true });
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.48, 6, 6), woolMat);
-    body.scale.set(1.3, 1.0, 1.0);
-    body.position.y = 0.58;
-    body.castShadow = true;
-    group.add(body);
-
-    const faceMat = new THREE.MeshStandardMaterial({ color: 0x2b2520, roughness: 0.9 });
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 5, 5), faceMat);
-    head.position.set(0, 0.78, 0.55);
-    group.add(head);
-
-    const earL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.04, 0.06), faceMat);
-    earL.position.set(-0.18, 0.82, 0.52);
-    earL.rotation.z = -0.3;
-    const earR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.04, 0.06), faceMat);
-    earR.position.set(0.18, 0.82, 0.52);
-    earR.rotation.z = 0.3;
-    group.add(earL, earR);
-
-    const legGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.48, 4);
-    const legPositions = [[-0.2, 0.24, 0.28], [0.2, 0.24, 0.28], [-0.2, 0.24, -0.28], [0.2, 0.24, -0.28]];
-    legPositions.forEach(pos => {
-      const leg = new THREE.Mesh(legGeo, faceMat);
-      leg.position.set(...pos);
-      group.add(leg);
-    });
-    return group;
-  }
-
-  createOxMesh() {
-    const group = new THREE.Group();
-    const oxMat = new THREE.MeshStandardMaterial({ color: 0x5a2d12, roughness: 0.85 });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.75, 1.5), oxMat);
-    body.position.y = 0.75;
-    body.castShadow = true;
-    group.add(body);
-
-    const hump = new THREE.Mesh(new THREE.SphereGeometry(0.35, 5, 5), oxMat);
-    hump.position.set(0, 1.15, 0.25);
-    group.add(hump);
-
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.48), oxMat);
-    head.position.set(0, 0.95, 0.85);
-    group.add(head);
-
-    const hornMat = new THREE.MeshStandardMaterial({ color: 0xdfc99c, roughness: 0.4 });
-    const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.42, 5), hornMat);
-    hornL.position.set(-0.24, 1.25, 0.78);
-    hornL.rotation.z = 0.65;
-    hornL.rotation.x = -0.3;
-    const hornR = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.42, 5), hornMat);
-    hornR.position.set(0.24, 1.25, 0.78);
-    hornR.rotation.z = -0.65;
-    hornR.rotation.x = -0.3;
-    group.add(hornL, hornR);
-
-    const legGeo = new THREE.CylinderGeometry(0.09, 0.08, 0.65, 5);
-    const legPositions = [[-0.3, 0.32, 0.5], [0.3, 0.32, 0.5], [-0.3, 0.32, -0.5], [0.3, 0.32, -0.5]];
-    legPositions.forEach(pos => {
-      const leg = new THREE.Mesh(legGeo, oxMat);
-      leg.position.set(...pos);
-      group.add(leg);
-    });
-    return group;
-  }
-
-  createStagMesh() {
-    const group = new THREE.Group();
-    const stagMat = new THREE.MeshStandardMaterial({ color: 0xb57845, roughness: 0.8 });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.55, 1.15), stagMat);
-    body.position.y = 0.75;
-    body.castShadow = true;
-    group.add(body);
-
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.55, 5), stagMat);
-    neck.position.set(0, 1.05, 0.45);
-    neck.rotation.x = -0.4;
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.32), stagMat);
-    head.position.set(0, 1.32, 0.58);
-    group.add(neck, head);
-
-    const antlerMat = new THREE.MeshStandardMaterial({ color: 0xd8ceb5, roughness: 0.7 });
-    for (let s of [-1, 1]) {
-      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.48, 4), antlerMat);
-      beam.position.set(s * 0.14, 1.55, 0.52);
-      beam.rotation.z = s * -0.4;
-      const tine = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.22, 4), antlerMat);
-      tine.position.set(s * 0.22, 1.65, 0.56);
-      tine.rotation.z = s * -0.8;
-      group.add(beam, tine);
-    }
-
-    const legGeo = new THREE.CylinderGeometry(0.05, 0.04, 0.75, 4);
-    const legPositions = [[-0.2, 0.38, 0.42], [0.2, 0.38, 0.42], [-0.2, 0.38, -0.42], [0.2, 0.38, -0.42]];
-    legPositions.forEach(pos => {
-      const leg = new THREE.Mesh(legGeo, stagMat);
-      leg.position.set(...pos);
-      group.add(leg);
-    });
-    return group;
-  }
+  createLionMesh() { return createFaunaByIndex(0); }
+  createLambMesh() { return createFaunaByIndex(7); }
+  createOxMesh() { return createFaunaByIndex(9); }
+  createStagMesh() { return createFaunaByIndex(10); }
 
   createDoveMesh() {
     const group = new THREE.Group();
-    const rockMat = new THREE.MeshStandardMaterial({ color: 0x586354, roughness: 0.95 });
-    const rock = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.5, 0.45, 6), rockMat);
-    rock.position.y = 0.22;
+    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 1), new THREE.MeshStandardMaterial({ color: 0x6d7569, roughness: 0.95 }));
+    rock.scale.set(1.1, 0.6, 1);
+    rock.position.y = 0.2;
     rock.castShadow = true;
     group.add(rock);
-
-    const doveMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 6), doveMat);
-    body.position.set(0, 0.55, 0);
-    body.scale.set(0.9, 0.85, 1.3);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 5, 5), doveMat);
-    head.position.set(0, 0.72, 0.16);
-
-    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.1, 4), new THREE.MeshStandardMaterial({ color: 0xffcc00 }));
-    beak.position.set(0, 0.7, 0.28);
-    beak.rotation.x = Math.PI / 2;
-
-    const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.18), doveMat);
-    wingL.position.set(-0.26, 0.6, 0);
-    wingL.rotation.z = -0.25;
-    const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.18), doveMat);
-    wingR.position.set(0.26, 0.6, 0);
-    wingR.rotation.z = 0.25;
-    group.add(body, head, beak, wingL, wingR);
+    const dove = buildDove(false);
+    dove.position.y = 0.38;
+    dove.scale.setScalar(1.6);
+    group.add(dove);
+    group.rig = dove.rig;
     return group;
   }
 

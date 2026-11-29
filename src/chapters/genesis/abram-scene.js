@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
+import { createFaunaByIndex, createFaunaByName, animateFauna } from '../../models/FaunaModels.js';
 import { CharacterModel } from '../../models/CharacterModel.js';
 
 export class AbramScene {
@@ -108,6 +109,20 @@ export class AbramScene {
     // 3. Abram's Nomad Encampment (Goatskin Tent, Campfire, Altar)
     this.campGroup = new THREE.Group();
     this.scene.add(this.campGroup);
+
+    // Livestock: sheep, goats, camels grazing around the camp
+    this.livestock = [];
+    ['Sheep','Sheep','Goat','Sheep','Goat','Camel','Camel','Sheep','Goat'].forEach((nm, i) => {
+      const a = i * 2.4 + 0.5, r = 11 + (i % 4) * 3.2;
+      const an = createFaunaByName(nm);
+      const ax = Math.cos(a) * r, az = Math.sin(a) * r;
+      an.position.set(ax, this.getTerrainHeight(ax, az), az);
+      an.rotation.y = Math.random() * 6.28;
+      an.userData.wander = Math.random() * 6.28;
+      an.userData.home = { x: ax, z: az };
+      this.scene.add(an);
+      this.livestock.push(an);
+    });
 
     // Large Bedouin Goatskin Tent
     const tentMat = new THREE.MeshStandardMaterial({ color: 0x3d2b1f, roughness: 0.92 });
@@ -346,6 +361,15 @@ export class AbramScene {
     this.starWaypoints.forEach((wp, idx) => {
       wp.children[1].rotation.y = elapsed * 2.5 + idx;
       wp.children[1].rotation.x = Math.sin(elapsed * 2.0 + idx) * 0.3;
+    });
+
+    if (this.livestock) this.livestock.forEach(an => {
+      const u = an.userData; u.wander += (Math.random() - 0.5) * 0.08;
+      const nx = an.position.x + Math.sin(u.wander) * dt * 0.25, nz = an.position.z + Math.cos(u.wander) * dt * 0.25;
+      if (Math.hypot(nx - u.home.x, nz - u.home.z) < 5) {
+        an.position.set(nx, this.getTerrainHeight(nx, nz), nz); an.rotation.y = u.wander;
+      } else u.wander += Math.PI;
+      animateFauna(an, elapsed, 0.6);
     });
 
     if (this.abramCharacter) this.abramCharacter.update(dt, elapsed);

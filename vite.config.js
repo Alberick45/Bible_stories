@@ -85,6 +85,14 @@ export default defineConfig({
   build: {
     copyPublicDir: false,
     chunkSizeWarningLimit: 100000, // 100MB — TTS models are huge
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three/')) return 'vendor-three';
+          if (id.includes('node_modules/gsap/')) return 'vendor-gsap';
+        },
+      },
+    },
     commonjsOptions: {
       transformMixedEsModules: true,
     },

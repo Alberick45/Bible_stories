@@ -341,7 +341,7 @@ async function loadScene(sceneName) {
   function tick(timestamp) {
     if (thisSeqId !== window.currentSequenceId || !window.sceneEngine) return;
     const elapsed = timestamp * 0.001;
-    const dt = elapsed - lastTime;
+    const dt = lastTime ? Math.min(elapsed - lastTime, 0.1) : 0.016;
     lastTime = elapsed;
     
     // Project speech bubbles above character models
@@ -364,22 +364,18 @@ async function loadScene(sceneName) {
   }
 
   // Instantiation
-  if (sceneName === 'creation') {
-    window.sceneEngine = new CreationScene(canvasWrap);
-  } else if (sceneName === 'eden') {
-    window.sceneEngine = new EdenScene(canvasWrap);
-  } else if (sceneName === 'cainabel') {
-    window.sceneEngine = new CainAbelScene(canvasWrap);
-  } else if (sceneName === 'noah') {
-    window.sceneEngine = new NoahScene(canvasWrap);
-  } else if (sceneName === 'babel') {
-    window.sceneEngine = new BabelScene(canvasWrap);
-  } else if (sceneName === 'abram') {
-    window.sceneEngine = new AbramScene(canvasWrap);
-  } else if (sceneName === 'moriah') {
-    window.sceneEngine = new MoriahScene(canvasWrap);
-  } else if (sceneName === 'bethel') {
-    window.sceneEngine = new BethelScene(canvasWrap);
+  try {
+    const engine = await createScene(sceneName, canvasWrap);
+    if (thisSeqId !== window.currentSequenceId) {
+      // A newer loadScene superseded this one while the chunk loaded: discard this engine
+      try { engine.renderer && engine.renderer.dispose(); if (engine.renderer && engine.renderer.domElement.parentNode) engine.renderer.domElement.parentNode.removeChild(engine.renderer.domElement); } catch (_) {}
+      return;
+    }
+    window.sceneEngine = engine;
+  } catch (e) {
+    console.error('[loadScene] Failed to create scene:', e);
+    if (sceneLoaderEl) sceneLoaderEl.classList.remove('show');
+    return;
   }
 
   if (window.sceneEngine) {
@@ -510,7 +506,7 @@ function setupInteractiveGameplay(scene) {
             if (target) {
               const tx=target.x + (idx?0.8:-0.2), tz=target.z + (idx?0.6:-0.6);
               const dx=tx-a.position.x, dz=tz-a.position.z; const dd=Math.hypot(dx,dz);
-              if (dd>0.6) { a.position.x += (dx/dd)*0.08; a.position.z += (dz/dd)*0.08; a.position.y = engine.getTerrainHeight(a.position.x,a.position.z); a.lookAt(tx,a.position.y,tz); }
+              if (dd>0.6) { a.position.x += (dx/dd)*0.08; a.position.z += (dz/dd)*0.08; a.position.y = engine.getTerrainHeight(a.position.x,a.position.z); a.lookAt(tx,a.position.y,tz); if (typeof engine.animateFaunaWalk === 'function') engine.animateFaunaWalk(a, gsap.ticker.time); }
               if (pair.herded && Math.hypot(a.position.x, a.position.z) < 3.5) a.visible = false;
             }
           });

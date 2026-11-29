@@ -12,6 +12,8 @@ export class TreeGroup {
     this.heightAt = options.heightAt || ((x, z) => 0);
     this.barkColor = options.barkColor || 0x6e5138;
     this.leafColor = options.leafColor || 0x3d7a2e;
+    this.exclude = options.exclude || null;
+    this.positions = []; // {x,z,r} trunk colliders for the scene's collision hash
 
     this.trunks = null;
     this.blobs = null;
@@ -66,6 +68,7 @@ export class TreeGroup {
       const z = (Math.random() - 0.5) * this.radius * 2;
       const dist = Math.hypot(x, z);
       if (dist < this.minDistFromCenter) continue;
+      if (this.exclude && this.exclude(x, z)) continue;
 
       const s = 0.85 + Math.random() * 1.35;
       const y = this.heightAt(x, z);
@@ -90,8 +93,12 @@ export class TreeGroup {
         this.blobs.setMatrixAt(bi++, dummy.matrix);
       }
 
+      this.positions.push({ x, z, r: 0.5 * s + 0.2 });
       createdCount++;
     }
+    // hide unused instances (when exclusion left fewer trees than requested)
+    this.trunks.count = createdCount;
+    this.blobs.count = createdCount * this.blobsPerTree;
 
     this.trunks.instanceMatrix.needsUpdate = true;
     this.blobs.instanceMatrix.needsUpdate = true;

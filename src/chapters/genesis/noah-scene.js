@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { createFaunaByIndex, createDoveMesh, animateFauna, animateFlight, createWaterMaterial, updateWaterMaterial } from '../../models/FaunaModels.js';
 import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
 import { createSeededRandom } from '../../utils/seededRandom.js';
 import { placeQuestCreatures } from '../../utils/questPlacement.js';
@@ -18,7 +19,11 @@ export class NoahScene {
     this.keys = {};
     
     this.joystickVector = new THREE.Vector2(0, 0);
-    
+    this.colliders = new SpatialHash2D(8);
+    this.collisionQuery = [];
+    this.debugMode = isDebugMode();
+    this.debugColliderGroup = null;
+
     this.yaw = Math.PI;
     this.pitch = 0.28;
     this.targetYaw = Math.PI;
@@ -370,29 +375,17 @@ export class NoahScene {
     this.buildWorldColliders();
     
     // --- FLYING DOVE MODEL (EPILOGUE) ---
-    this.dove = new THREE.Group();
-    const doveMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const doveBody = new THREE.Mesh(new THREE.SphereGeometry(0.12, 5, 5), doveMat);
-    doveBody.scale.set(1.4, 1.0, 1.0);
-    this.doveWingL = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.08, 0.22), doveMat);
-    this.doveWingL.position.set(-0.08, 0.05, 0);
-    this.doveWingR = this.doveWingL.clone(); this.doveWingR.position.x = 0.08;
-    this.dove.add(doveBody, this.doveWingL, this.doveWingR);
+    this.dove = createDoveMesh(true);
+    this.dove.rig.flapSpeed = 14;
+    this.dove.scale.setScalar(1.4);
     this.dove.position.set(0, 4.5, 0);
     this.dove.visible = false;
     this.scene.add(this.dove);
     
     // --- FLOOD WATER PLANE (Boundless Ocean) ---
-    const waterGeo = new THREE.PlaneGeometry(1400, 1400, 48, 48);
+    const waterGeo = new THREE.PlaneGeometry(1400, 1400, 220, 220);
     waterGeo.rotateX(-Math.PI / 2);
-    this.waterMat = new THREE.MeshStandardMaterial({
-      color: 0x0c1e2e,
-      transparent: true,
-      opacity: 0.94,
-      roughness: 0.1,
-      metalness: 0.85,
-      flatShading: true
-    });
+    this.waterMat = createWaterMaterial({ color: 0x14344a, opacity: 0.94, amplitude: 0.9, frequency: 0.035, speed: 1.4, roughness: 0.14, metalness: 0.45 });
     this.waterPlane = new THREE.Mesh(waterGeo, this.waterMat);
     this.waterPlane.position.y = this.waterHeight;
     this.scene.add(this.waterPlane);
@@ -629,19 +622,7 @@ export class NoahScene {
 
   animateFaunaWalk(animal, time) {
     if (!animal) return;
-    // If mammal, swing legs (children indices 2, 3, 4, 5)
-    if (animal.children && animal.children.length >= 6) {
-      const swing = Math.sin(time * 14.0) * 0.45;
-      if (animal.children[2]) animal.children[2].rotation.x = swing;
-      if (animal.children[3]) animal.children[3].rotation.x = -swing;
-      if (animal.children[4]) animal.children[4].rotation.x = -swing;
-      if (animal.children[5]) animal.children[5].rotation.x = swing;
-    } else if (animal.children && animal.children.length >= 4) {
-      // Birds: flap wings
-      const beat = Math.sin(time * 22.0) * 0.7;
-      if (animal.children[2]) animal.children[2].rotation.x = beat;
-      if (animal.children[3]) animal.children[3].rotation.x = -beat;
-    }
+    animateFauna(animal, time, 1);
   }
 
   animateEnterArk() {
@@ -1169,94 +1150,7 @@ export class NoahScene {
   }
   
   createProceduralFauna(index, x, z) {
-    const animalNames = [
-      "Lion", "Tiger", "Bear", "Elephant", "Giraffe", "Zebra", "Horse", "Sheep", "Goat", "Cow", 
-      "Deer", "Wolf", "Fox", "Rabbit", "Squirrel", "Kangaroo", "Panda", "Koala", "Camel", "Hippo", 
-      "Rhino", "Leopard", "Cheetah", "Hyena", "Otter", "Badger", "Monkey", "Gorilla", "Chimpanzee", "Elk",
-      "Eagle", "Hawk", "Falcon", "Owl", "Parrot", "Penguin", "Flamingo", "Peacock", "Swan", "Duck", 
-      "Goose", "Sparrow", "Robin", "Bluejay", "Cardinal", "Crow", "Raven", "Seagull", "Dove", "Pigeon",
-      "Snake", "Lizard", "Turtle", "Frog", "Crocodile", "Alligator", "Chameleon", "Gecko", "Iguana", "Snail"
-    ];
-    const name = animalNames[index % animalNames.length];
-    const grp = new THREE.Group();
-    grp.name = name;
-
-    const skinColorTable = [
-      0xcc9a41, 0xea761e, 0x5a483a, 0x8a9296, 0xefdeaa, 0x1f1f1f, 0x5a483a, 0xf6f6f6, 0xdfdfdf, 0xc2a68a,
-      0x8f6a45, 0x7c858a, 0xa66d3f, 0xc7c5bc, 0xb8860b, 0xa0522d, 0xffffff, 0xc0c0c0, 0xb87333, 0x556b2f,
-      0x808080, 0xe0a96d, 0xe3a857, 0x8b5a2b, 0x4a5d4e, 0x3d3d3d, 0x3b2d19, 0x222222, 0x3a3028, 0x6e563a
-    ];
-    const birdColorTable = [
-      0x4682b4, 0x8b0000, 0x2e8b57, 0x556b2f, 0xff8c00, 0xffd700, 0xff69b4, 0x00bfff, 0xffffff, 0xdcdcdc,
-      0x708090, 0x483d8b, 0x008080, 0x000080, 0xcd853f, 0x800080, 0xbc8f8f, 0xf5deb3, 0xe6e6fa, 0xfff0f5
-    ];
-
-    const skinMat = new THREE.MeshStandardMaterial({ 
-      color: index % 60 < 30 ? skinColorTable[index % 30] : (index % 60 < 50 ? birdColorTable[index % 20] : 0x3d5c22), 
-      roughness: 0.9, 
-      flatShading: true 
-    });
-
-    const isMammal = (index % 60) < 30;
-    const isBird = (index % 60) >= 30 && (index % 60) < 50;
-
-    if (isMammal) {
-      const body = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.28, 0.52), skinMat);
-      body.position.y = 0.32;
-      body.castShadow = true;
-      grp.add(body);
-
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.18), skinMat);
-      head.position.set(0, 0.5, 0.22);
-      head.castShadow = true;
-      grp.add(head);
-
-      for (let xOff of [-0.12, 0.12]) {
-        for (let zOff of [-0.18, 0.18]) {
-          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.2, 0.07), skinMat);
-          leg.position.set(xOff, 0.1, zOff);
-          leg.castShadow = true;
-          grp.add(leg);
-        }
-      }
-    } else if (isBird) {
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.12, 5, 5), skinMat);
-      body.scale.set(1.3, 1.0, 1.0);
-      body.position.y = 0.25;
-      body.castShadow = true;
-      grp.add(body);
-
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.06, 4, 4), skinMat);
-      head.position.set(0.12, 0.34, 0);
-      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.07, 4), new THREE.MeshStandardMaterial({ color: 0xffa500 }));
-      beak.position.set(0.16, 0.34, 0);
-      beak.rotation.z = -Math.PI / 2;
-      grp.add(head, beak);
-
-      const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.08, 0.18), skinMat);
-      wingL.position.set(-0.1, 0.27, 0);
-      grp.add(wingL);
-      const wingR = wingL.clone(); wingR.position.x = 0.1;
-      grp.add(wingR);
-
-      const legHeight = 0.06;
-      for (let xOff of [-0.04, 0.04]) {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, legHeight, 4), skinMat);
-        leg.position.set(xOff, legHeight / 2, 0);
-        grp.add(leg);
-      }
-    } else {
-      const segmentsGroup = new THREE.Group();
-      const length = 5;
-      for (let s = 0; s < length; s++) {
-        const seg = new THREE.Mesh(new THREE.SphereGeometry(0.05 - s * 0.003, 4, 4), skinMat);
-        seg.position.set(-s * 0.06, 0.03, Math.sin(s * 0.8) * 0.04);
-        seg.castShadow = true;
-        segmentsGroup.add(seg);
-      }
-      grp.add(segmentsGroup);
-    }
-
+    const grp = createFaunaByIndex(index, { scale: 0.85 });
     grp.position.set(x, this.getTerrainHeight(x, z), z);
     return grp;
   }
@@ -1390,6 +1284,8 @@ export class NoahScene {
       posAttr.needsUpdate = true;
     }
     
+    updateWaterMaterial(this.waterMat, elapsed);
+
     // Flood water rise & gradual submergence
     if (this.waterRising) {
       if (this.waterHeight < 21.0) {
@@ -1440,9 +1336,7 @@ export class NoahScene {
     
     // Animate flying dove wing beats
     if (this.dove.visible) {
-      const beat = Math.sin(elapsed * 15.0) * 0.8;
-      this.doveWingL.rotation.x = beat;
-      this.doveWingR.rotation.x = -beat;
+      animateFlight(this.dove, elapsed);
     }
     
     // Animate bird flapping and idle grazing in animal list

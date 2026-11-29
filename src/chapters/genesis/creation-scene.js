@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { createFaunaByIndex, createSeaCreature, createFlyingBird, animateFauna, animateFlight, animateSeaCreature, createWaterMaterial, updateWaterMaterial } from '../../models/FaunaModels.js';
 import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
 import { createSeededRandom } from '../../utils/seededRandom.js';
 import { placeQuestCreatures } from '../../utils/questPlacement.js';
@@ -152,103 +153,9 @@ export class CreationScene {
   }
 
   createProceduralFauna(index, x, z) {
-    const animalNames = [
-      "Lion", "Tiger", "Bear", "Elephant", "Giraffe", "Zebra", "Horse", "Sheep", "Goat", "Cow", 
-      "Deer", "Wolf", "Fox", "Rabbit", "Squirrel", "Kangaroo", "Panda", "Koala", "Camel", "Hippo", 
-      "Rhino", "Leopard", "Cheetah", "Hyena", "Otter", "Badger", "Monkey", "Gorilla", "Chimpanzee", "Elk",
-      "Eagle", "Hawk", "Falcon", "Owl", "Parrot", "Penguin", "Flamingo", "Peacock", "Swan", "Duck", 
-      "Goose", "Sparrow", "Robin", "Bluejay", "Cardinal", "Crow", "Raven", "Seagull", "Dove", "Pigeon",
-      "Snake", "Lizard", "Turtle", "Frog", "Crocodile", "Alligator", "Chameleon", "Gecko", "Iguana", "Snail"
-    ];
-    const name = animalNames[index % animalNames.length];
-    const grp = new THREE.Group();
-    grp.name = name;
-
-    const skinColorTable = [
-      0xcc9a41, 0xea761e, 0x5a483a, 0x8a9296, 0xefdeaa, 0x1f1f1f, 0x5a483a, 0xf6f6f6, 0xdfdfdf, 0xc2a68a,
-      0x8f6a45, 0x7c858a, 0xa66d3f, 0xc7c5bc, 0xb8860b, 0xa0522d, 0xffffff, 0xc0c0c0, 0xb87333, 0x556b2f,
-      0x808080, 0xe0a96d, 0xe3a857, 0x8b5a2b, 0x4a5d4e, 0x3d3d3d, 0x3b2d19, 0x222222, 0x3a3028, 0x6e563a
-    ];
-    const birdColorTable = [
-      0x4682b4, 0x8b0000, 0x2e8b57, 0x556b2f, 0xff8c00, 0xffd700, 0xff69b4, 0x00bfff, 0xffffff, 0xdcdcdc,
-      0x708090, 0x483d8b, 0x008080, 0x000080, 0xcd853f, 0x800080, 0xbc8f8f, 0xf5deb3, 0xe6e6fa, 0xfff0f5
-    ];
-
-    const skinMat = new THREE.MeshStandardMaterial({ 
-      color: index % 60 < 30 ? skinColorTable[index % 30] : (index % 60 < 50 ? birdColorTable[index % 20] : 0x3d5c22), 
-      roughness: 0.9, 
-      flatShading: true 
-    });
-
-    const isMammal = (index % 60) < 30;
-    const isBird = (index % 60) >= 30 && (index % 60) < 50;
-    const isCreeping = (index % 60) >= 50;
-
-    if (isMammal) {
-      const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.42, 0.8), skinMat);
-      body.position.y = 0.5;
-      body.castShadow = true;
-      grp.add(body);
-
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), skinMat);
-      head.position.set(0, 0.8, 0.35);
-      head.castShadow = true;
-      grp.add(head);
-
-      for (let xOff of [-0.18, 0.18]) {
-        for (let zOff of [-0.28, 0.28]) {
-          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.32, 0.1), skinMat);
-          leg.position.set(xOff, 0.16, zOff);
-          leg.castShadow = true;
-          grp.add(leg);
-        }
-      }
-    } else if (isBird) {
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.18, 5, 5), skinMat);
-      body.scale.set(1.4, 1.0, 1.0);
-      body.position.y = 0.42;
-      body.castShadow = true;
-      grp.add(body);
-
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.08, 4, 4), skinMat);
-      head.position.set(0.18, 0.54, 0);
-      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.1, 4), new THREE.MeshStandardMaterial({ color: 0xffa500 }));
-      beak.position.set(0.24, 0.54, 0);
-      beak.rotation.z = -Math.PI / 2;
-      grp.add(head, beak);
-
-      const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.3), skinMat);
-      wingL.position.set(-0.16, 0.44, 0);
-      wingL.rotation.y = 0.25;
-      grp.add(wingL);
-      const wingR = wingL.clone(); wingR.position.x = 0.16; wingR.rotation.y = -0.25;
-      grp.add(wingR);
-
-      const legHeight = (index % 2 === 1) ? 0.38 : 0.08;
-      for (let xOff of [-0.06, 0.06]) {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, legHeight, 4), skinMat);
-        leg.position.set(xOff, legHeight / 2, 0);
-        grp.add(leg);
-      }
-      body.position.y = legHeight + 0.1;
-      head.position.y = legHeight + 0.22;
-      beak.position.y = legHeight + 0.22;
-      wingL.position.y = legHeight + 0.12;
-      wingR.position.y = legHeight + 0.12;
-    } else {
-      const segmentsGroup = new THREE.Group();
-      const length = 5 + (index % 4);
-      for (let s = 0; s < length; s++) {
-        const seg = new THREE.Mesh(new THREE.SphereGeometry(0.08 - s * 0.005, 4, 4), skinMat);
-        seg.position.set(-s * 0.09, 0.06, Math.sin(s * 0.8) * 0.06);
-        seg.castShadow = true;
-        segmentsGroup.add(seg);
-      }
-      grp.add(segmentsGroup);
-    }
-
+    const grp = createFaunaByIndex(index);
     grp.position.set(x, this.getTerrainHeight(x, z), z);
-    grp.userData = { wanderAngle: Math.random() * Math.PI * 2, speed: 0.2 + (index % 3) * 0.1 };
+    grp.userData = Object.assign(grp.userData || {}, { wanderAngle: Math.random() * Math.PI * 2, speed: 0.2 + (index % 3) * 0.1 });
     return grp;
   }
 
@@ -339,15 +246,8 @@ export class CreationScene {
     });
     
     // 7. Water Plane
-    this.waterMat = new THREE.MeshStandardMaterial({
-      color: 0x0c314a,
-      roughness: 0.1,
-      metalness: 0.15,
-      transparent: true,
-      opacity: 0.0,
-      flatShading: true
-    });
-    this.waterGeo = new THREE.PlaneGeometry(500, 500, 60, 60);
+    this.waterMat = createWaterMaterial({ color: 0x0f4c75, opacity: 0.0, amplitude: 0.35, frequency: 0.05, speed: 1.0 });
+    this.waterGeo = new THREE.PlaneGeometry(500, 500, 160, 160);
     this.waterGeo.rotateX(-Math.PI / 2);
     this.water = new THREE.Mesh(this.waterGeo, this.waterMat);
     this.water.position.y = -1.2;
@@ -453,46 +353,25 @@ export class CreationScene {
     // 10b. Fishes / Sea Creatures
     this.fishGroup = new THREE.Group();
     this.fishGroup.visible = false;
-    const fishColors = [0xff5b00, 0xff003c, 0xffb700];
-    for (let i = 0; i < 35; i++) {
-      const fish = new THREE.Group();
-      const bodyColor = fishColors[Math.floor(Math.random() * fishColors.length)];
-      
-      const fishMat = new THREE.MeshStandardMaterial({
-        color: bodyColor,
-        emissive: bodyColor,
-        emissiveIntensity: 0.95,
-        roughness: 0.3,
-        flatShading: true
-      });
-      
-      const body = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 4), fishMat);
-      body.rotation.x = Math.PI / 2;
-      fish.add(body);
-      
-      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.22, 0.15), fishMat);
-      tail.position.z = -0.3;
-      fish.add(tail);
-      
+    for (let i = 0; i < 45; i++) {
+      const style = i % 15 === 0 ? 'whale' : (i % 7 === 0 ? 'dolphin' : 'fish');
+      const fish = createSeaCreature(style);
       const angle = Math.random() * Math.PI * 2;
       const radius = 6 + Math.random() * 84;
-      const fx = Math.cos(angle) * radius;
-      const fz = Math.sin(angle) * radius;
-      const fy = -1.45 - Math.random() * 0.4;
-      
-      fish.position.set(fx, fy, fz);
-      const fs = 0.8 + Math.random() * 0.8;
+      const fy = style === 'whale' ? -2.4 - Math.random() * 0.4 : -1.45 - Math.random() * 0.4;
+      fish.position.set(Math.cos(angle) * radius, fy, Math.sin(angle) * radius);
+      const fs = style === 'whale' ? 1.0 : style === 'dolphin' ? 1.2 : 0.8 + Math.random() * 0.8;
       fish.scale.setScalar(fs);
-      
-      fish.userData = {
+      fish.userData = Object.assign(fish.userData || {}, {
         angle: Math.random() * Math.PI * 2,
-        radius: radius,
-        speed: 0.15 + Math.random() * 0.15,
+        radius: radius * (style === 'whale' ? 0.9 : 1),
+        speed: (style === 'whale' ? 0.05 : 0.15) + Math.random() * 0.15,
         depth: fy,
-        wiggleSpeed: 5 + Math.random() * 3,
-        tail: tail,
+        wiggleSpeed: style === 'whale' ? 1.6 : 5 + Math.random() * 3,
+        baseScale: fs,
+        style,
         phaseOffset: Math.random() * Math.PI * 2
-      };
+      });
       this.fishGroup.add(fish);
     }
     this.scene.add(this.fishGroup);
@@ -500,44 +379,16 @@ export class CreationScene {
     // 11. Birds
     this.birdGroup = new THREE.Group();
     this.birdGroup.visible = false;
-    const birdColors = [0x111111, 0x222222, 0x333333];
     for (let i = 0; i < 35; i++) {
-      const birdGeo = new THREE.BufferGeometry();
-      const vertices = new Float32Array([
-        0.0, 0.0, 0.3,
-        -0.4, 0.0, -0.1,
-        0.0, 0.0, -0.1,
-        0.0, 0.0, -0.1,
-        0.4, 0.0, -0.1,
-        0.0, 0.0, 0.3
-      ]);
-      birdGeo.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
-      birdGeo.computeVertexNormals();
-      
-      const birdMat = new THREE.MeshStandardMaterial({
-        color: birdColors[Math.floor(Math.random() * birdColors.length)],
-        side: THREE.DoubleSide,
-        roughness: 0.8
-      });
-      const birdMesh = new THREE.Mesh(birdGeo, birdMat);
-      birdMesh.castShadow = true;
-      
-      const birdHolder = new THREE.Group();
-      birdHolder.add(birdMesh);
-      
-      const offset = Math.random() * Math.PI * 2;
-      const radius = 20 + Math.random() * 120;
-      const height = 8 + Math.random() * 15;
-      const speed = 0.12 + Math.random() * 0.1;
-      
-      birdHolder.userData = { 
-        offset, 
-        radius, 
-        height, 
-        speed, 
-        mesh: birdMesh,
+      const birdHolder = createFlyingBird(i);
+      birdHolder.userData = Object.assign(birdHolder.userData || {}, {
+        offset: Math.random() * Math.PI * 2,
+        radius: 20 + Math.random() * 120,
+        height: 8 + Math.random() * 15,
+        speed: 0.12 + Math.random() * 0.1,
         yawOffset: Math.random() * Math.PI * 2
-      };
+      });
+      birdHolder.scale.setScalar(1.6);
       this.birdGroup.add(birdHolder);
     }
     this.scene.add(this.birdGroup);
@@ -866,7 +717,7 @@ export class CreationScene {
     this.birdGroup.children.forEach(birdHolder => {
       birdHolder.scale.set(0, 0, 0);
       gsap.to(birdHolder.scale, {
-        x: 1.0, y: 1.0, z: 1.0,
+        x: 1.6, y: 1.6, z: 1.6,
         duration: 2.0,
         ease: 'back.out(1.7)'
       });
@@ -875,7 +726,7 @@ export class CreationScene {
     this.fishGroup.visible = true;
     this.fishGroup.children.forEach(fish => {
       fish.scale.set(0, 0, 0);
-      const targetScale = fish.scale.x === 0 ? 0.7 + Math.random() * 0.7 : fish.scale.x;
+      const targetScale = fish.userData.baseScale || 1;
       gsap.to(fish.scale, {
         x: targetScale, y: targetScale, z: targetScale,
         duration: 2.5,
@@ -966,11 +817,11 @@ export class CreationScene {
   transitionDayFiveImmediate() {
     this.birdGroup.visible = true;
     this.birdGroup.children.forEach(birdHolder => {
-      birdHolder.scale.set(1.0, 1.0, 1.0);
+      birdHolder.scale.set(1.6, 1.6, 1.6);
     });
     this.fishGroup.visible = true;
     this.fishGroup.children.forEach(fish => {
-      fish.scale.set(1.0, 1.0, 1.0);
+      fish.scale.setScalar(fish.userData.baseScale || 1);
     });
   }
   
@@ -989,19 +840,7 @@ export class CreationScene {
   update(time, dt) {
     const elapsed = time;
     
-    // Wave animation on water vertices
-    if (this.water.visible) {
-      const waterPos = this.waterGeo.attributes.position;
-      for (let i = 0; i < waterPos.count; i++) {
-        const x = waterPos.getX(i);
-        const z = waterPos.getZ(i);
-        const wave = Math.sin(x * 0.05 + elapsed * 1.2) * Math.cos(z * 0.05 + elapsed * 1.0) * 0.2 +
-                     Math.sin(x * 0.12 - elapsed * 1.8) * 0.08;
-        waterPos.setY(i, wave);
-      }
-      this.waterGeo.computeVertexNormals();
-      waterPos.needsUpdate = true;
-    }
+    updateWaterMaterial(this.waterMat, elapsed);
 
     // Fish swim update
     if (this.fishGroup.visible) {
@@ -1024,9 +863,7 @@ export class CreationScene {
           Math.sin(data.angle + 0.05) * dynamicRadius
         );
         
-        if (data.tail) {
-          data.tail.rotation.y = Math.sin(elapsed * data.wiggleSpeed) * 0.35;
-        }
+        animateSeaCreature(fish, elapsed, data.phaseOffset, data.wiggleSpeed);
       });
     }
     
@@ -1051,13 +888,7 @@ export class CreationScene {
           Math.sin(currentAngle + 0.05) * waveRadius
         );
         
-        const wingMesh = data.mesh;
-        const wingPos = wingMesh.geometry.attributes.position;
-        const flap = Math.sin(elapsed * 8.0 + data.offset) * 0.16;
-        
-        wingPos.setY(1, flap);
-        wingPos.setY(4, flap);
-        wingPos.needsUpdate = true;
+        animateFlight(birdHolder, elapsed);
       });
     }
 
@@ -1067,6 +898,7 @@ export class CreationScene {
         // Animate hovering beacon above interactable creatures
         if (animal.userData && animal.userData.beacon) {
           animal.userData.beacon.rotation.y = elapsed * 2.5;
+          if (animal.userData.beaconHolder) animal.userData.beaconHolder.visible = this.camera.position.distanceTo(animal.position) > 3.0;
           animal.userData.beacon.position.y = 1.35 + Math.sin(elapsed * 3.5 + idx) * 0.08;
         }
 
@@ -1079,6 +911,7 @@ export class CreationScene {
         }
 
         const speed = animal.userData.speed || 0.35;
+        animateFauna(animal, elapsed, animal.visible && speed > 0 ? 1 : 0);
         if (speed > 0) {
           if (Math.random() < 0.015) {
             animal.userData.wanderAngle += (Math.random() - 0.5) * 2.0;
