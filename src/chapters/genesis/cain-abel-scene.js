@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { GrassField, TreeGroup, CharacterModel, PostProcessingManager } from '../../models/index.js';
+import { createFruitBasket, animateCollectibles } from '../../models/QuestProps.js';
 
 export class CainAbelScene {
   constructor(container) {
@@ -443,7 +444,16 @@ export class CainAbelScene {
       this.sheepGroup.add(sheep);
     }
     this.scene.add(this.sheepGroup);
-    
+
+    // Quest: Cain gathers the fruit of the ground for his offering (Genesis 4:3)
+    this.collectibles = [];
+    [[-8, 14], [-19, 3], [-6, -6]].forEach(([cx, cz]) => {
+      const b = createFruitBasket();
+      b.position.set(cx, this.getTerrainHeight(cx, cz), cz);
+      this.scene.add(b);
+      this.collectibles.push(b);
+    });
+
     // Event listeners
     window.addEventListener('resize', this.onWindowResize.bind(this));
     
@@ -591,6 +601,8 @@ export class CainAbelScene {
       }
     }
     
+    animateCollectibles(this.collectibles, elapsed);
+
     // Rotate the flaming sword block in background
     if (this.flamingSword) {
       this.flamingSword.rotation.y += dt * 4.2;

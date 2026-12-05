@@ -50,6 +50,30 @@ export function createWoodBundle() {
   return g;
 }
 
+/** A woven basket of the fruit of the ground (Cain's offering, Genesis 4:3). */
+export function createFruitBasket() {
+  const g = new THREE.Group();
+  const basket = new THREE.Group();
+  const wicker = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.42, 0.3, 0.32, 12, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xa8793f, roughness: 0.95, side: THREE.DoubleSide })
+  );
+  wicker.position.y = 0.16;
+  basket.add(wicker);
+  const fruitMats = [0xc0392b, 0xe67e22, 0x8e44ad, 0x6ab04c].map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.12, roughness: 0.5 }));
+  for (let i = 0; i < 9; i++) {
+    const f = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), fruitMats[i % 4]);
+    const a = (i / 9) * Math.PI * 2;
+    const r = i < 6 ? 0.22 : 0.05;
+    f.position.set(Math.cos(a) * r, 0.32 + (i < 6 ? 0 : 0.1), Math.sin(a) * r);
+    basket.add(f);
+  }
+  basket.position.y = 0.4;
+  g.add(basket, beam(0xe9b96e));
+  g.userData = { collected: false, bob: basket, kind: 'fruit' };
+  return g;
+}
+
 export function animateCollectibles(list, time) {
   if (!list) return;
   list.forEach((c, i) => {

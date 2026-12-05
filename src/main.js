@@ -418,7 +418,7 @@ function startCollectPhase(scene, player, { label, noun, instruction }) {
   banner();
   collectInterval = setInterval(() => {
     const eng = window.sceneEngine;
-    const pl = eng && (eng.player || eng.playerGroup);
+    const pl = eng && (eng.player || eng.playerGroup || (scene.chapterId === 'cainabel' && eng.cain));
     if (!eng || eng !== engine || !pl) { clearInterval(collectInterval); return; }
     for (const it of items) {
       if (it.userData.collected) continue;
@@ -501,8 +501,15 @@ function setupInteractiveGameplay(scene) {
     movementHintEl.classList.add('show');
     scriptureLabelEl.classList.add('show');
 
+    startCollectPhase(scene, window.sceneEngine.cain, {
+      label: 'Gather the fruit of the ground for your offering',
+      noun: 'Fruit basket',
+      instruction: '<span class="goal-tag">🎯 GOAL</span> Carry your offering to the altar',
+    });
+
     interactiveInterval = setInterval(() => {
       if (!window.sceneEngine || !window.sceneEngine.cain) return;
+      if (collectionPending()) return;
       const cPos = window.sceneEngine.cain.position;
       const dist = Math.sqrt((cPos.x + 2.8) * (cPos.x + 2.8) + cPos.z * cPos.z);
       if (dist < 3.0) {
