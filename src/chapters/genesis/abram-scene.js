@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { createFaunaByIndex, createFaunaByName, animateFauna } from '../../models/FaunaModels.js';
 import { CharacterModel } from '../../models/CharacterModel.js';
+import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
 
 export class AbramScene {
   constructor(container) {
@@ -165,6 +166,11 @@ export class AbramScene {
     }
     this.campGroup.add(this.altar);
 
+    // Collision: tent (three overlapping circles along its long axis), fire ring, altar, palms
+    this.colliders = new SpatialHash2D(6);
+    [[-6.5, -6.2, 2.4], [-6.5, -4.0, 2.8], [-6.5, -1.8, 2.4], [fireX, fireZ, 0.9], [altarX, altarZ, 1.1]]
+      .forEach(([x, z, r]) => this.colliders.insert(x, z, r, null));
+
     // 4. Palm Trees & Landscape Vegetation
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.9 });
     const frondMat = new THREE.MeshStandardMaterial({ color: 0x2d4427, roughness: 0.8 });
@@ -173,6 +179,7 @@ export class AbramScene {
     ];
     treePositions.forEach(([tx, tz]) => {
       const ty = this.getTerrainHeight(tx, tz);
+      this.colliders.insert(tx, tz, 0.45, null);
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.32, 5.5, 6), trunkMat);
       trunk.position.set(tx, ty + 2.75, tz);
       trunk.castShadow = true;
@@ -406,8 +413,13 @@ export class AbramScene {
         moveDir.addScaledVector(camForward, -moveZ);
         moveDir.normalize();
 
-        const newX = this.abram.position.x + moveDir.x * speed;
-        const newZ = this.abram.position.z + moveDir.z * speed;
+        const res = resolveCircleCollisions(
+          this.abram.position.x + moveDir.x * speed,
+          this.abram.position.z + moveDir.z * speed,
+          0.45, this.colliders, this._cq || (this._cq = [])
+        );
+        const newX = res.x;
+        const newZ = res.z;
         this.abram.position.x = newX;
         this.abram.position.z = newZ;
         this.abram.position.y = this.getTerrainHeight(newX, newZ);

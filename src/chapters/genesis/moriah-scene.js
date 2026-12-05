@@ -4,6 +4,7 @@ import { createAngel, animateAngel } from '../../models/AngelModel.js';
 import { createRam, animateFauna } from '../../models/FaunaModels.js';
 import gsap from 'gsap';
 import { CharacterModel } from '../../models/CharacterModel.js';
+import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
 
 export class MoriahScene {
   constructor(container) {
@@ -84,6 +85,8 @@ export class MoriahScene {
     const altarZ = -4.0;
     const altarY = this.getTerrainHeight(altarX, altarZ);
     this.altarGroup.position.set(altarX, altarY, altarZ);
+    this.colliders = new SpatialHash2D(6);
+    this.colliders.insert(altarX, altarZ, 1.3, null);
 
     const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5a5448, roughness: 0.92, flatShading: true });
     for (let s = 0; s < 6; s++) {
@@ -359,8 +362,13 @@ export class MoriahScene {
         moveDir.addScaledVector(camForward, -moveZ);
         moveDir.normalize();
 
-        const newX = this.abraham.position.x + moveDir.x * speed;
-        const newZ = this.abraham.position.z + moveDir.z * speed;
+        const res = resolveCircleCollisions(
+          this.abraham.position.x + moveDir.x * speed,
+          this.abraham.position.z + moveDir.z * speed,
+          0.45, this.colliders, this._cq || (this._cq = [])
+        );
+        const newX = res.x;
+        const newZ = res.z;
         this.abraham.position.x = newX;
         this.abraham.position.z = newZ;
         this.abraham.position.y = this.getTerrainHeight(newX, newZ);

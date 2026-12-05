@@ -60,7 +60,7 @@ Each Exodus chapter populates `src/scenes/data/exodus.js` (currently empty) and 
 | Real loading progress (not fixed timeout) | Open |
 | Adaptive quality (pixel ratio, shadows, grass density by device) | Open |
 | Collision + quest placement on Creation, Eden, Noah | Done |
-| Collision on Cain/Abel, Babel, Abram, Moriah, Bethel | Open |
+| Collision on Cain/Abel, Babel, Abram, Moriah, Bethel | Done (Abram: tent/fire/altar/palms; Bethel: rocks/pillar; Moriah: altar; Cain/Babel pre-existing) |
 | Tree of Knowledge visual upgrade | Open |
 | Angels (ladder + Moriah) | Done |
 | Gather quests at Bethel and Moriah | Done |

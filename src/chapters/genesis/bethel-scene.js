@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createGlowStone, animateCollectibles } from '../../models/QuestProps.js';
 import { createAngel, animateAngel } from '../../models/AngelModel.js';
 import { CharacterModel } from '../../models/CharacterModel.js';
+import { SpatialHash2D, resolveCircleCollisions } from '../../utils/collision.js';
 
 export class BethelScene {
   constructor(container) {
@@ -107,6 +108,8 @@ export class BethelScene {
     // 3. Scattered Desert Stones & Rocks of Bethel
     const rockGeo = new THREE.DodecahedronGeometry(1, 1);
     const rockMat = new THREE.MeshStandardMaterial({ color: 0x484239, roughness: 0.92, flatShading: true });
+    this.colliders = new SpatialHash2D(6);
+    this.colliders.insert(0, -4.0, 1.0, null); // the stone pillar
     for (let r = 0; r < 36; r++) {
       const rock = new THREE.Mesh(rockGeo, rockMat);
       const rx = (Math.random() - 0.5) * 80;
@@ -119,6 +122,7 @@ export class BethelScene {
       rock.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
       rock.castShadow = true;
       this.scene.add(rock);
+      this.colliders.insert(rx, rz, scale * 0.85, null);
     }
 
     // 4. Sacred Stone Pillow & Pillar
@@ -507,8 +511,13 @@ export class BethelScene {
         const worldDirZ = normX * sinY + normZ * cosY;
 
         const speed = 4.2 * delta;
-        this.jacob.position.x += worldDirX * speed;
-        this.jacob.position.z += worldDirZ * speed;
+        const res = resolveCircleCollisions(
+          this.jacob.position.x + worldDirX * speed,
+          this.jacob.position.z + worldDirZ * speed,
+          0.45, this.colliders, this._cq || (this._cq = [])
+        );
+        this.jacob.position.x = res.x;
+        this.jacob.position.z = res.z;
         this.jacob.position.y = this.getTerrainHeight(this.jacob.position.x, this.jacob.position.z);
 
         const targetRot = Math.atan2(worldDirX, worldDirZ);
