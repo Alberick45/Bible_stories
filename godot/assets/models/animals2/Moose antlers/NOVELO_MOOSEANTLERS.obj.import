@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cl1y4oqoisgyy"
+path="res://.godot/imported/NOVELO_MOOSEANTLERS.obj-e6b93df35eba57e5d57336558edbf6bb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/NOVELO_MOOSEANTLERS.obj-e6b93df35eba57e5d57336558edbf6bb.mesh"]
+
+source_file="res://assets/models/animals2/Moose antlers/NOVELO_MOOSEANTLERS.obj"
+dest_files=["res://.godot/imported/NOVELO_MOOSEANTLERS.obj-e6b93df35eba57e5d57336558edbf6bb.mesh", "res://.godot/imported/NOVELO_MOOSEANTLERS.obj-e6b93df35eba57e5d57336558edbf6bb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

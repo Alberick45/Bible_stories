@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bg6ywwuqoopmj"
+path="res://.godot/imported/Badger.obj-97046acb7d68e4a6c79afa72a3884236.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Badger.obj-97046acb7d68e4a6c79afa72a3884236.mesh"]
+
+source_file="res://assets/models/animals2/Badger/Badger.obj"
+dest_files=["res://.godot/imported/Badger.obj-97046acb7d68e4a6c79afa72a3884236.mesh", "res://.godot/imported/Badger.obj-97046acb7d68e4a6c79afa72a3884236.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

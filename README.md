@@ -4,6 +4,24 @@ An interactive, immersive 3D web-based experience illustrating the scriptural ac
 
 ---
 
+## 🕹️ Godot 4 Port (new, in `godot/`)
+
+The game is being moved to the Godot engine. The web (Three.js) version stays in place as the reference while chapters are ported.
+
+**Run it**
+1. Install Godot 4.4+ (`winget install GodotEngine.GodotEngine`).
+2. Either open Godot, click **Import**, pick `godot/project.godot`, then press **F5**,
+   or from the repo root run: `godot --path godot`
+3. First open only: Godot imports the character files, which takes a minute.
+
+**Play it**: pick a chapter in the menu. WASD move, Shift run, right-mouse drag orbit camera, mouse wheel zoom, Space or click to advance narration. When a gold goal banner appears, walk into the glowing beam(s). The Menu button (top right) returns to the chapter list.
+
+**Story data**: generated from the web version with `node tools/export_story.mjs` (re-run after editing narration).
+
+**Status**: all 8 Genesis chapters play end to end with placeholder scenery; chapter props, animals, quests and audio are ported chapter by chapter. See `godot/README.md`.
+
+---
+
 ## 🎮 Interactive Chapters
 
 1. **Chapter 1: Genesis 1 &mdash; Creation**

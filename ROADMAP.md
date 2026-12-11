@@ -1,5 +1,39 @@
 # Roadmap: Gap Audit, Beat Lists, Ship-Ready Checklist
 
+> **Target: Genesis (1–50) complete in the Godot build by 2026-12-31.** Last updated 2026-12-11. The Godot port (`godot/`) is now the main build; sections 1–4 below are the original web-build audit and are kept for reference.
+
+## 0. Godot port: status (2026-12-11)
+
+**Built and passing the full playthrough (15 chapters):** creation, eden (now with the serpent, hiding from God, expulsion with cherubim), cainabel, noah, babel, abram, hagar, sodom, moriah, rebekah, esau, bethel, laban, peniel, joseph (Gen 37).
+
+**Done since the last update**
+- Intro (opening Bible with John 1:1) and a new game-style main menu, custom cursors, credits screen, touch joystick for phones.
+- Rebekah and Rachel now wait at their wells; Peniel wrestlers face each other; Eden's Tree of Knowledge no longer disappears; Adam and Eve hide from God and are driven out.
+- Real models: Kenney (trees, tents, houses), Quaternius (rigged animals, books), molochdadev animals (CC-BY, credited in-game); animals are solid.
+- Safety net: `tests/lint.gd` (compile, typing rules, data checks), `tests/smoke.gd` (plays every chapter to its end), `tools/check.sh`, a pre-commit hook and `CLAUDE.md` rules for AI contributors.
+
+### Deadlines and tasks (all due before 2026-12-31)
+
+| Due | Task | Status |
+|---|---|---|
+| 12-13 | Remaining model swaps: altars, wells, fences, carts (Kenney), crops for Joseph/Cain | Open |
+| 12-13 | Migrate untyped `ch` parameters in chapter hooks to a `Chapter` type (278 functions have an untyped parameter) | Open |
+| 12-14 | Verify on a phone: touch joystick, performance (Sodom fire, many model trees) | Open |
+| 12-15 | **Gen 13–14**: Lot separates, Melchizedek | Open |
+| 12-17 | **Gen 17–18**: covenant of circumcision, three visitors | Open |
+| 12-18 | **Gen 23**: Sarah's death, cave of Machpelah (Gen 5 and 10 bridges as short narration cards) | Open |
+| 12-20 | **Gen 34–35**: Dinah, Bethel again, Rachel's death | Open |
+| 12-22 | **Gen 38**: Judah and Tamar | Open |
+| 12-24 | **Gen 39–41**: Potiphar, prison, Pharaoh's dreams | Open |
+| 12-26 | **Gen 42–45**: famine, silver cup, "I am Joseph" | Open |
+| 12-28 | **Gen 46–50**: Israel in Egypt, blessings, deaths of Jacob and Joseph | Open |
+| 12-29 | Voice generation for all new chapters (`tools/generate_voices.mjs`) | Open |
+| 12-30 | Full `tools/check.sh --full` pass, balance and bug sweep, update README | Open |
+| 12-31 | Windows build + share with friends (needs the ~1 GB Godot export-template download) | Open |
+
+**Risk:** nine chapters in twenty days is about one every two days; if time runs short, Gen 13–14, 23 and 34–35 become short narrated scenes and the full interactive treatment goes to Joseph's chapters.
+
+---
 Planning only. No new scenes are written until these beat lists are approved (per `Documentation.md`).
 
 ## 1. Genesis 1–28 gap audit

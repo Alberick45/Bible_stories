@@ -1,0 +1,19 @@
+#!/bin/sh
+# Blocks a commit when any Godot script fails to compile (a few seconds). Enable once per clone:
+#   git config core.hooksPath .githooks
+# The full playthrough (tools/check.sh --full) is the gate before pushing, not before every commit.
+if git diff --cached --name-only | grep -q '^godot/'; then
+  GODOT="${GODOT:-godot_console}"
+  if ! command -v "$GODOT" >/dev/null 2>&1; then GODOT=godot; fi
+  if command -v "$GODOT" >/dev/null 2>&1; then
+    if ! "$GODOT" --headless --path godot -s res://tests/lint.gd 2>&1 | tee /tmp/lint.out | grep -q "problems"; then
+      echo "pre-commit: could not run the Godot lint"; exit 1
+    fi
+    if ! grep -q " 0 problems" /tmp/lint.out; then
+      grep "LINT FAIL" /tmp/lint.out; echo "pre-commit: fix the scripts above (SKIP with --no-verify only if you know why)"; exit 1
+    fi
+  else
+    echo "pre-commit: Godot not found on PATH, skipping lint"
+  fi
+fi
+exit 0

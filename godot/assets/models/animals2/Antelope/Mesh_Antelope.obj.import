@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dpdbw1cc4e7s"
+path="res://.godot/imported/Mesh_Antelope.obj-10daf0df57eaf6db7cc459d10a152db1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Mesh_Antelope.obj-10daf0df57eaf6db7cc459d10a152db1.mesh"]
+
+source_file="res://assets/models/animals2/Antelope/Mesh_Antelope.obj"
+dest_files=["res://.godot/imported/Mesh_Antelope.obj-10daf0df57eaf6db7cc459d10a152db1.mesh", "res://.godot/imported/Mesh_Antelope.obj-10daf0df57eaf6db7cc459d10a152db1.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

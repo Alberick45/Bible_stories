@@ -1,0 +1,4 @@
+.godot/
+*.tmp
+*.zip
+.import_tmp/

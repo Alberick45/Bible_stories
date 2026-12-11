@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dxdeu0w8c6cwc"
+path="res://.godot/imported/butterfly.obj-efb90fdf50f3771082c4ee9fa8f48150.mesh"
+
+[deps]
+
+files=["res://.godot/imported/butterfly.obj-efb90fdf50f3771082c4ee9fa8f48150.mesh"]
+
+source_file="res://assets/models/animals2/Butterfly/butterfly.obj"
+dest_files=["res://.godot/imported/butterfly.obj-efb90fdf50f3771082c4ee9fa8f48150.mesh", "res://.godot/imported/butterfly.obj-efb90fdf50f3771082c4ee9fa8f48150.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,3084 @@
+{
+ "order": [
+  "creation",
+  "eden",
+  "cainabel",
+  "noah",
+  "babel",
+  "abram",
+  "hagar",
+  "sodom",
+  "moriah",
+  "rebekah",
+  "esau",
+  "bethel",
+  "laban",
+  "peniel",
+  "joseph"
+ ],
+ "chapters": {
+  "creation": [
+   {
+    "type": "narrative",
+    "text": "In the beginning God created the heaven and the earth.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "4dff87e4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the earth was without form, and void; and darkness was upon the face of the deep.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "69e7dc2b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God said, \"Let there be light.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "7ed7b3cf.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God saw the light, that it was good: and God divided the light from the darkness.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "1ed315c7.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God said, \"Let there be a firmament in the midst of the waters, and let it divide the waters from the waters.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "ebbf32a2.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God said, \"Let the waters under the heaven be gathered together unto one place, and let the dry land appear:\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "623dba5b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "9c2b517e.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God said, \"Let the waters bring forth abundantly the moving creature that hath life, and fowl that may fly above the earth in the open firmament of heaven.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "f7448e6b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "15a3b5c9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f27952a6.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "57cd3467.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "9ced695a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Thus the heavens and the earth were finished, and all the host of them.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "14f6b6cf.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And on the seventh day God ended his work which he had made; and he rested on the seventh day...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "da48cee5.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "find_animals",
+    "target": "",
+    "count": 5,
+    "instruction": "Walk across the Earth as Adam and find 5 creatures (0/5). Tap or click a creature, or walk close to discover it."
+   }
+  ],
+  "eden": [
+   {
+    "type": "narrative",
+    "text": "And the Lord God planted a garden eastward in Eden; and there he put the man whom he had formed.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "437b824b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And out of the ground made the Lord God to grow every tree that is pleasant to the sight, and good for food...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "b80a694.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "The tree of life also in the midst of the garden, and the tree of knowledge of good and evil.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "9c93c7c0.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God took the man, and put him into the garden of Eden to dress it and to keep it.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "1a8d5ed0.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God commanded the man, saying, Of every tree of the garden thou mayest freely eat...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "cbe173e7.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "254a196b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God said, It is not good that the man should be alone; I will make him an help meet for him.",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "860e8571.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And out of the ground the Lord God formed every beast of the field, and every fowl of the air...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "99a104ba.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And brought them unto Adam to see what he would call them...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "be1184ca.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "name_animals",
+    "target": "",
+    "count": 5,
+    "instruction": "Walk through Eden and name 5 creatures (0/5). Tap or click an animal, or walk close to record its name."
+   },
+   {
+    "type": "narrative",
+    "text": "And Adam gave names to all cattle, and to the fowl of the air, and to every beast of the field...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "9e1925b4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "But for Adam there was not found an help meet for him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "8cd40758.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God caused a deep sleep to fall upon Adam, and he slept...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "deb07416.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he took one of his ribs, and closed up the flesh instead thereof...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "4f670c9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the rib, which the Lord God had taken from man, made he a woman, and brought her unto the man.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "6c3683cc.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man.",
+    "character": "Adam",
+    "voice": "am_adam",
+    "speed": 0.9,
+    "file": "9850e2be.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "c46c0cd.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "find_tree",
+    "target": "tree",
+    "count": 1,
+    "instruction": "Find the Great Tree of Knowledge in the center of Eden with glowing fruits to witness the Fall."
+   },
+   {
+    "type": "narrative",
+    "text": "Now the serpent was more subtil than any beast of the field which the Lord God had made.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "99c4037f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Yea, hath God said, Ye shall not eat of every tree of the garden?",
+    "character": "Serpent",
+    "voice": "am_michael",
+    "speed": 0.78,
+    "file": "7129514d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "We may eat of the fruit of the trees of the garden: But of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die.",
+    "character": "Eve",
+    "voice": "af_bella",
+    "speed": 0.95,
+    "file": "f82af82a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Ye shall not surely die: For God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil.",
+    "character": "Serpent",
+    "voice": "am_michael",
+    "speed": 0.78,
+    "file": "14370285.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when the woman saw that the tree was good for food, and that it was pleasant to the eyes...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "ee3640f7.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "...she took of the fruit thereof, and did eat...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "6656a0e5.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "...and gave also unto her husband with her; and he did eat.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "2f03c75d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the eyes of them both were opened, and they knew that they were naked.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "fdd9d0be.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they heard the voice of the Lord God walking in the garden in the cool of the day.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "9167a151.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "...and Adam and his wife hid themselves from the presence of the Lord God amongst the trees of the garden.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "eabc8943.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God called unto Adam, and said unto him, \"Where art thou?\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "daec39eb.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself.",
+    "character": "Adam",
+    "voice": "am_adam",
+    "speed": 0.9,
+    "file": "d1302e41.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat?\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "fff94e57.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "The woman whom thou gavest to be with me, she gave me of the tree, and I did eat.",
+    "character": "Adam",
+    "voice": "am_adam",
+    "speed": 0.9,
+    "file": "50626e2d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God said unto the woman, \"What is this that thou hast done?\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "7e7d98ac.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "The serpent beguiled me, and I did eat.",
+    "character": "Eve",
+    "voice": "af_bella",
+    "speed": 0.95,
+    "file": "3e19f71d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord God said unto the serpent, \"Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "2c34c7c3.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Unto the woman he said, \"I will greatly multiply thy sorrow and thy conception; in sorrow thou shalt bring forth children...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "9dedbf4a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And unto Adam he said, \"Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree... cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "c5cbb9df.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Therefore the Lord God sent him forth from the garden of Eden, to till the ground from whence he was taken.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "4932a9b4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "480b77f9.wav"
+   }
+  ],
+  "cainabel": [
+   {
+    "type": "narrative",
+    "text": "And Adam knew Eve his wife; and she conceived, and bare Cain...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e653cca5.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "I have gotten a man from the Lord.",
+    "character": "Eve",
+    "voice": "af_bella",
+    "speed": 0.95,
+    "file": "a2417bda.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And she again bare his brother Abel.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "8fae1dac.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abel was a keeper of sheep, but Cain was a tiller of the ground.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "39c5a149.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the Lord.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "47303f0c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abel, he also brought of the firstlings of his flock and of the fat thereof.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "141908c1.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "altar",
+    "count": 1,
+    "instruction": "Walk to the central Altar of Stones to present your offering."
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord had respect unto Abel and to his offering...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "71ea2ac5.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "But unto Cain and to his offering he had not respect.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f87edcee.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Cain was very wroth, and his countenance fell.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "2a1b9947.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord said unto Cain, \"Why art thou wroth? and why is thy countenance fallen?\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "14c713fa.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "ab324efd.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Cain talked with Abel his brother:",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f96b3dc4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "b93de003.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord said unto Cain, \"Where is Abel thy brother?\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "f0d06935.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "I know not: Am I my brother's keeper?",
+    "character": "Cain",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "b08dff70.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"What hast thou done? the voice of thy brother's blood crieth unto me from the ground.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "217f67f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"And now art thou cursed from the earth, which hath opened her mouth to receive thy brother's blood from thy hand;\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "c8e9ebe3.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"When thou tillest the ground, it shall not henceforth yield unto thee her strength; a fugitive and a vagabond shalt thou be in the earth.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "9f14048b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "My punishment is greater than I can bear. Behold, thou hast driven me out this day from the face of the earth;",
+    "character": "Cain",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "904dbcff.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord said unto him, \"Therefore whosoever slayeth Cain, vengeance shall be taken on him sevenfold.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "b12c4e9b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord set a mark upon Cain, lest any finding him should kill him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "39972b1f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Cain went out from the presence of the Lord, and dwelt in the land of Nod, on the east of Eden.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e04c273a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Adam knew his wife again; and she bare a son, and called his name Seth...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "3e405cbb.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "For God hath appointed me another seed instead of Abel, whom Cain slew.",
+    "character": "Eve",
+    "voice": "af_bella",
+    "speed": 0.95,
+    "file": "59fba053.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, when men began to multiply on the face of the earth...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "345fc50a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of his heart was only evil continually.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "c37fbac3.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "The earth also was corrupt before God, and the earth was filled with violence.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "3976e9f4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it repented the Lord that he had made man on the earth, and it grieved him at his heart.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "2f6bc62f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "But Noah found grace in the eyes of the Lord.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e3a76323.wav"
+   }
+  ],
+  "noah": [
+   {
+    "type": "narrative",
+    "text": "And God said unto Noah, \"The end of all flesh is come before me; for the earth is filled with violence through them...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "ac5efb73.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "55488c9c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Noah did according unto all that the Lord commanded him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "5fd66e23.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Thus did Noah; according to all that God commanded him, so did he.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "101aeeea.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord said unto Noah, \"Come thou and all thy house into the ark; for thee have I seen righteous before me in this generation.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "dd377239.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "animals",
+    "count": 1,
+    "instruction": "Herd 5 hidden animal pairs into the Ark (0/5). Approach a pair to guide it; listen for rustles when close."
+   },
+   {
+    "type": "narrative",
+    "text": "And Noah went in, and his sons, and his wife, and his sons' wives with him, into the ark, because of the waters of the flood.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "abd97267.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "...and the Lord shut him in.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "b797fad9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "...the same day were all the fountains of the great deep broken up, and the windows of heaven were opened.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "8695ce8a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the rain was upon the earth forty days and forty nights.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "527cf3fe.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the flood was forty days upon the earth; and the waters increased, and bare up the ark...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "4eae77ea.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the waters prevailed, and were increased greatly upon the earth; and the ark went upon the face of the waters.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "3df23621.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God remembered Noah, and every living thing, and all the cattle that was with him in the ark...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e795607d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the rain from heaven was restrained; And the waters returned from off the earth continually.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "7b862b8e.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "c59cf679.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Also he sent forth a dove from him, to see if the waters were abated from off the face of the ground;",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "43f43276.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "448ed58c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Noah went forth, and his sons, and his wife, and his sons' wives with him...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e5b9bb4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Noah builded an altar unto the Lord; and took of every clean beast, and of every clean fowl, and offered burnt offerings on the altar.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "887711.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God said, \"I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "abe25890.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"And the waters shall no more become a flood to destroy all flesh.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "84a764ab.wav"
+   }
+  ],
+  "babel": [
+   {
+    "type": "narrative",
+    "text": "And the whole earth was of one language, and of one speech.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "5f2bda0a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they said, \"Go to, let us build us a city and a tower, whose top may reach unto heaven...\"",
+    "character": "Nimrod",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "92f529ec.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they had brick for stone, and slime had they for morter.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d2c88e6c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they said, \"...and let us make us a name, lest we be scattered abroad upon the face of the whole earth.\"",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "bb6ac285.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord came down to see the city and the tower, which the children of men builded.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f0ac76a4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do. Go to, let us go down, and there confound their language, that they may not understand one another's speech.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "a6d9bd1e.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Δόξα τῷ Θεῷ!",
+    "character": "Worker",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "520e565e.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Quid agis?",
+    "character": "Worker",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "13bb7ce9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Baga bo pi do!",
+    "character": "Worker",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "88709750.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And there the Lord did confound the language of all the earth...",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "73910c3b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "So the Lord scattered them abroad from thence upon the face of all the earth: and they left off to build the city.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "84f32455.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "ruins",
+    "count": 1,
+    "instruction": "Walk among the builders of Shinar at the foundation of the Tower (0/3). Approach 3 builders to hear their confounded tongues."
+   }
+  ],
+  "abram": [
+   {
+    "type": "narrative",
+    "text": "Now the Lord had said unto Abram, \"Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "26c2bc5c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "ed82045f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "So Abram departed, as the Lord had spoken unto him; and Lot went with him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "7ded2a07.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abram passed through the land unto the place of Sichem, unto the plain of Moreh. And the Canaanite was then in the land.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "6d482396.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord appeared unto Abram, and said, \"Unto thy seed will I give this land:\" and there builded he an altar unto the Lord.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "59df1d14.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "After these things the word of the Lord came unto Abram in a vision, saying, \"Fear not, Abram: I am thy shield, and thy exceeding great reward.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "28ba6134.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he brought him forth abroad, and said, \"Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "d426d36d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he believed in the Lord; and he counted it to him for righteousness.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "2affea1d.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "stars",
+    "count": 1,
+    "instruction": "Walk under the starry canopy of Canaan with Abram (0/3). Gaze upon the promises written in the stars."
+   }
+  ],
+  "moriah": [
+   {
+    "type": "narrative",
+    "text": "And God said, \"Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "6393a6b5.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham rose up early in the morning, and took Isaac his son, and clave the wood for the burnt offering, and went unto the place of which God had told him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "3c9e4638.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Then on the third day Abraham lifted up his eyes, and saw the place afar off.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "b7d09e6b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham took the wood of the burnt offering, and laid it upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d9d9625b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Isaac spake unto Abraham his father, and said, \"My father: behold the fire and the wood: but where is the lamb for a burnt offering?\"",
+    "character": "Isaac",
+    "voice": "am_onyx",
+    "speed": 0.94,
+    "file": "4bc701b7.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham said, \"My son, God will provide himself a lamb for a burnt offering:\" so they went both of them together.",
+    "character": "Abraham",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "4a7fc6d0.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they came to the place which God had told him of; and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d29b28d9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham stretched forth his hand, and took the knife to slay his son.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "40249b56.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the angel of the Lord called unto him out of heaven, and said, \"Abraham, Abraham! Lay not thine hand upon the lad, neither do thou any thing unto him: for now I know that thou fearest God, seeing thou hast not withheld thy son, thine only son from me.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "7b356183.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham lifted up his eyes, and looked, and behold behind him a ram caught in a thicket by his horns: and Abraham went and took the ram, and offered him up for a burnt offering in the stead of his son.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e918398d.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "altar",
+    "count": 1,
+    "instruction": "Approach the altar on the heights of Mount Moriah to behold the ram provided by the Lord."
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham called the name of that place Jehovahjireh: as it is said to this day, \"In the mount of the Lord it shall be seen.\"",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "18e2eff9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the angel of the Lord called unto Abraham out of heaven the second time, \"In thy seed shall all the nations of the earth be blessed; because thou hast obeyed my voice.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "cb70769b.wav"
+   }
+  ],
+  "bethel": [
+   {
+    "type": "narrative",
+    "text": "And Jacob went out from Beersheba, and went toward Haran.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "5c0cf78e.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he lighted upon a certain place, and tarried there all night, because the sun was set; and he took of the stones of that place, and put them for his pillows, and lay down in that place to sleep.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "41cfea7.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he dreamed, and behold a ladder set up on the earth, and the top of it reached to heaven: and behold the angels of God ascending and descending on it.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "c12b8975.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And, behold, the Lord stood above it, and said, \"I am the Lord God of Abraham thy father, and the God of Isaac: the land whereon thou liest, to thee will I give it, and to thy seed...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "d66b8f19.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob awaked out of his sleep, and he said, \"Surely the Lord is in this place; and I knew it not. This is none other but the house of God, and this is the gate of heaven.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "f7e85ba5.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "ladder",
+    "count": 1,
+    "instruction": "Step toward the pillow of stone at Bethel and behold the celestial ladder of angels reaching unto the throne of God."
+   }
+  ],
+  "hagar": [
+   {
+    "type": "narrative",
+    "text": "Now Sarai Abram's wife bare him no children: and she had an handmaid, an Egyptian, whose name was Hagar.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "37bc6af5.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Sarai said unto Abram, \"Behold now, the Lord hath restrained me from bearing: I pray thee, go in unto my maid; it may be that I may obtain children by her.\"",
+    "character": "Sarah",
+    "voice": "af_sarah",
+    "speed": 0.94,
+    "file": "66b466e9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when she saw that she had conceived, her mistress was despised in her eyes.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e23b4e98.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when Sarai dealt hardly with her, she fled from her face.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "3f006194.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "fountain",
+    "count": 1,
+    "instruction": "Flee from the camp into the wilderness and find the fountain of water in the way to Shur."
+   },
+   {
+    "type": "narrative",
+    "text": "And the angel of the Lord found her by a fountain of water in the wilderness, by the fountain in the way to Shur.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "ee0013ec.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"Hagar, Sarai's maid, whence camest thou? and whither wilt thou go?\" And she said, \"I flee from the face of my mistress Sarai.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "cbcda7b9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the angel of the Lord said unto her, \"Return to thy mistress, and submit thyself under her hands... Behold, thou art with child, and shalt bear a son, and shalt call his name Ishmael; because the Lord hath heard thy affliction.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "2806ba3e.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And she called the name of the Lord that spake unto her, \"Thou God seest me:\" for she said, \"Have I also here looked after him that seeth me?\"",
+    "character": "Hagar",
+    "voice": "af_nicole",
+    "speed": 0.93,
+    "file": "3d9fe017.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord visited Sarah as he had said... and Sarah conceived, and bare Abraham a son in his old age. And the child grew, and was weaned.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "2d42c6fa.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Sarah saw the son of Hagar the Egyptian, which she had born unto Abraham, mocking.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "4792c144.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Wherefore she said unto Abraham, \"Cast out this bondwoman and her son: for the son of this bondwoman shall not be heir with my son, even with Isaac.\"",
+    "character": "Sarah",
+    "voice": "af_sarah",
+    "speed": 0.94,
+    "file": "24623c15.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham rose up early in the morning, and took bread, and a bottle of water, and gave it unto Hagar, putting it on her shoulder, and the child, and sent her away: and she departed, and wandered in the wilderness of Beersheba.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "aca19bd8.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the water was spent in the bottle, and she cast the child under one of the shrubs.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f1b7256f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And she went, and sat her down over against him a good way off, as it were a bowshot: for she said, \"Let me not see the death of the child.\" And she sat over against him, and lift up her voice, and wept.",
+    "character": "Hagar",
+    "voice": "af_nicole",
+    "speed": 0.93,
+    "file": "e62f2e55.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God heard the voice of the lad; and the angel of God called to Hagar out of heaven, and said unto her, \"What aileth thee, Hagar? fear not; for God hath heard the voice of the lad where he is.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "e58188d8.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God opened her eyes, and she saw a well of water; and she went, and filled the bottle with water, and gave the lad drink.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "127af752.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "well",
+    "count": 1,
+    "instruction": "Follow the voice to the well that God opened before Hagar's eyes, and give Ishmael drink."
+   },
+   {
+    "type": "narrative",
+    "text": "And God was with the lad; and he grew, and dwelt in the wilderness, and became an archer.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "27b9fc82.wav"
+   }
+  ],
+  "sodom": [
+   {
+    "type": "narrative",
+    "text": "And the Lord said, \"Because the cry of Sodom and Gomorrah is great, and because their sin is very grievous; I will go down now, and see...\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "d54e5669.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham drew near, and said, \"Wilt thou also destroy the righteous with the wicked? Peradventure there be fifty righteous within the city... that be far from thee to do after this manner, to slay the righteous with the wicked.\"",
+    "character": "Abraham",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "1900c06f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"Oh let not the Lord be angry, and I will speak yet but this once: Peradventure ten shall be found there.\"",
+    "character": "Abraham",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "b2b19ac4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"I will not destroy it for ten's sake.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "ff2dd9c1.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And there came two angels to Sodom at even; and Lot sat in the gate of Sodom: and Lot seeing them rose up to meet them; and he bowed himself with his face toward the ground;",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "ffd2007f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"Behold now, my lords, turn in, I pray you, into your servant's house, and tarry all night, and wash your feet, and ye shall rise up early, and go on your ways.\"",
+    "character": "Lot",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "file": "f00182e7.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "gate",
+    "count": 1,
+    "instruction": "Meet the two strangers at the gate of Sodom and bring them to your house."
+   },
+   {
+    "type": "narrative",
+    "text": "But before they lay down, the men of the city, even the men of Sodom, compassed the house round, both old and young, all the people from every quarter:",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "7c9ff5f6.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they smote the men that were at the door of the house with blindness, both small and great: so that they wearied themselves to find the door.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "79303834.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the men said unto Lot, \"Hast thou here any besides? son in law, and thy sons, and thy daughters... bring them out of this place: for we will destroy this place, because the cry of them is waxen great before the face of the Lord.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "40605992.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when the morning arose, then the angels hastened Lot, saying, \"Arise, take thy wife, and thy two daughters, which are here; lest thou be consumed in the iniquity of the city.\"",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f3b9cc15.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And while he lingered, the men laid hold upon his hand, and upon the hand of his wife, and upon the hand of his two daughters; the Lord being merciful unto him: and they brought him forth, and set him without the city.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "df23428a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"Escape for thy life; look not behind thee, neither stay thou in all the plain; escape to the mountain, lest thou be consumed.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "e7b1c8e1.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Then the Lord rained upon Sodom and upon Gomorrah brimstone and fire from the Lord out of heaven;",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e66851be.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "zoar",
+    "count": 1,
+    "instruction": "Flee from Sodom with your wife and daughters, and do not look back! Run for the little city of Zoar."
+   },
+   {
+    "type": "narrative",
+    "text": "But his wife looked back from behind him, and she became a pillar of salt.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "925c620a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham gat up early in the morning to the place where he stood before the Lord: and he looked toward Sodom and Gomorrah, and toward all the land of the plain, and beheld, and, lo, the smoke of the country went up as the smoke of a furnace.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "4f4a8b93.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "pillar",
+    "count": 1,
+    "instruction": "Look back upon the ruin of the plain and go to the pillar of salt."
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, when God destroyed the cities of the plain, that God remembered Abraham, and sent Lot out of the midst of the overthrow.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "1164e714.wav"
+   }
+  ],
+  "rebekah": [
+   {
+    "type": "narrative",
+    "text": "And Abraham was old, and well stricken in age: and the Lord had blessed Abraham in all things.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "c923f1af.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Abraham said unto his eldest servant of his house, that ruled over all that he had, \"Thou shalt not take a wife unto my son of the daughters of the Canaanites... but thou shalt go unto my country, and to my kindred, and take a wife unto my son Isaac.\"",
+    "character": "Abraham",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "2f120596.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the servant took ten camels of the camels of his master, and departed; for all the goods of his master were in his hand: and he arose, and went to Mesopotamia, unto the city of Nahor.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e2c71d59.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he made his camels to kneel down without the city by a well of water at the time of the evening, even the time that women go out to draw water.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "ca8958b9.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"O Lord God of my master Abraham, I pray thee, send me good speed this day... Behold, I stand here by the well of water; and the daughters of the men of the city come out to draw water: and let it come to pass, that the damsel to whom I shall say, Let down thy pitcher, I pray thee, that I may drink; and she shall say, Drink, and I will give thy camels drink also: let the same be she that thou hast appointed for thy servant Isaac.\"",
+    "character": "Servant",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "file": "e7846b51.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "well",
+    "count": 1,
+    "instruction": "Go to the well of Nahor at evening, and ask the damsel who comes to draw water for a drink."
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, before he had done speaking, that, behold, Rebekah came out, with her pitcher upon her shoulder... and the damsel was very fair to look upon.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f00fc3.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And she said, \"Drink, my lord:\" and she hasted, and let down her pitcher upon her hand, and gave him drink. And when she had done giving him drink, she said, \"I will draw water for thy camels also, until they have done drinking.\"",
+    "character": "Rebekah",
+    "voice": "af_sky",
+    "speed": 0.95,
+    "file": "342ce3fc.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, as the camels had done drinking, that the man took a golden earring of half a shekel weight, and two bracelets for her hands of ten shekels weight of gold;",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "fd10c985.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And said, \"Whose daughter art thou? tell me, I pray thee: is there room in thy father's house for us to lodge in?\"",
+    "character": "Servant",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "file": "b73a2b77.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Laban ran out unto the man, unto the well... and he said, \"Come in, thou blessed of the Lord; wherefore standest thou without? for I have prepared the house, and room for the camels.\"",
+    "character": "Laban",
+    "voice": "am_fenrir",
+    "speed": 0.9,
+    "file": "72328a63.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"Hinder me not, seeing the Lord hath prospered my way; send me away that I may go to my master.\"",
+    "character": "Servant",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "file": "e1a3821.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they called Rebekah, and said unto her, \"Wilt thou go with this man?\" And she said, \"I will go.\"",
+    "character": "Rebekah",
+    "voice": "af_sky",
+    "speed": 0.95,
+    "file": "a1123f97.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "isaac",
+    "count": 1,
+    "instruction": "Lead the camels and Rebekah across the land to Isaac, who waits in the field."
+   },
+   {
+    "type": "narrative",
+    "text": "And Isaac went out to meditate in the field at the eventide: and he lifted up his eyes, and saw, and, behold, the camels were coming.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "bf42c5f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Rebekah lifted up her eyes, and when she saw Isaac, she lighted off the camel.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "b80cbecc.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Isaac brought her into his mother Sarah's tent, and took Rebekah, and she became his wife; and he loved her: and Isaac was comforted after his mother's death.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "980b034a.wav"
+   }
+  ],
+  "esau": [
+   {
+    "type": "narrative",
+    "text": "And Isaac intreated the Lord for his wife, because she was barren: and the Lord was intreated of him, and Rebekah his wife conceived.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f9c687e3.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Lord said unto her, \"Two nations are in thy womb, and two manner of people shall be separated from thy bowels; and the one people shall be stronger than the other people; and the elder shall serve the younger.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "d7490998.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the first came out red, all over like an hairy garment; and they called his name Esau. And after that came his brother out, and his hand took hold on Esau's heel; and his name was called Jacob.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d699e593.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the boys grew: and Esau was a cunning hunter, a man of the field; and Jacob was a plain man, dwelling in tents.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "cb6a112d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob sod pottage: and Esau came from the field, and he was faint.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "52363b5a.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "pot",
+    "count": 1,
+    "instruction": "Stir the red pottage at the cooking fire of the tents, for Esau is coming in from the field."
+   },
+   {
+    "type": "narrative",
+    "text": "And Esau said to Jacob, \"Feed me, I pray thee, with that same red pottage; for I am faint.\"",
+    "character": "Esau",
+    "voice": "am_liam",
+    "speed": 0.9,
+    "file": "f1e4df71.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob said, \"Sell me this day thy birthright.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "ec52681e.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Esau said, \"Behold, I am at the point to die: and what profit shall this birthright do to me?\"",
+    "character": "Esau",
+    "voice": "am_liam",
+    "speed": 0.9,
+    "file": "17b701c4.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Then Jacob gave Esau bread and pottage of lentiles; and he did eat and drink, and rose up, and went his way: thus Esau despised his birthright.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "5333dae0.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, that when Isaac was old, and his eyes were dim, so that he could not see, he called Esau his eldest son, and said unto him, \"Behold now, I am old... take me some venison; and make me savoury meat, such as I love, and bring it to me, that I may eat; that my soul may bless thee before I die.\"",
+    "character": "Isaac",
+    "voice": "am_onyx",
+    "speed": 0.94,
+    "file": "8d78c696.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Rebekah spake unto Jacob her son, saying, \"Now therefore, my son, obey my voice according to that which I command thee. Go now to the flock, and fetch me from thence two good kids of the goats; and I will make them savoury meat for thy father, such as he loveth.\"",
+    "character": "Rebekah",
+    "voice": "af_sky",
+    "speed": 0.95,
+    "file": "2475ee98.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And she put the skins of the kids of the goats upon his hands, and upon the smooth of his neck: and she gave the savoury meat and the bread into the hand of her son Jacob.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "2ecaaa45.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "tent",
+    "count": 1,
+    "instruction": "Carry the savoury meat to old Isaac in his tent."
+   },
+   {
+    "type": "narrative",
+    "text": "And Isaac said unto Jacob, \"Come near, I pray thee, that I may feel thee, my son, whether thou be my very son Esau or not.\" And Jacob went near unto Isaac his father; and he felt him, and said, \"The voice is Jacob's voice, but the hands are the hands of Esau.\"",
+    "character": "Isaac",
+    "voice": "am_onyx",
+    "speed": 0.94,
+    "file": "11980169.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"Therefore God give thee of the dew of heaven, and the fatness of the earth, and plenty of corn and wine: let people serve thee, and nations bow down to thee...\"",
+    "character": "Isaac",
+    "voice": "am_onyx",
+    "speed": 0.94,
+    "file": "f9dd5646.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, as soon as Isaac had made an end of blessing Jacob, that Esau his brother came in from his hunting.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "2c04c62d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when Esau heard the words of his father, he cried with a great and exceeding bitter cry, and said unto his father, \"Bless me, even me also, O my father.\"",
+    "character": "Esau",
+    "voice": "am_liam",
+    "speed": 0.9,
+    "file": "c31124d3.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Esau hated Jacob because of the blessing wherewith his father blessed him: and Esau said in his heart, \"The days of mourning for my father are at hand; then will I slay my brother Jacob.\"",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "7bb9a6e6.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "\"Now therefore, my son, obey my voice; and arise, flee thou to Laban my brother to Haran; and tarry with him a few days, until thy brother's fury turn away.\"",
+    "character": "Rebekah",
+    "voice": "af_sky",
+    "speed": 0.95,
+    "file": "68a42401.wav"
+   }
+  ],
+  "laban": [
+   {
+    "type": "narrative",
+    "text": "Then Jacob went on his journey, and came into the land of the people of the east.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "995c5e35.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he looked, and behold a well in the field, and, lo, there were three flocks of sheep lying by it; for out of that well they watered the flocks: and a great stone was upon the well's mouth.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "8794dab7.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob said unto them, \"My brethren, whence be ye?\" And they said, \"Of Haran are we.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "7269fe1d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And while he yet spake with them, Rachel came with her father's sheep: for she kept them.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "b4038c0a.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "stone",
+    "count": 1,
+    "instruction": "Roll the great stone from the well's mouth and water Rachel's flock."
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, when Jacob saw Rachel the daughter of Laban his mother's brother, that Jacob went near, and rolled the stone from the well's mouth, and watered the flock of Laban his mother's brother.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "c1939995.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob kissed Rachel, and lifted up his voice, and wept.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d4a4ea7c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Laban said unto Jacob, \"Because thou art my brother, shouldest thou therefore serve me for nought? tell me, what shall thy wages be?\"",
+    "character": "Laban",
+    "voice": "am_fenrir",
+    "speed": 0.9,
+    "file": "7d853914.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Leah was tender eyed; but Rachel was beautiful and well favoured. And Jacob loved Rachel; and said, \"I will serve thee seven years for Rachel thy younger daughter.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "56dbfab5.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob served seven years for Rachel; and they seemed unto him but a few days, for the love he had to her.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "c8431085.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass in the evening, that he took Leah his daughter, and brought her to him; and he went in unto her.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "18770b85.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, that in the morning, behold, it was Leah: and he said to Laban, \"What is this thou hast done unto me? did not I serve with thee for Rachel? wherefore then hast thou beguiled me?\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "1fcd2140.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Laban said, \"It must not be so done in our country, to give the younger before the firstborn. Fulfil her week, and we will give thee this also for the service which thou shalt serve with me yet seven other years.\"",
+    "character": "Laban",
+    "voice": "am_fenrir",
+    "speed": 0.9,
+    "file": "76ec2fce.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob did so, and fulfilled her week: and he gave him Rachel his daughter to wife also.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "20467f5c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when the Lord saw that Leah was hated, he opened her womb: but Rachel was barren. And Leah conceived, and bare a son, and she called his name Reuben.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "8f3d94f1.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And God remembered Rachel, and God hearkened to her, and opened her womb. And she conceived, and bare a son; and said, \"God hath taken away my reproach:\" and she called his name Joseph.",
+    "character": "Rachel",
+    "voice": "af_sky",
+    "speed": 0.95,
+    "file": "3707614c.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "find_animals",
+    "target": "animals",
+    "count": 3,
+    "instruction": "Tend the flocks of Laban: find and name 3 animals (0/3)."
+   },
+   {
+    "type": "narrative",
+    "text": "And the man increased exceedingly, and had much cattle, and maidservants, and menservants, and camels, and asses.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d69bbac7.wav"
+   }
+  ],
+  "peniel": [
+   {
+    "type": "narrative",
+    "text": "And the Lord said unto Jacob, \"Return unto the land of thy fathers, and to thy kindred; and I will be with thee.\"",
+    "character": "God",
+    "voice": "am_echo",
+    "speed": 0.82,
+    "file": "d5e6b789.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Then Jacob rose up, and set his sons and his wives upon camels; and he carried away all his cattle, and all his goods... to go to Isaac his father in the land of Canaan.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e8b3976b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob went on his way, and the angels of God met him. And when Jacob saw them, he said, \"This is God's host:\" and he called the name of that place Mahanaim.",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "6b57d41f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the messengers returned to Jacob, saying, \"We came to thy brother Esau, and also he cometh to meet thee, and four hundred men with him.\"",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "86f8f16d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Then Jacob was greatly afraid and distressed: and he divided the people that was with him, and the flocks, and herds, and the camels, into two bands.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "ab7fed9b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob said, \"O God of my father Abraham, and God of my father Isaac... Deliver me, I pray thee, from the hand of my brother, from the hand of Esau: for I fear him, lest he will come and smite me, and the mother with the children.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "14afae5e.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "ford",
+    "count": 1,
+    "instruction": "In the night, lead your family across the ford of the Jabbok to the far bank."
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob was left alone; and there wrestled a man with him until the breaking of the day.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "de33b37d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when he saw that he prevailed not against him, he touched the hollow of his thigh; and the hollow of Jacob's thigh was out of joint, as he wrestled with him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "45ae0cad.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"Let me go, for the day breaketh.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "62f3295b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said, \"I will not let thee go, except thou bless me.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "28dd3fd.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he said unto him, \"What is thy name?\" And he said, \"Jacob.\" And he said, \"Thy name shall be called no more Jacob, but Israel: for as a prince hast thou power with God and with men, and hast prevailed.\"",
+    "character": "Angel",
+    "voice": "af_bella",
+    "speed": 0.9,
+    "file": "b2e8e38a.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob called the name of the place Peniel: \"for I have seen God face to face, and my life is preserved.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "3996c79b.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And as he passed over Penuel the sun rose upon him, and he halted upon his thigh.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "4fe90616.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "esau",
+    "count": 1,
+    "instruction": "Limp forward, for Esau is coming with four hundred men."
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob lifted up his eyes, and looked, and, behold, Esau came, and with him four hundred men. And he passed over before them, and bowed himself to the ground seven times, until he came near to his brother.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "88cf4c1c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Esau ran to meet him, and embraced him, and fell on his neck, and kissed him: and they wept.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "a327575a.wav"
+   }
+  ],
+  "joseph": [
+   {
+    "type": "narrative",
+    "text": "Joseph, being seventeen years old, was feeding the flock with his brethren... And Israel loved Joseph more than all his children, because he was the son of his old age: and he made him a coat of many colours.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "63ae265c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And when his brethren saw that their father loved him more than all his brethren, they hated him, and could not speak peaceably unto him.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "f540d12.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Joseph dreamed a dream, and he told it his brethren: and he said unto them, \"Hear, I pray you, this dream which I have dreamed: for, behold, we were binding sheaves in the field, and, lo, my sheaf arose, and also stood upright; and, behold, your sheaves stood round about, and made obeisance to my sheaf.\"",
+    "character": "Joseph",
+    "voice": "am_eric",
+    "speed": 0.94,
+    "file": "ee57044f.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "sheaf",
+    "count": 3,
+    "instruction": "Walk among the sheaves of the field where your dream is told (0/3)."
+   },
+   {
+    "type": "narrative",
+    "text": "And his brethren said to him, \"Shalt thou indeed reign over us? or shalt thou indeed have dominion over us?\" And they hated him yet the more for his dreams, and for his words.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "745a5a18.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he dreamed yet another dream, and told it his brethren, and said, \"Behold, I have dreamed a dream more; and, behold, the sun and the moon and the eleven stars made obeisance to me.\"",
+    "character": "Joseph",
+    "voice": "am_eric",
+    "speed": 0.94,
+    "file": "6582b2eb.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he told it to his father, and to his brethren: and his father rebuked him... and his brethren envied him; but his father observed the saying.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e97ebdbf.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "stars",
+    "count": 3,
+    "instruction": "Look up at the heavens of your dream: the sun, the moon, and the eleven stars (0/3)."
+   },
+   {
+    "type": "narrative",
+    "text": "And his brethren went to feed their father's flock in Shechem. And Israel said unto Joseph, \"Do not thy brethren feed the flock in Shechem? come, and I will send thee unto them.\" And he said to him, \"Here am I.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "5727c612.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And a certain man found him, and, behold, he was wandering in the field: and the man asked him, saying, \"What seekest thou?\" And he said, \"I seek my brethren.\" And the man said, \"They are departed hence; for I heard them say, Let us go to Dothan.\"",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "80473388.wav"
+   },
+   {
+    "type": "interactive",
+    "action": "",
+    "target": "brothers",
+    "count": 1,
+    "instruction": "Journey to Dothan and find your brothers with their flocks."
+   },
+   {
+    "type": "narrative",
+    "text": "And when they saw him afar off, even before he came near unto them, they conspired against him to slay him. And they said one to another, \"Behold, this dreamer cometh.\"",
+    "character": "Judah",
+    "voice": "am_liam",
+    "speed": 0.9,
+    "file": "244d4d10.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And it came to pass, when Joseph was come unto his brethren, that they stript Joseph out of his coat, his coat of many colours that was on him; and they took him, and cast him into a pit: and the pit was empty, there was no water in it.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "49b2e69d.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Judah said unto his brethren, \"What profit is it if we slay our brother, and conceal his blood? Come, and let us sell him to the Ishmeelites, and let not our hand be upon him; for he is our brother and our flesh.\"",
+    "character": "Judah",
+    "voice": "am_liam",
+    "speed": 0.9,
+    "file": "349b4bc8.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty pieces of silver: and they brought Joseph into Egypt.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "3d8c3f0f.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And they took Joseph's coat, and killed a kid of the goats, and dipped the coat in the blood; and they brought it to their father.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d3cdd3c.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And he knew it, and said, \"It is my son's coat; an evil beast hath devoured him; Joseph is without doubt rent in pieces.\"",
+    "character": "Jacob",
+    "voice": "am_michael",
+    "speed": 0.92,
+    "file": "27deba80.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And Jacob rent his clothes, and put sackcloth upon his loins, and mourned for his son many days.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "d0ce5963.wav"
+   },
+   {
+    "type": "narrative",
+    "text": "And the Midianites sold him into Egypt unto Potiphar, an officer of Pharaoh's, and captain of the guard.",
+    "character": "Narrator",
+    "voice": "af_heart",
+    "speed": 0.95,
+    "file": "e36715a5.wav"
+   }
+  ]
+ },
+ "scripture": {
+  "creation": {
+   "label": "Genesis 1:1 — 2:7",
+   "title": "Genesis 1:1 – 2:7 (KJV)",
+   "verses": [
+    {
+     "v": "1:1",
+     "t": "In the beginning God created the heaven and the earth."
+    },
+    {
+     "v": "1:2",
+     "t": "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters."
+    },
+    {
+     "v": "1:3",
+     "t": "And God said, Let there be light: and there was light."
+    },
+    {
+     "v": "1:4",
+     "t": "And God saw the light, that it was good: and God divided the light from the darkness."
+    },
+    {
+     "v": "1:9-13",
+     "t": "And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so. And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good."
+    },
+    {
+     "v": "1:26-27",
+     "t": "And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air... So God created man in his own image, in the image of God created he him; male and female created he them."
+    },
+    {
+     "v": "2:7",
+     "t": "And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
+    }
+   ]
+  },
+  "eden": {
+   "label": "Genesis 2:8 — 3:24",
+   "title": "Genesis 2:8 – 3:24 (KJV)",
+   "verses": [
+    {
+     "v": "2:8-9",
+     "t": "And the Lord God planted a garden eastward in Eden; and there he put the man whom he had formed. And out of the ground made the Lord God to grow every tree that is pleasant to the sight, and good for food; the tree of life also in the midst of the garden, and the tree of knowledge of good and evil."
+    },
+    {
+     "v": "2:15-17",
+     "t": "And the Lord God took the man, and put him into the garden of Eden to dress it and to keep it. And the Lord God commanded the man, saying, Of every tree of the garden thou mayest freely eat: But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die."
+    },
+    {
+     "v": "2:19-22",
+     "t": "And out of the ground the Lord God formed every beast of the field, and every fowl of the air; and brought them unto Adam to see what he would call them... And the Lord God caused a deep sleep to fall upon Adam... and he took one of his ribs, and closed up the flesh instead thereof; And the rib, which the Lord God had taken from man, made he a woman."
+    },
+    {
+     "v": "3:1-6",
+     "t": "Now the serpent was more subtil than any beast of the field which the Lord God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden?... And when the woman saw that the tree was good for food, and that it was pleasant to the eyes... she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat."
+    },
+    {
+     "v": "3:23-24",
+     "t": "Therefore the Lord God sent him forth from the garden of Eden, to till the ground from whence he was taken. So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life."
+    }
+   ]
+  },
+  "cainabel": {
+   "label": "Genesis 4:1 — 16",
+   "title": "Genesis 4:1 – 16 (KJV)",
+   "verses": [
+    {
+     "v": "4:1-2",
+     "t": "And Adam knew Eve his wife; and she conceived, and bare Cain... And she again bare his brother Abel. And Abel was a keeper of sheep, but Cain was a tiller of the ground."
+    },
+    {
+     "v": "4:3-5",
+     "t": "And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the Lord. And Abel, he also brought of the firstlings of his flock and of the fat thereof. And the Lord had respect unto Abel and to his offering: But unto Cain and to his offering he had not respect. And Cain was very wroth, and his countenance fell."
+    },
+    {
+     "v": "4:8-10",
+     "t": "And Cain talked with Abel his brother: and it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him. And the Lord said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother's keeper? And he said, What hast thou done? the voice of thy brother's blood crieth unto me from the ground."
+    },
+    {
+     "v": "4:15-16",
+     "t": "And the Lord set a mark upon Cain, lest any finding him should kill him. And Cain went out from the presence of the Lord, and dwelt in the land of Nod, on the east of Eden."
+    }
+   ]
+  },
+  "noah": {
+   "label": "Genesis 6:5 — 9:17",
+   "title": "Genesis 6:5 – 9:17 (KJV)",
+   "verses": [
+    {
+     "v": "6:5-8",
+     "t": "And God saw that the wickedness of man was great in the earth... But Noah found grace in the eyes of the Lord."
+    },
+    {
+     "v": "6:14-19",
+     "t": "Make thee an ark of gopher wood... And of every living thing of all flesh, two of every sort shalt thou bring into the ark, to keep them alive with thee; they shall be male and female."
+    },
+    {
+     "v": "7:11-12",
+     "t": "In the six hundredth year of Noah's life... were all the fountains of the great deep broken up, and the windows of heaven were opened. And the rain was upon the earth forty days and forty nights."
+    },
+    {
+     "v": "8:10-11",
+     "t": "And he stayed yet other seven days; and again he sent forth the dove out of the ark; And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth."
+    },
+    {
+     "v": "9:12-13",
+     "t": "And God said, This is the token of the covenant which I make between me and you... I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth."
+    }
+   ]
+  },
+  "babel": {
+   "label": "Genesis 11:1 — 9",
+   "title": "Genesis 11:1 – 9 (KJV)",
+   "verses": [
+    {
+     "v": "11:1-4",
+     "t": "And the whole earth was of one language, and of one speech... And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth."
+    },
+    {
+     "v": "11:5-7",
+     "t": "And the Lord came down to see the city and the tower, which the children of men builded. And the Lord said, Behold, the people is one, and they have all one language... Go to, let us go down, and there confound their language, that they may not understand one another's speech."
+    },
+    {
+     "v": "11:8-9",
+     "t": "So the Lord scattered them abroad from thence upon the face of all the earth: and they left off to build the city. Therefore is the name of it called Babel; because the Lord did there confound the language of all the earth."
+    }
+   ]
+  },
+  "abram": {
+   "label": "Genesis 12:1 — 15:6",
+   "title": "Genesis 12:1 – 15:6 (KJV)",
+   "verses": [
+    {
+     "v": "12:1-3",
+     "t": "Now the Lord had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee: And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing: And I will bless them that bless thee, and curse him that curseth thee: and in thee shall all families of the earth be blessed."
+    },
+    {
+     "v": "12:7",
+     "t": "And the Lord appeared unto Abram, and said, Unto thy seed will I give this land: and there builded he an altar unto the Lord, who appeared unto him."
+    },
+    {
+     "v": "15:1",
+     "t": "After these things the word of the Lord came unto Abram in a vision, saying, Fear not, Abram: I am thy shield, and thy exceeding great reward."
+    },
+    {
+     "v": "15:5-6",
+     "t": "And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be. And he believed in the Lord; and he counted it to him for righteousness."
+    }
+   ]
+  },
+  "moriah": {
+   "label": "Genesis 22:1 — 19",
+   "title": "Genesis 22:1 – 19 (KJV)",
+   "verses": [
+    {
+     "v": "22:1-2",
+     "t": "And it came to pass after these things, that God did tempt Abraham... Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of."
+    },
+    {
+     "v": "22:7-8",
+     "t": "And Isaac spake unto Abraham his father, and said, My father... behold the fire and the wood: but where is the lamb for a burnt offering? And Abraham said, My son, God will provide himself a lamb for a burnt offering: so they went both of them together."
+    },
+    {
+     "v": "22:9-10",
+     "t": "And they came to the place which God had told him of; and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood."
+    },
+    {
+     "v": "22:11-14",
+     "t": "And the angel of the Lord called unto him out of heaven, and said, Abraham, Abraham! And he said, Here am I. And he said, Lay not thine hand upon the lad, neither do thou any thing unto him: for now I know that thou fearest God, seeing thou hast not withheld thy son, thine only son from me. And Abraham lifted up his eyes, and looked, and behold behind him a ram caught in a thicket by his horns: and Abraham went and took the ram, and offered him up for a burnt offering in the stead of his son. And Abraham called the name of that place Jehovah-jireh: as it is said to this day, In the mount of the Lord it shall be seen."
+    }
+   ]
+  },
+  "bethel": {
+   "label": "Genesis 28:10 — 22",
+   "title": "Genesis 28:10 – 22 (KJV)",
+   "verses": [
+    {
+     "v": "28:10-12",
+     "t": "And Jacob went out from Beersheba, and went toward Haran. And he lighted upon a certain place, and tarried there all night, because the sun was set; and he took of the stones of that place, and put them for his pillows, and lay down in that place to sleep. And he dreamed, and behold a ladder set up on the earth, and the top of it reached to heaven: and behold the angels of God ascending and descending on it."
+    },
+    {
+     "v": "28:13-15",
+     "t": "And, behold, the Lord stood above it, and said, I am the Lord God of Abraham thy father, and the God of Isaac: the land whereon thou liest, to thee will I give it, and to thy seed; And thy seed shall be as the dust of the earth... and in thy seed shall all the families of the earth be blessed. And, behold, I am with thee, and will keep thee in all places whither thou goest."
+    },
+    {
+     "v": "28:16-19",
+     "t": "And Jacob awaked out of his sleep, and he said, Surely the Lord is in this place; and I knew it not. And he was afraid, and said, How dreadful is this place! this is none other but the house of God, and this is the gate of heaven. And Jacob rose up early in the morning, and took the stone that he had put for his pillows, and set it up for a pillar, and poured oil upon the top of it. And he called the name of that place Bethel."
+    }
+   ]
+  },
+  "hagar": {
+   "label": "hagar",
+   "title": "hagar (KJV)",
+   "verses": [
+    {
+     "v": "1",
+     "t": "Now Sarai Abram's wife bare him no children: and she had an handmaid, an Egyptian, whose name was Hagar."
+    },
+    {
+     "v": "2",
+     "t": "And Sarai said unto Abram, \"Behold now, the Lord hath restrained me from bearing: I pray thee, go in unto my maid; it may be that I may obtain children by her.\""
+    },
+    {
+     "v": "3",
+     "t": "And when she saw that she had conceived, her mistress was despised in her eyes."
+    },
+    {
+     "v": "4",
+     "t": "And when Sarai dealt hardly with her, she fled from her face."
+    },
+    {
+     "v": "5",
+     "t": "And the angel of the Lord found her by a fountain of water in the wilderness, by the fountain in the way to Shur."
+    },
+    {
+     "v": "6",
+     "t": "And he said, \"Hagar, Sarai's maid, whence camest thou? and whither wilt thou go?\" And she said, \"I flee from the face of my mistress Sarai.\""
+    },
+    {
+     "v": "7",
+     "t": "And the angel of the Lord said unto her, \"Return to thy mistress, and submit thyself under her hands... Behold, thou art with child, and shalt bear a son, and shalt call his name Ishmael; because the Lord hath heard thy affliction.\""
+    },
+    {
+     "v": "8",
+     "t": "And she called the name of the Lord that spake unto her, \"Thou God seest me:\" for she said, \"Have I also here looked after him that seeth me?\""
+    },
+    {
+     "v": "9",
+     "t": "And the Lord visited Sarah as he had said... and Sarah conceived, and bare Abraham a son in his old age. And the child grew, and was weaned."
+    },
+    {
+     "v": "10",
+     "t": "And Sarah saw the son of Hagar the Egyptian, which she had born unto Abraham, mocking."
+    },
+    {
+     "v": "11",
+     "t": "Wherefore she said unto Abraham, \"Cast out this bondwoman and her son: for the son of this bondwoman shall not be heir with my son, even with Isaac.\""
+    },
+    {
+     "v": "12",
+     "t": "And Abraham rose up early in the morning, and took bread, and a bottle of water, and gave it unto Hagar, putting it on her shoulder, and the child, and sent her away: and she departed, and wandered in the wilderness of Beersheba."
+    },
+    {
+     "v": "13",
+     "t": "And the water was spent in the bottle, and she cast the child under one of the shrubs."
+    },
+    {
+     "v": "14",
+     "t": "And she went, and sat her down over against him a good way off, as it were a bowshot: for she said, \"Let me not see the death of the child.\" And she sat over against him, and lift up her voice, and wept."
+    },
+    {
+     "v": "15",
+     "t": "And God heard the voice of the lad; and the angel of God called to Hagar out of heaven, and said unto her, \"What aileth thee, Hagar? fear not; for God hath heard the voice of the lad where he is.\""
+    },
+    {
+     "v": "16",
+     "t": "And God opened her eyes, and she saw a well of water; and she went, and filled the bottle with water, and gave the lad drink."
+    },
+    {
+     "v": "17",
+     "t": "And God was with the lad; and he grew, and dwelt in the wilderness, and became an archer."
+    }
+   ]
+  },
+  "sodom": {
+   "label": "sodom",
+   "title": "sodom (KJV)",
+   "verses": [
+    {
+     "v": "1",
+     "t": "And the Lord said, \"Because the cry of Sodom and Gomorrah is great, and because their sin is very grievous; I will go down now, and see...\""
+    },
+    {
+     "v": "2",
+     "t": "And Abraham drew near, and said, \"Wilt thou also destroy the righteous with the wicked? Peradventure there be fifty righteous within the city... that be far from thee to do after this manner, to slay the righteous with the wicked.\""
+    },
+    {
+     "v": "3",
+     "t": "And he said, \"Oh let not the Lord be angry, and I will speak yet but this once: Peradventure ten shall be found there.\""
+    },
+    {
+     "v": "4",
+     "t": "And he said, \"I will not destroy it for ten's sake.\""
+    },
+    {
+     "v": "5",
+     "t": "And there came two angels to Sodom at even; and Lot sat in the gate of Sodom: and Lot seeing them rose up to meet them; and he bowed himself with his face toward the ground;"
+    },
+    {
+     "v": "6",
+     "t": "And he said, \"Behold now, my lords, turn in, I pray you, into your servant's house, and tarry all night, and wash your feet, and ye shall rise up early, and go on your ways.\""
+    },
+    {
+     "v": "7",
+     "t": "But before they lay down, the men of the city, even the men of Sodom, compassed the house round, both old and young, all the people from every quarter:"
+    },
+    {
+     "v": "8",
+     "t": "And they smote the men that were at the door of the house with blindness, both small and great: so that they wearied themselves to find the door."
+    },
+    {
+     "v": "9",
+     "t": "And the men said unto Lot, \"Hast thou here any besides? son in law, and thy sons, and thy daughters... bring them out of this place: for we will destroy this place, because the cry of them is waxen great before the face of the Lord.\""
+    },
+    {
+     "v": "10",
+     "t": "And when the morning arose, then the angels hastened Lot, saying, \"Arise, take thy wife, and thy two daughters, which are here; lest thou be consumed in the iniquity of the city.\""
+    },
+    {
+     "v": "11",
+     "t": "And while he lingered, the men laid hold upon his hand, and upon the hand of his wife, and upon the hand of his two daughters; the Lord being merciful unto him: and they brought him forth, and set him without the city."
+    },
+    {
+     "v": "12",
+     "t": "And he said, \"Escape for thy life; look not behind thee, neither stay thou in all the plain; escape to the mountain, lest thou be consumed.\""
+    },
+    {
+     "v": "13",
+     "t": "Then the Lord rained upon Sodom and upon Gomorrah brimstone and fire from the Lord out of heaven;"
+    },
+    {
+     "v": "14",
+     "t": "But his wife looked back from behind him, and she became a pillar of salt."
+    },
+    {
+     "v": "15",
+     "t": "And Abraham gat up early in the morning to the place where he stood before the Lord: and he looked toward Sodom and Gomorrah, and toward all the land of the plain, and beheld, and, lo, the smoke of the country went up as the smoke of a furnace."
+    },
+    {
+     "v": "16",
+     "t": "And it came to pass, when God destroyed the cities of the plain, that God remembered Abraham, and sent Lot out of the midst of the overthrow."
+    }
+   ]
+  },
+  "rebekah": {
+   "label": "rebekah",
+   "title": "rebekah (KJV)",
+   "verses": [
+    {
+     "v": "1",
+     "t": "And Abraham was old, and well stricken in age: and the Lord had blessed Abraham in all things."
+    },
+    {
+     "v": "2",
+     "t": "And Abraham said unto his eldest servant of his house, that ruled over all that he had, \"Thou shalt not take a wife unto my son of the daughters of the Canaanites... but thou shalt go unto my country, and to my kindred, and take a wife unto my son Isaac.\""
+    },
+    {
+     "v": "3",
+     "t": "And the servant took ten camels of the camels of his master, and departed; for all the goods of his master were in his hand: and he arose, and went to Mesopotamia, unto the city of Nahor."
+    },
+    {
+     "v": "4",
+     "t": "And he made his camels to kneel down without the city by a well of water at the time of the evening, even the time that women go out to draw water."
+    },
+    {
+     "v": "5",
+     "t": "And he said, \"O Lord God of my master Abraham, I pray thee, send me good speed this day... Behold, I stand here by the well of water; and the daughters of the men of the city come out to draw water: and let it come to pass, that the damsel to whom I shall say, Let down thy pitcher, I pray thee, that I may drink; and she shall say, Drink, and I will give thy camels drink also: let the same be she that thou hast appointed for thy servant Isaac.\""
+    },
+    {
+     "v": "6",
+     "t": "And it came to pass, before he had done speaking, that, behold, Rebekah came out, with her pitcher upon her shoulder... and the damsel was very fair to look upon."
+    },
+    {
+     "v": "7",
+     "t": "And she said, \"Drink, my lord:\" and she hasted, and let down her pitcher upon her hand, and gave him drink. And when she had done giving him drink, she said, \"I will draw water for thy camels also, until they have done drinking.\""
+    },
+    {
+     "v": "8",
+     "t": "And it came to pass, as the camels had done drinking, that the man took a golden earring of half a shekel weight, and two bracelets for her hands of ten shekels weight of gold;"
+    },
+    {
+     "v": "9",
+     "t": "And said, \"Whose daughter art thou? tell me, I pray thee: is there room in thy father's house for us to lodge in?\""
+    },
+    {
+     "v": "10",
+     "t": "And Laban ran out unto the man, unto the well... and he said, \"Come in, thou blessed of the Lord; wherefore standest thou without? for I have prepared the house, and room for the camels.\""
+    },
+    {
+     "v": "11",
+     "t": "And he said, \"Hinder me not, seeing the Lord hath prospered my way; send me away that I may go to my master.\""
+    },
+    {
+     "v": "12",
+     "t": "And they called Rebekah, and said unto her, \"Wilt thou go with this man?\" And she said, \"I will go.\""
+    },
+    {
+     "v": "13",
+     "t": "And Isaac went out to meditate in the field at the eventide: and he lifted up his eyes, and saw, and, behold, the camels were coming."
+    },
+    {
+     "v": "14",
+     "t": "And Rebekah lifted up her eyes, and when she saw Isaac, she lighted off the camel."
+    },
+    {
+     "v": "15",
+     "t": "And Isaac brought her into his mother Sarah's tent, and took Rebekah, and she became his wife; and he loved her: and Isaac was comforted after his mother's death."
+    }
+   ]
+  },
+  "esau": {
+   "label": "esau",
+   "title": "esau (KJV)",
+   "verses": [
+    {
+     "v": "1",
+     "t": "And Isaac intreated the Lord for his wife, because she was barren: and the Lord was intreated of him, and Rebekah his wife conceived."
+    },
+    {
+     "v": "2",
+     "t": "And the Lord said unto her, \"Two nations are in thy womb, and two manner of people shall be separated from thy bowels; and the one people shall be stronger than the other people; and the elder shall serve the younger.\""
+    },
+    {
+     "v": "3",
+     "t": "And the first came out red, all over like an hairy garment; and they called his name Esau. And after that came his brother out, and his hand took hold on Esau's heel; and his name was called Jacob."
+    },
+    {
+     "v": "4",
+     "t": "And the boys grew: and Esau was a cunning hunter, a man of the field; and Jacob was a plain man, dwelling in tents."
+    },
+    {
+     "v": "5",
+     "t": "And Jacob sod pottage: and Esau came from the field, and he was faint."
+    },
+    {
+     "v": "6",
+     "t": "And Esau said to Jacob, \"Feed me, I pray thee, with that same red pottage; for I am faint.\""
+    },
+    {
+     "v": "7",
+     "t": "And Jacob said, \"Sell me this day thy birthright.\""
+    },
+    {
+     "v": "8",
+     "t": "And Esau said, \"Behold, I am at the point to die: and what profit shall this birthright do to me?\""
+    },
+    {
+     "v": "9",
+     "t": "Then Jacob gave Esau bread and pottage of lentiles; and he did eat and drink, and rose up, and went his way: thus Esau despised his birthright."
+    },
+    {
+     "v": "10",
+     "t": "And it came to pass, that when Isaac was old, and his eyes were dim, so that he could not see, he called Esau his eldest son, and said unto him, \"Behold now, I am old... take me some venison; and make me savoury meat, such as I love, and bring it to me, that I may eat; that my soul may bless thee before I die.\""
+    },
+    {
+     "v": "11",
+     "t": "And Rebekah spake unto Jacob her son, saying, \"Now therefore, my son, obey my voice according to that which I command thee. Go now to the flock, and fetch me from thence two good kids of the goats; and I will make them savoury meat for thy father, such as he loveth.\""
+    },
+    {
+     "v": "12",
+     "t": "And she put the skins of the kids of the goats upon his hands, and upon the smooth of his neck: and she gave the savoury meat and the bread into the hand of her son Jacob."
+    },
+    {
+     "v": "13",
+     "t": "And Isaac said unto Jacob, \"Come near, I pray thee, that I may feel thee, my son, whether thou be my very son Esau or not.\" And Jacob went near unto Isaac his father; and he felt him, and said, \"The voice is Jacob's voice, but the hands are the hands of Esau.\""
+    },
+    {
+     "v": "14",
+     "t": "\"Therefore God give thee of the dew of heaven, and the fatness of the earth, and plenty of corn and wine: let people serve thee, and nations bow down to thee...\""
+    },
+    {
+     "v": "15",
+     "t": "And it came to pass, as soon as Isaac had made an end of blessing Jacob, that Esau his brother came in from his hunting."
+    },
+    {
+     "v": "16",
+     "t": "And when Esau heard the words of his father, he cried with a great and exceeding bitter cry, and said unto his father, \"Bless me, even me also, O my father.\""
+    },
+    {
+     "v": "17",
+     "t": "And Esau hated Jacob because of the blessing wherewith his father blessed him: and Esau said in his heart, \"The days of mourning for my father are at hand; then will I slay my brother Jacob.\""
+    },
+    {
+     "v": "18",
+     "t": "\"Now therefore, my son, obey my voice; and arise, flee thou to Laban my brother to Haran; and tarry with him a few days, until thy brother's fury turn away.\""
+    }
+   ]
+  },
+  "laban": {
+   "label": "laban",
+   "title": "laban (KJV)",
+   "verses": [
+    {
+     "v": "1",
+     "t": "Then Jacob went on his journey, and came into the land of the people of the east."
+    },
+    {
+     "v": "2",
+     "t": "And he looked, and behold a well in the field, and, lo, there were three flocks of sheep lying by it; for out of that well they watered the flocks: and a great stone was upon the well's mouth."
+    },
+    {
+     "v": "3",
+     "t": "And Jacob said unto them, \"My brethren, whence be ye?\" And they said, \"Of Haran are we.\""
+    },
+    {
+     "v": "4",
+     "t": "And while he yet spake with them, Rachel came with her father's sheep: for she kept them."
+    },
+    {
+     "v": "5",
+     "t": "And it came to pass, when Jacob saw Rachel the daughter of Laban his mother's brother, that Jacob went near, and rolled the stone from the well's mouth, and watered the flock of Laban his mother's brother."
+    },
+    {
+     "v": "6",
+     "t": "And Jacob kissed Rachel, and lifted up his voice, and wept."
+    },
+    {
+     "v": "7",
+     "t": "And Laban said unto Jacob, \"Because thou art my brother, shouldest thou therefore serve me for nought? tell me, what shall thy wages be?\""
+    },
+    {
+     "v": "8",
+     "t": "And Leah was tender eyed; but Rachel was beautiful and well favoured. And Jacob loved Rachel; and said, \"I will serve thee seven years for Rachel thy younger daughter.\""
+    },
+    {
+     "v": "9",
+     "t": "And Jacob served seven years for Rachel; and they seemed unto him but a few days, for the love he had to her."
+    },
+    {
+     "v": "10",
+     "t": "And it came to pass in the evening, that he took Leah his daughter, and brought her to him; and he went in unto her."
+    },
+    {
+     "v": "11",
+     "t": "And it came to pass, that in the morning, behold, it was Leah: and he said to Laban, \"What is this thou hast done unto me? did not I serve with thee for Rachel? wherefore then hast thou beguiled me?\""
+    },
+    {
+     "v": "12",
+     "t": "And Laban said, \"It must not be so done in our country, to give the younger before the firstborn. Fulfil her week, and we will give thee this also for the service which thou shalt serve with me yet seven other years.\""
+    },
+    {
+     "v": "13",
+     "t": "And Jacob did so, and fulfilled her week: and he gave him Rachel his daughter to wife also."
+    },
+    {
+     "v": "14",
+     "t": "And when the Lord saw that Leah was hated, he opened her womb: but Rachel was barren. And Leah conceived, and bare a son, and she called his name Reuben."
+    },
+    {
+     "v": "15",
+     "t": "And God remembered Rachel, and God hearkened to her, and opened her womb. And she conceived, and bare a son; and said, \"God hath taken away my reproach:\" and she called his name Joseph."
+    },
+    {
+     "v": "16",
+     "t": "And the man increased exceedingly, and had much cattle, and maidservants, and menservants, and camels, and asses."
+    }
+   ]
+  },
+  "peniel": {
+   "label": "peniel",
+   "title": "peniel (KJV)",
+   "verses": [
+    {
+     "v": "1",
+     "t": "And the Lord said unto Jacob, \"Return unto the land of thy fathers, and to thy kindred; and I will be with thee.\""
+    },
+    {
+     "v": "2",
+     "t": "Then Jacob rose up, and set his sons and his wives upon camels; and he carried away all his cattle, and all his goods... to go to Isaac his father in the land of Canaan."
+    },
+    {
+     "v": "3",
+     "t": "And Jacob went on his way, and the angels of God met him. And when Jacob saw them, he said, \"This is God's host:\" and he called the name of that place Mahanaim."
+    },
+    {
+     "v": "4",
+     "t": "And the messengers returned to Jacob, saying, \"We came to thy brother Esau, and also he cometh to meet thee, and four hundred men with him.\""
+    },
+    {
+     "v": "5",
+     "t": "Then Jacob was greatly afraid and distressed: and he divided the people that was with him, and the flocks, and herds, and the camels, into two bands."
+    },
+    {
+     "v": "6",
+     "t": "And Jacob said, \"O God of my father Abraham, and God of my father Isaac... Deliver me, I pray thee, from the hand of my brother, from the hand of Esau: for I fear him, lest he will come and smite me, and the mother with the children.\""
+    },
+    {
+     "v": "7",
+     "t": "And Jacob was left alone; and there wrestled a man with him until the breaking of the day."
+    },
+    {
+     "v": "8",
+     "t": "And when he saw that he prevailed not against him, he touched the hollow of his thigh; and the hollow of Jacob's thigh was out of joint, as he wrestled with him."
+    },
+    {
+     "v": "9",
+     "t": "And he said, \"Let me go, for the day breaketh.\""
+    },
+    {
+     "v": "10",
+     "t": "And he said, \"I will not let thee go, except thou bless me.\""
+    },
+    {
+     "v": "11",
+     "t": "And he said unto him, \"What is thy name?\" And he said, \"Jacob.\" And he said, \"Thy name shall be called no more Jacob, but Israel: for as a prince hast thou power with God and with men, and hast prevailed.\""
+    },
+    {
+     "v": "12",
+     "t": "And Jacob called the name of the place Peniel: \"for I have seen God face to face, and my life is preserved.\""
+    },
+    {
+     "v": "13",
+     "t": "And as he passed over Penuel the sun rose upon him, and he halted upon his thigh."
+    },
+    {
+     "v": "14",
+     "t": "And Jacob lifted up his eyes, and looked, and, behold, Esau came, and with him four hundred men. And he passed over before them, and bowed himself to the ground seven times, until he came near to his brother."
+    },
+    {
+     "v": "15",
+     "t": "And Esau ran to meet him, and embraced him, and fell on his neck, and kissed him: and they wept."
+    }
+   ]
+  },
+  "joseph": {
+   "label": "joseph",
+   "title": "joseph (KJV)",
+   "verses": [
+    {
+     "v": "1",
+     "t": "Joseph, being seventeen years old, was feeding the flock with his brethren... And Israel loved Joseph more than all his children, because he was the son of his old age: and he made him a coat of many colours."
+    },
+    {
+     "v": "2",
+     "t": "And when his brethren saw that their father loved him more than all his brethren, they hated him, and could not speak peaceably unto him."
+    },
+    {
+     "v": "3",
+     "t": "And Joseph dreamed a dream, and he told it his brethren: and he said unto them, \"Hear, I pray you, this dream which I have dreamed: for, behold, we were binding sheaves in the field, and, lo, my sheaf arose, and also stood upright; and, behold, your sheaves stood round about, and made obeisance to my sheaf.\""
+    },
+    {
+     "v": "4",
+     "t": "And his brethren said to him, \"Shalt thou indeed reign over us? or shalt thou indeed have dominion over us?\" And they hated him yet the more for his dreams, and for his words."
+    },
+    {
+     "v": "5",
+     "t": "And he dreamed yet another dream, and told it his brethren, and said, \"Behold, I have dreamed a dream more; and, behold, the sun and the moon and the eleven stars made obeisance to me.\""
+    },
+    {
+     "v": "6",
+     "t": "And he told it to his father, and to his brethren: and his father rebuked him... and his brethren envied him; but his father observed the saying."
+    },
+    {
+     "v": "7",
+     "t": "And his brethren went to feed their father's flock in Shechem. And Israel said unto Joseph, \"Do not thy brethren feed the flock in Shechem? come, and I will send thee unto them.\" And he said to him, \"Here am I.\""
+    },
+    {
+     "v": "8",
+     "t": "And a certain man found him, and, behold, he was wandering in the field: and the man asked him, saying, \"What seekest thou?\" And he said, \"I seek my brethren.\" And the man said, \"They are departed hence; for I heard them say, Let us go to Dothan.\""
+    },
+    {
+     "v": "9",
+     "t": "And when they saw him afar off, even before he came near unto them, they conspired against him to slay him. And they said one to another, \"Behold, this dreamer cometh.\""
+    },
+    {
+     "v": "10",
+     "t": "And it came to pass, when Joseph was come unto his brethren, that they stript Joseph out of his coat, his coat of many colours that was on him; and they took him, and cast him into a pit: and the pit was empty, there was no water in it."
+    },
+    {
+     "v": "11",
+     "t": "And Judah said unto his brethren, \"What profit is it if we slay our brother, and conceal his blood? Come, and let us sell him to the Ishmeelites, and let not our hand be upon him; for he is our brother and our flesh.\""
+    },
+    {
+     "v": "12",
+     "t": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty pieces of silver: and they brought Joseph into Egypt."
+    },
+    {
+     "v": "13",
+     "t": "And they took Joseph's coat, and killed a kid of the goats, and dipped the coat in the blood; and they brought it to their father."
+    },
+    {
+     "v": "14",
+     "t": "And he knew it, and said, \"It is my son's coat; an evil beast hath devoured him; Joseph is without doubt rent in pieces.\""
+    },
+    {
+     "v": "15",
+     "t": "And Jacob rent his clothes, and put sackcloth upon his loins, and mourned for his son many days."
+    },
+    {
+     "v": "16",
+     "t": "And the Midianites sold him into Egypt unto Potiphar, an officer of Pharaoh's, and captain of the guard."
+    }
+   ]
+  }
+ },
+ "interludes": {
+  "creation": {
+   "title": "In the Beginning",
+   "ref": "Genesis 1",
+   "lines": [
+    "Before the first dawn, before time was counted, there was God, and the deep."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "f36c5589.wav"
+   ]
+  },
+  "eden": {
+   "title": "The Garden",
+   "ref": "Genesis 2–3",
+   "lines": [
+    "From the dust of the ground, and the breath of life, the first man opened his eyes in a garden planted by God."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "67eaba0e.wav"
+   ]
+  },
+  "cainabel": {
+   "title": "East of Eden",
+   "ref": "Genesis 4",
+   "lines": [
+    "Driven from the garden, Adam and Eve worked the ground. Two sons were born to them, and with them, the first offerings."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "8ba7d2f6.wav"
+   ]
+  },
+  "noah": {
+   "title": "The Days of Noah",
+   "ref": "Genesis 6–9",
+   "lines": [
+    "Generations passed, and Enoch walked with God. But the wickedness of man grew great upon the earth."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "677f4ef8.wav"
+   ]
+  },
+  "babel": {
+   "title": "The Plain of Shinar",
+   "ref": "Genesis 11",
+   "lines": [
+    "After the flood the sons of Noah spread across the earth, and all the earth was of one language."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "f0d70c47.wav"
+   ]
+  },
+  "abram": {
+   "title": "A Call from Ur",
+   "ref": "Genesis 12, 15",
+   "lines": [
+    "From Shem came Terah, and from Terah, Abram, who was told to leave his country for a land that God would show him."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "86312db2.wav"
+   ]
+  },
+  "moriah": {
+   "title": "The Test",
+   "ref": "Genesis 22",
+   "lines": [
+    "Years passed. The promised son, Isaac, was born to Sarah in her old age, and he grew."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "7fb42a11.wav"
+   ]
+  },
+  "bethel": {
+   "title": "A Stone for a Pillow",
+   "ref": "Genesis 28",
+   "lines": [
+    "Jacob, son of Isaac, fled toward Haran, and the sun set upon him in a certain place."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "59e53685.wav"
+   ]
+  },
+  "hagar": {
+   "title": "The Handmaid",
+   "ref": "Genesis 16, 21",
+   "lines": [
+    "Years passed in Canaan, and the promised heir had not come. Sarai, grown old, made a plan of her own."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "6e49b4b4.wav"
+   ]
+  },
+  "sodom": {
+   "title": "Fire from Heaven",
+   "ref": "Genesis 18-19",
+   "lines": [
+    "Abraham's nephew Lot had settled in the cities of the plain, where the wickedness of the people had grown great."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "22c92ffe.wav"
+   ]
+  },
+  "rebekah": {
+   "title": "A Wife for Isaac",
+   "ref": "Genesis 24",
+   "lines": [
+    "Sarah died, and Isaac mourned. Abraham was old, and he sent his trusted servant to find a wife for his son."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "2ec3f121.wav"
+   ]
+  },
+  "esau": {
+   "title": "Two Brothers",
+   "ref": "Genesis 25, 27",
+   "lines": [
+    "Isaac and Rebekah had prayed for a child, and God gave them two: twins who struggled together even before they were born."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "e12ef2d6.wav"
+   ]
+  },
+  "laban": {
+   "title": "Fourteen Years",
+   "ref": "Genesis 29-30",
+   "lines": [
+    "Jacob walked on eastward, to the land of his mother's people, and came at last to a well in a field."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "e7964450.wav"
+   ]
+  },
+  "peniel": {
+   "title": "The Return",
+   "ref": "Genesis 31-33",
+   "lines": [
+    "Twenty years passed. Jacob was rich in flocks and sons, but God called him home, and home meant Esau."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "18f7502b.wav"
+   ]
+  },
+  "joseph": {
+   "title": "The Dreamer",
+   "ref": "Genesis 37",
+   "lines": [
+    "Jacob dwelt in Canaan, and his sons kept the flocks. His favourite was Joseph, the firstborn of Rachel."
+   ],
+   "voice": "af_heart",
+   "speed": 0.95,
+   "files": [
+    "6993640b.wav"
+   ]
+  }
+ }
+}

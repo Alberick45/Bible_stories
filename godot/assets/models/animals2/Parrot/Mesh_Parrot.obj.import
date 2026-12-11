@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dacg0j3qyxccv"
+path="res://.godot/imported/Mesh_Parrot.obj-1fcdfed759f7b20c21f4e496d361230c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Mesh_Parrot.obj-1fcdfed759f7b20c21f4e496d361230c.mesh"]
+
+source_file="res://assets/models/animals2/Parrot/Mesh_Parrot.obj"
+dest_files=["res://.godot/imported/Mesh_Parrot.obj-1fcdfed759f7b20c21f4e496d361230c.mesh", "res://.godot/imported/Mesh_Parrot.obj-1fcdfed759f7b20c21f4e496d361230c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

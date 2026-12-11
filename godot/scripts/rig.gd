@@ -1,0 +1,98 @@
+extends RefCounted
+## Shared helpers for Mixamo characters (player Adam, NPC Eve...): fit to height and build an AnimationPlayer
+## from the animation FBX files, retargeted onto the character's skeleton.
+
+const LOOPING := ["idle", "walk", "run", "swim"]
+const ANIM_DIR := "res://assets/animations/%s.fbx"
+
+## AABB of all meshes under `n`, in n's LOCAL space (independent of world position).
+static func aabb_local(n: Node3D) -> AABB:
+	var out := AABB()
+	var first := true
+	var to_local := n.global_transform.affine_inverse()
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		var a := to_local * m.global_transform * m.get_aabb()
+		if first:
+			out = a
+			first = false
+		else:
+			out = out.merge(a)
+	return out
+
+## Scale `model` to `height` metres and stand its feet on y = 0 of its parent. `model` must already be in the tree.
+static func fit(model: Node3D, height := 1.8) -> void:
+	var aabb := aabb_local(model)
+	if aabb.size.y > 0.001:
+		var s := height / aabb.size.y
+		model.scale = Vector3.ONE * s
+		model.position.y = -aabb.position.y * s
+
+## Re-colour clothing so a modern model reads as a period one. `rules` maps a lowercase mesh-name fragment ("shirt", "shorts",
+## "sneakers") to a Color (flat cloth) or null (hide that mesh).
+static func dress(model: Node3D, rules: Dictionary) -> void:
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var n := String(mi.name).to_lower()
+		for key in rules:
+			if n.contains(String(key)):
+				if rules[key] == null:
+					(mi as MeshInstance3D).visible = false
+				else:
+					var m := StandardMaterial3D.new()
+					m.albedo_color = rules[key]
+					m.roughness = 1.0
+					(mi as MeshInstance3D).material_override = m
+
+static func animator(model: Node3D, names: Array) -> AnimationPlayer:
+	var anim := AnimationPlayer.new()
+	model.add_child(anim)
+	anim.root_node = anim.get_path_to(model)
+	var lib := AnimationLibrary.new()
+	for key in names:
+		var src: Variant = load(ANIM_DIR % key)
+		if src == null:
+			continue
+		var inst: Node = src.instantiate()
+		var ap := inst.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if ap:
+			for n in ap.get_animation_list():
+				if n == "RESET":
+					continue
+				var a: Animation = ap.get_animation(n).duplicate()
+				a.loop_mode = Animation.LOOP_LINEAR if key in LOOPING else Animation.LOOP_NONE
+				retarget(a, inst, model, key in ["idle", "walk", "run", "swim", "talk", "wave"])
+				lib.add_animation(key, a)
+				break
+		inst.free()
+	anim.add_animation_library("", lib)
+	return anim
+
+## Animation FBX files carry track paths relative to their own scene root; rewrite them so they resolve against the
+## character's skeleton, fix unit scale, and (for locomotion/gestures) strip root motion from the hips.
+static func retarget(a: Animation, src_root: Node, dst_root: Node, strip_root_motion: bool) -> void:
+	var skel := dst_root.find_child("Skeleton3D", true, false) as Skeleton3D
+	if skel == null:
+		return
+	var ratio := 1.0
+	var src_skel := src_root.find_child("Skeleton3D", true, false) as Skeleton3D
+	if src_skel:
+		var dh := skel.find_bone("mixamorig_Hips")
+		var sh := src_skel.find_bone("mixamorig_Hips")
+		if dh >= 0 and sh >= 0 and src_skel.get_bone_rest(sh).origin.y > 0.001:
+			ratio = skel.get_bone_rest(dh).origin.y / src_skel.get_bone_rest(sh).origin.y
+	var skel_path := String(dst_root.get_path_to(skel))
+	for i in a.get_track_count():
+		var p := String(a.track_get_path(i))
+		var colon := p.find(":")
+		if colon >= 0:
+			a.track_set_path(i, NodePath(skel_path + p.substr(colon)))
+		if a.track_get_type(i) == Animation.TYPE_POSITION_3D:
+			var is_hips := p.ends_with("Hips")
+			var ref := (a.track_get_key_value(i, 0) as Vector3) if a.track_get_key_count(i) > 0 else Vector3.ZERO
+			for k in a.track_get_key_count(i):
+				var v := (a.track_get_key_value(i, k) as Vector3) * ratio
+				if is_hips and strip_root_motion:
+					# Mixamo clips translate the hips; looping then snaps back. Keep only the vertical bob.
+					v.x = ref.x * ratio
+					v.z = ref.z * ratio
+				a.track_set_key_value(i, k, v)
