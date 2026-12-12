@@ -8,7 +8,10 @@ func _initialize() -> void:
 	var gs: Node = root.get_node("GameState")
 	gs._ready()
 	var failed: Array = []
+	var only: Array = Array(OS.get_cmdline_user_args())      # optional: chapter ids after `--` to test just those
 	for id in gs.order:
+		if only.size() > 0 and not only.has(id):
+			continue
 		gs.current_chapter = id
 		var ch: Node = (load("res://scenes/chapter.tscn") as PackedScene).instantiate()
 		root.add_child(ch)

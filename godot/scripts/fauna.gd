@@ -11,6 +11,7 @@ const MODEL_ANIMALS := {
 	"horse": ["Horse", 2.0, 2.6, 18.0],
 	"fox": ["Fox", 0.6, 2.0, 13.0],
 	"wolf": ["Wolf", 0.9, 2.4, 16.0],
+	"donkey": ["Donkey", 1.3, 1.8, 12.0],
 	# static meshes (molochdadev, CC-BY): no skeleton, so animal.gd bobs and sways them while they walk
 	"sheep": ["Sheep", 0.95, 1.1, 10.0],
 	"goat": ["Goat", 0.9, 1.5, 12.0],
