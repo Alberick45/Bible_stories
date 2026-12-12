@@ -26,7 +26,7 @@ Not covered (law codes and repeated instruction text): Ex 21-23 (judgments), 26-
 ## Scene work still to do (phase 2)
 Each chapter needs `godot/scripts/chapters/<id>.gd` plus table entries (`PLAYER_ROLE`, `TREE_MIX`, `FAUNA_MIX`, `EXTRA_THEMES`, `START_HOUR`) in `chapter.gd`. Egypt pieces already exist in `scripts/egypt.gd`.
 
-1. `bondage`: Nile with reeds, brick pits and taskmasters (reuse the `Egypt` mudhouses and a new brick yard), the ark basket on the river, Pharaoh's daughter and maidens, a Midian well with seven daughters and a flock.
+1. (DONE, scene built in `bondage.gd`) `bondage`: Nile with reeds, brick pits and taskmasters (reuse the `Egypt` mudhouses and a new brick yard), the ark basket on the river, Pharaoh's daughter and maidens, a Midian well with seven daughters and a flock.
 2. `bush`: mountain terrain, a bush with a flame that does not burn it (fire + light, no damage), a rod that becomes a serpent, hand turning white.
 3. `plagues`: red Nile, frogs, hail, locust swarm (particles), darkness (sky/fog), Pharaoh on the palace throne.
 4. `passover`: Goshen houses with lamb and blood on the doorposts, midnight sky, a "destroyer" light passing over, the people leaving in a column behind a cloud/fire pillar.

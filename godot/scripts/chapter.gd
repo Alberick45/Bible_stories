@@ -22,6 +22,7 @@ const PLAYER_ROLE := {
 	"esau": JACOB, "laban": JACOB, "peniel": [ELDER, {}],                 # Jacob, young and old
 	"joseph": [YOUTH, {"shirt": Color("e0822a"), "shorts": Color("7a2f8a"), "sneakers": Color("5a3a1a")}],   # the coat of many colours
 	"potiphar": JOSEPH_LINEN, "cupbearer": JOSEPH_LINEN, "pharaoh": JOSEPH_LINEN, "israel": JOSEPH_ROYAL,   # Joseph in Egypt
+	"bondage": MOSES,
 	"famine": JUDAH, "cup": JUDAH,                                      # the brothers' journeys
 	"cainabel": [YOUTH, {"shirt": Color("b79a62"), "shorts": Color("5a4630"), "sneakers": Color("3a2a1a")}],       # Cain: a young tiller in a linen tunic
 	"noah": [ELDER, {}],
@@ -31,6 +32,7 @@ const PLAYER_ROLE := {
 }
 const JOSEPH_LINEN := [YOUTH, {"shirt": Color("eee6d2"), "shorts": Color("eee6d2"), "sneakers": Color("8a6a3a")}]
 const JOSEPH_ROYAL := [YOUTH, {"shirt": Color("f4efe0"), "shorts": Color("d9aa3a"), "sneakers": Color("7a5a2a")}]
+const MOSES := [YOUTH, {"shirt": Color("d8cdb0"), "shorts": Color("8a6a46"), "sneakers": Color("4a3a2a")}]
 const JUDAH := [YOUTH, {"shirt": Color("a65a3a"), "shorts": Color("4a3a2a"), "sneakers": Color("3a2a1a")}]
 const JACOB := [YOUTH, {"shirt": Color("6f7a92"), "shorts": Color("3c3a46"), "sneakers": Color("3a2a1a")}]
 const TREE_MIX := {
@@ -38,6 +40,7 @@ const TREE_MIX := {
 	"esau": ["oak", "olive", "acacia", "fig"], "laban": ["olive", "oak", "fig", "acacia", "palm"], "peniel": ["willow", "acacia", "oak"],
 	"joseph": ["olive", "oak", "fig", "cedar", "acacia"],
 	"potiphar": ["palm", "palm", "acacia", "fig"], "cupbearer": ["palm", "acacia"], "pharaoh": ["palm", "palm", "fig", "acacia"],
+	"bondage": ["palm", "palm", "acacia", "fig"],
 	"famine": ["acacia", "olive", "palm"], "cup": ["palm", "acacia", "fig"], "israel": ["palm", "olive", "acacia", "fig"],
 	"creation": ["oak", "apple", "fig", "pomegranate", "olive", "palm", "cedar", "cypress", "acacia", "willow"],
 	"eden": ["oak", "apple", "fig", "pomegranate", "olive", "palm", "cedar", "cypress", "acacia", "willow", "apple", "fig", "oak"],
@@ -51,7 +54,7 @@ const TREE_MIX := {
 const FAUNA_MIX := {
 	"esau": ["goat", "goat", "goat", "sheep", "sheep", "camel"], "laban": ["sheep", "sheep", "sheep", "sheep", "sheep", "sheep", "sheep", "sheep", "goat", "goat"],
 	"joseph": ["sheep", "sheep", "sheep", "sheep", "sheep", "goat", "goat"],
-	"potiphar": ["goat", "sheep", "goat"], "pharaoh": ["cow", "cow", "goat"], "famine": ["camel", "goat"], "cup": ["camel", "goat"], "israel": ["camel", "sheep", "cow"],
+	"bondage": ["goat", "sheep", "donkey"], "potiphar": ["goat", "sheep", "goat"], "pharaoh": ["cow", "cow", "goat"], "famine": ["camel", "goat"], "cup": ["camel", "goat"], "israel": ["camel", "sheep", "cow"],
 	"creation": Fauna.GARDEN, "eden": Fauna.GARDEN,
 	"cainabel": ["sheep", "sheep", "sheep", "sheep", "sheep", "sheep", "sheep", "sheep", "goat", "goat", "goat"],
 	"abram": Fauna.FLOCK, "bethel": ["sheep", "sheep", "sheep", "goat", "camel", "rabbit"],
@@ -99,7 +102,7 @@ const EGYPT := {"top": "6ba5dc", "horizon": "f1e0b8", "ga": "c9b47a", "gb": "bda
 	"stars": 0.0, "moon": 0.0, "clouds": 0.2, "water": true, "wind": -14.0, "fauna": []}
 
 const EXTRA_THEMES := {
-	"potiphar": EGYPT, "cupbearer": EGYPT, "pharaoh": EGYPT, "famine": EGYPT, "cup": EGYPT, "israel": EGYPT,
+	"bondage": EGYPT, "potiphar": EGYPT, "cupbearer": EGYPT, "pharaoh": EGYPT, "famine": EGYPT, "cup": EGYPT, "israel": EGYPT,
 	"hagar": {"top": "73a0cf", "horizon": "ecd9b0", "ga": "bba466", "gb": "a98f55", "dirt": "8a7650", "fog": 0.004, "sun_e": 1.6, "sun_col": "fff1cf",
 		"amb_col": "d6c8a8", "amb_e": 0.8, "relief": 0.8, "trees": 6, "tree": "cone", "grass": 12000, "gbase": "4a3d1a", "gtip": "c8ad60", "flowers": 0,
 		"stars": 0.0, "moon": 0.0, "clouds": 0.15, "water": false, "wind": -14.0, "fauna": []},
@@ -124,7 +127,7 @@ const EXTRA_THEMES := {
 }
 const SkyCycle := preload("res://scripts/skycycle.gd")
 const Lake := preload("res://scripts/fish.gd")
-const START_HOUR := {"hagar": 9.5, "sodom": 17.6, "rebekah": 17.2, "esau": 10.0, "laban": 8.0, "peniel": 22.4, "joseph": 9.0, "potiphar": 10.0, "cupbearer": 15.0, "pharaoh": 6.0, "famine": 9.0, "cup": 11.0, "israel": 10.0, "creation": 9.0, "eden": 8.0, "cainabel": 10.0, "noah": 11.0, "babel": 13.0, "moriah": 6.8}
+const START_HOUR := {"hagar": 9.5, "sodom": 17.6, "rebekah": 17.2, "esau": 10.0, "laban": 8.0, "peniel": 22.4, "joseph": 9.0, "bondage": 9.0, "potiphar": 10.0, "cupbearer": 15.0, "pharaoh": 6.0, "famine": 9.0, "cup": 11.0, "israel": 10.0, "creation": 9.0, "eden": 8.0, "cainabel": 10.0, "noah": 11.0, "babel": 13.0, "moriah": 6.8}
 
 var theme: Dictionary
 var theme_id := ""
