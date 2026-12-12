@@ -1,0 +1,35 @@
+name: Chapter or story request
+description: Tell the team which story, scene or fix should go into a chapter
+labels: ["chapter-request"]
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter
+      description: Which chapter is this about, or "New chapter"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - Add a story or scene
+        - Change a scene
+        - Fix wording or scripture
+        - New chapter
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: scripture
+    attributes:
+      label: Scripture reference (optional)
+      placeholder: Exodus 14:21-31
+  - type: textarea
+    id: details
+    attributes:
+      label: What should appear?
+      description: Describe the scene, who is in it and what the player does. Use only your own wording or the KJV text.
+    validations:
+      required: true

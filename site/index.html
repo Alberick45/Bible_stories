@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bible Game — download and team workspace</title>
+<meta name="description" content="Walk through the Bible in 3D. Download the game, follow every chapter as it is built, and tell the team which stories should appear.">
+<style>
+:root{--bg:#120d16;--panel:#1c1522;--line:#3b2d3f;--gold:#ffe08a;--gold2:#d9a441;--text:#f3ead8;--dim:#b3a58f;--ok:#8fd694;--warn:#e9b44c;--soon:#8f8aa8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#2a1c2e 0,var(--bg) 60%);color:var(--text);font:16px/1.55 Georgia,'Times New Roman',serif}
+a{color:var(--gold)}
+header{padding:56px 20px 28px;text-align:center}
+header h1{margin:0;font-size:clamp(34px,7vw,64px);letter-spacing:.06em;color:var(--gold);text-shadow:0 3px 0 #4a2a0c}
+header p{margin:8px auto 0;max-width:640px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;background:#120d16ee;border-bottom:1px solid var(--line)}
+nav a{padding:6px 14px;border-radius:99px;text-decoration:none;color:var(--text);font-size:15px}
+nav a:hover{background:var(--panel);color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 80px}
+section{margin-top:44px}
+h2{color:var(--gold);font-size:28px;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat b{display:block;font-size:34px;color:var(--gold)}
+.btn{display:inline-block;background:var(--gold2);color:#1a1006;border:0;border-radius:10px;padding:10px 20px;font:bold 16px Georgia,serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea{background:#0e0a12;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:15px Georgia,serif;width:100%}
+.tools input{flex:1;min-width:180px;width:auto}.tools select{width:auto}
+label{display:block;margin:12px 0 4px;color:var(--dim);font-size:14px}
+.ch{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.ch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 16px}
+.ch>summary::-webkit-details-marker{display:none}
+.ch .n{font-size:26px;width:38px;text-align:center;color:var(--gold2)}
+.ch .t{flex:1}.ch .t b{display:block;font-size:18px}.ch .t i{color:var(--dim);font-size:14px}
+.badge{font:12px/1 Georgia,serif;padding:5px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+.playable{color:var(--ok);border-color:var(--ok)}.story-ready,.in-testing{color:var(--warn);border-color:var(--warn)}.soon{color:var(--soon);border-color:var(--soon)}
+.body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+.beat{margin:12px 0;padding-left:12px;border-left:3px solid var(--line)}
+.beat small{display:block;color:var(--gold2);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.beat.goal{border-left-color:var(--gold);background:#ffe08a10;padding:8px 12px;border-radius:0 8px 8px 0}
+.beat.goal small{color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.row{grid-template-columns:1fr}}
+.soonlist .card{margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.note{font-size:14px;color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:14px;padding:30px 18px 50px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>THE BIBLE GAME</h1>
+  <p>Walk through the Bible in 3D, one story at a time. Genesis is playable now. The rest is coming soon.</p>
+</header>
+<nav>
+  <a href="#download">Download</a><a href="#chapters">Chapters</a><a href="#suggest">Suggest a story</a><a href="#soon">Coming soon</a><a href="#credits">Credits &amp; licences</a>
+</nav>
+<main>
+  <section id="status">
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section id="download">
+    <h2>Download the game</h2>
+    <p class="sub">The game is a desktop download so it runs smoothly in 3D.</p>
+    <div class="card" id="dl"></div>
+  </section>
+
+  <section id="chapters">
+    <h2>Chapters, live from the game</h2>
+    <p class="sub">This list is generated from the game's own data every time the team pushes a change, so it always matches what is in the build. Open a chapter to read its story, then use "Suggest a change" for that chapter.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search chapters and story text...">
+      <select id="book"><option value="">All books</option></select>
+      <select id="stat"><option value="">All statuses</option><option value="playable">Playable</option><option value="story-ready">Story ready, scenes in production</option></select>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="suggest">
+    <h2>Tell the team what should appear</h2>
+    <p class="sub">Type what you want to see in a chapter or a new chapter. Submitting opens a pre-filled request on the project's GitHub page (you need a GitHub account with access to the project). The developer works from those requests.</p>
+    <form class="card" id="form">
+      <div class="row">
+        <div><label for="fch">Chapter</label><select id="fch"></select></div>
+        <div><label for="fkind">What kind of change?</label>
+          <select id="fkind"><option>Add a story or scene</option><option>Change a scene</option><option>Fix wording or scripture</option><option>New chapter</option><option>Other</option></select></div>
+      </div>
+      <label for="fref">Scripture reference (optional)</label>
+      <input id="fref" placeholder="e.g. Exodus 14:21-31">
+      <label for="ftext">What should appear? Describe the scene, who is in it, and what the player does</label>
+      <textarea id="ftext" rows="6" required placeholder="e.g. When the sea parts, show the pillar of cloud moving behind Israel, and let the player walk between the walls of water."></textarea>
+      <p class="note">Use only wording you wrote yourself or the KJV text. Please do not paste text from other Bible versions or copyrighted books.</p>
+      <button class="btn" type="submit">Open request on GitHub</button>
+    </form>
+  </section>
+
+  <section id="soon">
+    <h2>Coming soon</h2>
+    <p class="sub" id="banner"></p>
+    <div class="soonlist" id="soonlist"></div>
+  </section>
+
+  <section id="credits">
+    <h2>Credits &amp; licences</h2>
+    <div class="card note">
+      <p>Scripture: King James Version (public domain in the United States). 3D models: Quaternius and Kenney (CC0), animals by molochdadev via Poly Pizza (CC BY 3.0). Characters and animation: Mixamo (Adobe). Narration: Kokoro-82M synthetic voices (Apache 2.0). Built with Godot Engine (MIT).</p>
+      <p>The full list, with the licence for every asset and the current legal checklist, is in <a id="lic" href="#">THIRD_PARTY_NOTICES.md</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>The Bible Game · team workspace · <span id="gen"></span></footer>
+
+<script>
+const REPO = 'https://github.com/Alberick45/Bible_stories';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LABEL = {playable:'Playable', 'story-ready':'Story ready · scenes in production', 'in-testing':'In testing'};
+let DATA;
+document.getElementById('lic').href = REPO + '/blob/main/THIRD_PARTY_NOTICES.md';
+
+async function boot() {
+  const [d, dl] = await Promise.all([fetch('data/chapters.json').then(r => r.json()), fetch('data/downloads.json').then(r => r.json())]);
+  DATA = d;
+  const playable = d.chapters.filter(c => c.status === 'playable').length;
+  const goals = d.chapters.reduce((n, c) => n + c.beats.filter(b => b.type === 'goal').length, 0);
+  document.getElementById('stats').innerHTML = [
+    [playable, 'chapters playable'], [d.chapters.length - playable, 'chapters being built'], [goals, 'quests and goals'], [d.chapters.reduce((n, c) => n + c.beats.length, 0), 'story beats']
+  ].map(([n, t]) => `<div class="card stat"><b>${n}</b>${t}</div>`).join('');
+  document.getElementById('dl').innerHTML = dl.windows.url
+    ? `<p><b>Windows${dl.version ? ' · version ' + esc(dl.version) : ''}</b> ${dl.windows.size ? '· ' + esc(dl.windows.size) : ''}</p><p class="note">${esc(dl.windows.notes || '')}</p><a class="btn" href="${esc(dl.windows.url)}">Download for Windows</a>`
+    : `<p><b>The Windows download is coming soon.</b></p><p class="note">We will post it here and on the <a href="${esc(dl.releasesPage)}">releases page</a> as soon as the first build is ready.</p><a class="btn" aria-disabled="true">Download for Windows</a>`;
+  document.getElementById('banner').textContent = d.banner;
+  document.getElementById('soonlist').innerHTML = d.comingSoon.map(c =>
+    `<div class="card"><div><b>${esc(c.title)}</b> ${c.ref ? '· ' + esc(c.ref) : ''}<div class="note">${esc(c.note)}</div></div><span class="badge soon">Coming soon</span></div>`).join('');
+  document.getElementById('gen').textContent = 'data updated ' + d.generated;
+  const books = [...new Set(d.chapters.map(c => c.book))];
+  document.getElementById('book').insertAdjacentHTML('beforeend', books.map(b => `<option>${b}</option>`).join(''));
+  document.getElementById('fch').innerHTML = '<option value="">A new chapter (not in the list)</option>' + d.chapters.map(c => `<option value="${c.id}">${c.n}. ${esc(c.title)} (${esc(c.ref)})</option>`).join('');
+  render();
+}
+
+function render() {
+  const q = document.getElementById('q').value.toLowerCase(), bk = document.getElementById('book').value, st = document.getElementById('stat').value;
+  const rows = DATA.chapters.filter(c => (!bk || c.book === bk) && (!st || c.status === st) &&
+    (!q || (c.title + ' ' + c.ref + ' ' + c.beats.map(b => b.text).join(' ')).toLowerCase().includes(q)));
+  document.getElementById('list').innerHTML = rows.map(c => `
+  <details class="ch" id="c-${c.id}"><summary><span class="n">${c.n}</span><span class="t"><b>${esc(c.title)}</b><i>${esc(c.ref)}</i></span><span class="badge ${c.status}">${LABEL[c.status]}</span></summary>
+    <div class="body">
+      ${c.beats.map(b => b.type === 'goal'
+        ? `<div class="beat goal"><small>Player goal</small>${esc(b.text)}</div>`
+        : `<div class="beat"><small>${esc(b.who)}</small>${esc(b.text)}</div>`).join('')}
+      <p><button class="btn ghost" data-ch="${c.id}">Suggest a change for this chapter</button></p>
+    </div></details>`).join('') || '<p class="note">No chapters match.</p>';
+}
+for (const id of ['q', 'book', 'stat']) document.getElementById(id).addEventListener('input', render);
+document.getElementById('list').addEventListener('click', (e) => {
+  const id = e.target.dataset?.ch; if (!id) return;
+  document.getElementById('fch').value = id; location.hash = '#suggest'; document.getElementById('ftext').focus();
+});
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const sel = document.getElementById('fch'), ch = DATA.chapters.find(c => c.id === sel.value);
+  const kind = document.getElementById('fkind').value, text = document.getElementById('ftext').value.trim();
+  const p = new URLSearchParams({ template: 'chapter-request.yml', title: `[${ch ? ch.title : 'New chapter'}] ${kind}`,
+    chapter: ch ? `${ch.id} — ${ch.title} (${ch.ref})` : 'New chapter', kind, scripture: document.getElementById('fref').value, details: text });
+  window.open(`${REPO}/issues/new?${p}`, '_blank', 'noopener');
+});
+boot();
+</script>
+</body>
+</html>

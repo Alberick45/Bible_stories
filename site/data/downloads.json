@@ -1,0 +1,6 @@
+{
+  "_note": "Edit this file when a build is published. Leave windows.url empty to show 'coming soon' on the site.",
+  "version": "",
+  "windows": { "url": "", "size": "", "notes": "" },
+  "releasesPage": "https://github.com/Alberick45/Bible_stories/releases"
+}

@@ -4,7 +4,7 @@
 
 ## 0. Godot port: status (2026-12-11)
 
-**Built and passing the full playthrough (15 chapters):** creation, eden (now with the serpent, hiding from God, expulsion with cherubim), cainabel, noah, babel, abram, hagar, sodom, moriah, rebekah, esau, bethel, laban, peniel, joseph (Gen 37).
+**Built and passing the full playthrough (21 chapters):** creation, eden (now with the serpent, hiding from God, expulsion with cherubim), cainabel, noah, babel, abram, hagar, sodom, moriah, rebekah, esau, bethel, laban, peniel, joseph (Gen 37), **potiphar (39), cupbearer (40), pharaoh (41), famine (42), cup (43-44), israel (45-50, the end of Genesis)** — added 2026-12-12 with a shared Egypt kit (`scripts/egypt.gd`: palace, prison, pyramids, granaries).
 
 **Done since the last update**
 - Intro (opening Bible with John 1:1) and a new game-style main menu, custom cursors, credits screen, touch joystick for phones.
@@ -24,9 +24,9 @@
 | 12-18 | **Gen 23**: Sarah's death, cave of Machpelah (Gen 5 and 10 bridges as short narration cards) | Open |
 | 12-20 | **Gen 34–35**: Dinah, Bethel again, Rachel's death | Open |
 | 12-22 | **Gen 38**: Judah and Tamar | Open |
-| 12-24 | **Gen 39–41**: Potiphar, prison, Pharaoh's dreams | Open |
-| 12-26 | **Gen 42–45**: famine, silver cup, "I am Joseph" | Open |
-| 12-28 | **Gen 46–50**: Israel in Egypt, blessings, deaths of Jacob and Joseph | Open |
+| 12-24 | **Gen 39–41**: Potiphar, prison, Pharaoh's dreams | **Built 12-12** (needs a playtest pass) |
+| 12-26 | **Gen 42–45**: famine, silver cup, "I am Joseph" | **Built 12-12** (needs a playtest pass) |
+| 12-28 | **Gen 46–50**: Israel in Egypt, blessings, deaths of Jacob and Joseph | **Built 12-12** (needs a playtest pass) |
 | 12-29 | Voice generation for all new chapters (`tools/generate_voices.mjs`) | Open |
 | 12-30 | Full `tools/check.sh --full` pass, balance and bug sweep, update README | Open |
 | 12-31 | Windows build + share with friends (needs the ~1 GB Godot export-template download) | Open |
@@ -101,5 +101,12 @@ Each Exodus chapter populates `src/scenes/data/exodus.js` (currently empty) and 
 | Cain & Abel offering quest (gather fruit baskets before the altar) | Done |
 | Bethel and Babel polish pass | Open |
 | Gen 5/10/13–21/23–27 gap chapters | Awaiting approval |
-| Gen 29–50 and Exodus chapters | Awaiting beat-list approval |
+| Exodus 1–40: story, KJV text and goals for 9 chapters | **Done 2026-12-12** (see `EXODUS.md`) |
+| Exodus 3D scenes (9 chapter scripts) | Open, target 2027-02-28 |
 | Before/after performance measurements | Open: needs a browser run |
+
+
+## Releasing chapters and the team site
+- **What players can open** is `godot/data/release.json`. A chapter in `released` is playable; anything else in the story shows as *Coming soon*. After the last released chapter the game shows a *More chapters coming soon* message. To ship Exodus chapters, finish their scenes, then add their ids to `released`.
+- **Team site** (`site/`, deployed by `.github/workflows/pages.yml` to GitHub Pages): live chapter viewer generated from the game data (`node tools/build_site.mjs`), a download section (`site/data/downloads.json`) and a request form that opens a pre-filled GitHub issue (`.github/ISSUE_TEMPLATE/chapter-request.yml`). One-time setup: GitHub repo Settings > Pages > Source: GitHub Actions.
+- **Copyright checklist:** `THIRD_PARTY_NOTICES.md`. Open actions before release: private repo or remove raw Mixamo files, confirm Poly Pizza author/licences, add Godot licence text, choose a project licence.
