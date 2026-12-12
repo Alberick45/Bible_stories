@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Rig := preload("res://scripts/rig.gd")
 const Fauna := preload("res://scripts/fauna.gd")
@@ -55,6 +56,7 @@ func build(ch) -> void:
 	sky_lights = Kit.dream_sky(ch, field, 11)
 	ch.goal_override = {"points": _inner_points(), "kind": "none"}
 	villages = World.villages(ch, 6, 83, [Vector3.ZERO, camp, field, dothan], ["Hebron", "Shechem", "Dothan", "Bethel", "Salem", "Mamre"], 3, 60.0, 60.0)
+	_crowds(ch)
 
 func _inner_points() -> Array:
 	var pts: Array = []
@@ -290,3 +292,8 @@ func _to_jacob(ch) -> void:
 	Props.box(jacob, Vector3(0.6, 1.0, 0.4), Vector3(0, 0.9, 0.0), Color("4a3f32"))       # the sackcloth
 	Props.bubble(jacob, "Joseph is without doubt rent in pieces", 6.0, 2.6)
 	ch.hud.fade_in(1.4)
+
+## The people of the land: more than the few who speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, camp, 40, 16.0, 4.0, 77)
+	Multitude.spawn(ch, dothan, 34, 14.0, 3.0, 78)

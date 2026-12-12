@@ -11,7 +11,7 @@ const MODELS := ["cain", "eve", "nimrod", "isaac", "abel"]
 const POSES := [["idle", 0.0], ["walk", 0.35]]
 const REAL_SHARE := 0.5
 const REAL_RANGE := 120.0
-const PALETTE := [Color("c9b891"), Color("b8a070"), Color("8a6a4a"), Color("d8cdb0"), Color("a65a3a"), Color("6f7a92"), Color("7a8a5a"), Color("c9a24a"), Color("e0d6bc"), Color("5a6a8a")]
+const PALETTE := [Color("8c3b2a"), Color("2f4f7a"), Color("b07a2a"), Color("5e6b34"), Color("6b4a2e"), Color("3b5d63"), Color("a8552b"), Color("7a2f4a"), Color("c8b88a"), Color("8a8a80"), Color("9a6a3a"), Color("4a4a5e")]
 
 static var _mesh: ArrayMesh
 static var _baked: Array = []          # ArrayMesh per model and pose
@@ -50,6 +50,11 @@ static func _cyl(top: float, bottom: float, h: float, seg: int) -> CylinderMesh:
 	c.rings = 1
 	return c
 
+static func _box(size: Vector3) -> BoxMesh:
+	var m := BoxMesh.new()
+	m.size = size
+	return m
+
 static func _ball(r: float) -> SphereMesh:
 	var m := SphereMesh.new()
 	m.radius = r
@@ -65,20 +70,32 @@ static func _build_mesh() -> ArrayMesh:
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
 	var idx := PackedInt32Array()
-	# An adult 1.75 m tall in the artist's canon: 7.5 heads, shoulders about two head-widths, elbows at the navel, hands at mid-thigh.
+	# An adult 1.75 m tall in the artist's canon: 7.5 heads, shoulders about two head-widths, elbows at the navel, wrists at the crotch line.
+	# Part codes (vertex alpha): 0 tunic, 0.1 mantle and sash, 0.25 hair, 0.35 beard, 0.5 eye white, 0.7 sandal leather, 0.85 eye, brow and mouth, 1 skin.
 	var parts: Array = []
 	parts.append([_cyl(0.19, 0.27, 1.2, 9), Transform3D(Basis.IDENTITY, Vector3(0, 0.78, 0)), 0.0])                  # tunic
-	parts.append([_ball(0.2), Transform3D(Basis.from_scale(Vector3(1.15, 0.5, 0.68)), Vector3(0, 1.38, 0)), 0.0])     # shoulders
-	parts.append([_cyl(0.215, 0.225, 0.09, 9), Transform3D(Basis.IDENTITY, Vector3(0, 1.0, 0)), 0.25])                 # sash
+	parts.append([_ball(0.2), Transform3D(Basis.from_scale(Vector3(1.2, 0.55, 0.72)), Vector3(0, 1.375, 0)), 0.1])    # mantle over the shoulders
+	parts.append([_cyl(0.215, 0.225, 0.09, 9), Transform3D(Basis.IDENTITY, Vector3(0, 1.0, 0)), 0.1])                  # sash
 	parts.append([_cyl(0.05, 0.055, 0.13, 6), Transform3D(Basis.IDENTITY, Vector3(0, 1.5, 0)), 1.0])                    # neck
 	parts.append([_ball(0.095), Transform3D(Basis.from_scale(Vector3(0.95, 1.25, 1.05)), Vector3(0, 1.62, 0.005)), 1.0])  # head
-	parts.append([_ball(0.104), Transform3D(Basis.from_scale(Vector3(1.0, 1.0, 1.0)), Vector3(0, 1.655, -0.022)), 0.5])   # hair or headcloth
+	parts.append([_ball(0.104), Transform3D(Basis.IDENTITY, Vector3(0, 1.655, -0.022)), 0.25])                         # hair or headcloth
+	parts.append([_ball(0.06), Transform3D(Basis.from_scale(Vector3(0.95, 0.9, 0.8)), Vector3(0, 1.53, 0.035)), 0.35])  # beard (some figures only)
+	parts.append([_ball(0.017), Transform3D(Basis.from_scale(Vector3(0.8, 1.5, 1.4)), Vector3(0, 1.607, 0.104)), 1.0])  # nose
+	parts.append([_ball(0.011), Transform3D(Basis.from_scale(Vector3(1.0, 1.4, 1.0)), Vector3(0, 1.632, 0.098)), 1.0])  # nose bridge
+	parts.append([_box(Vector3(0.042, 0.007, 0.012)), Transform3D(Basis.IDENTITY, Vector3(0, 1.568, 0.094)), 0.85])   # mouth
+	parts.append([_box(Vector3(0.036, 0.006, 0.01)), Transform3D(Basis.IDENTITY, Vector3(0, 1.557, 0.09)), 1.0])       # lower lip / chin line
 	for sd in [-1.0, 1.0]:
-		parts.append([_cyl(0.05, 0.042, 0.3, 6), Transform3D(Basis(Vector3(0, 0, 1), -sd * 0.07), Vector3(sd * 0.245, 1.23, 0)), 0.0])   # sleeve
-		parts.append([_cyl(0.036, 0.03, 0.3, 6), Transform3D(Basis(Vector3(0, 0, 1), -sd * 0.05), Vector3(sd * 0.265, 0.94, 0)), 1.0])   # forearm
-		parts.append([_ball(0.04), Transform3D(Basis.IDENTITY, Vector3(sd * 0.275, 0.77, 0)), 1.0])                                        # hand
+		parts.append([_ball(0.016), Transform3D(Basis.from_scale(Vector3(1.25, 0.75, 0.55)), Vector3(sd * 0.034, 1.637, 0.092)), 0.5])   # eye white
+		parts.append([_ball(0.0105), Transform3D(Basis.from_scale(Vector3(1.0, 1.0, 0.6)), Vector3(sd * 0.034, 1.637, 0.098)), 0.85])   # iris and pupil
+		parts.append([_box(Vector3(0.036, 0.006, 0.01)), Transform3D(Basis(Vector3(0, 0, 1), sd * 0.12), Vector3(sd * 0.034, 1.664, 0.09)), 0.25])   # brow
+		parts.append([_ball(0.02), Transform3D(Basis.from_scale(Vector3(0.4, 1.0, 0.7)), Vector3(sd * 0.093, 1.625, 0.0)), 1.0])   # ear
+		parts.append([_cyl(0.05, 0.042, 0.29, 6), Transform3D(Basis(Vector3(0, 0, 1), -sd * 0.06), Vector3(sd * 0.245, 1.235, 0)), 0.0])   # sleeve (upper arm)
+		parts.append([_cyl(0.036, 0.03, 0.24, 6), Transform3D(Basis(Vector3(0, 0, 1), -sd * 0.04), Vector3(sd * 0.262, 0.98, 0)), 1.0])   # forearm
+		parts.append([_box(Vector3(0.05, 0.08, 0.02)), Transform3D(Basis.IDENTITY, Vector3(sd * 0.268, 0.815, 0)), 1.0])                    # palm
+		parts.append([_box(Vector3(0.046, 0.075, 0.016)), Transform3D(Basis(Vector3(1, 0, 0), -0.25), Vector3(sd * 0.268, 0.745, 0.012)), 1.0])   # curled fingers
+		parts.append([_ball(0.014), Transform3D(Basis.from_scale(Vector3(0.8, 2.0, 0.8)), Vector3(sd * 0.246, 0.8, 0.022)), 1.0])          # thumb
 		parts.append([_cyl(0.055, 0.045, 0.2, 6), Transform3D(Basis.IDENTITY, Vector3(sd * 0.09, 0.1, 0)), 1.0])                          # shin
-		parts.append([_ball(0.05), Transform3D(Basis.from_scale(Vector3(1.0, 0.5, 2.0)), Vector3(sd * 0.09, 0.03, 0.06)), 0.75])          # sandal
+		parts.append([_ball(0.05), Transform3D(Basis.from_scale(Vector3(1.0, 0.5, 2.0)), Vector3(sd * 0.09, 0.03, 0.06)), 0.7])          # sandal
 	for p in parts:
 		var arr: Array = (p[0] as Mesh).get_mesh_arrays()
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
@@ -162,7 +179,7 @@ func _update() -> void:
 
 ## Swap about half of the simple figures for the real characters, so the crowd is made of people of every look.
 func _add_models() -> void:
-	if DisplayServer.get_name() == "headless":
+	if count < 40 or DisplayServer.get_name() == "headless":
 		return          # no renderer to skin meshes (the tests); the simple figures stand in
 	if _baked.is_empty():
 		if _baking:

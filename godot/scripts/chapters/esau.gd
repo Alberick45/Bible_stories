@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Rig := preload("res://scripts/rig.gd")
 const Fauna := preload("res://scripts/fauna.gd")
@@ -65,6 +66,7 @@ func build(ch) -> void:
 		a.radius = 5.0
 	ch.goal_override = {"pos": pot_pos + Vector3(0, 0, 3.0), "kind": "none"}
 	villages = World.villages(ch, 5, 37, [Vector3.ZERO, camp, field], ["Beer-lahai-roi", "Gerar", "Beersheba", "Hebron", "Rehoboth"], 3, 60.0, 62.0)
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	var out: Array = [{"pos": camp, "col": Color("e6c27a"), "kind": "place", "label": "Isaac's camp"},
@@ -182,3 +184,8 @@ func _bless(ch) -> void:
 	tw.tween_callback(_aura.queue_free)
 	isaac.gesture("pray")
 	Sfx.play_chime(ch)
+
+## The people of the land: more than the few who speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, camp, 40, 16.0, 4.0, 75)
+	Multitude.spawn(ch, field, 22, 12.0, 2.0, 76)

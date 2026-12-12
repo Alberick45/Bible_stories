@@ -5,6 +5,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Npc := preload("res://scripts/npc.gd")
 const Fauna := preload("res://scripts/fauna.gd")
 const Sfx := preload("res://scripts/sfx.gd")
@@ -81,6 +82,7 @@ func build(ch) -> void:
 	var perp := mdir.rotated(Vector3.UP, 1.5708)
 	var avoid: Array = [Vector3.ZERO, site, landing, mount_c, mount_c + perp * 80.0, mount_c - perp * 80.0, mount_c - mdir * 80.0]
 	villages = World.villages(ch, 9, 31, avoid, ["Men of the earth", "Violence", "Giants", "Cities of men", "Fields", "Valley", "Hills", "Flocks", "Wells"], 3, 62.0, 58.0)
+	_crowds(ch)
 
 func _build_mountain(ch) -> void:
 	var segs := 64
@@ -495,3 +497,7 @@ func _rainbow(ch) -> void:
 	for m in mats:
 		tw.tween_property(m, "albedo_color:a", 0.6, 6.0)
 	Sfx.play_chime(ch)
+
+## The people of the land: more than the few who speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, site, 70, 30.0, 14.0, 73)

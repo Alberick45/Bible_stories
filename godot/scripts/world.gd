@@ -6,6 +6,7 @@ const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
 const City := preload("res://scripts/city.gd")
 const Npc := preload("res://scripts/npc.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 
 const FOLK := ["abel", "builder", "isaac", "eve", "cain", "nimrod", "eve"]
 
@@ -53,10 +54,10 @@ static func villages(ch, count: int, seed_i: int, avoid: Array, names: Array, pe
 
 ## One village: houses facing a central fire, a well or two haystacks, and (optionally) a few villagers going about their day.
 static func village(ch, site: Vector3, rng: RandomNumberGenerator, idx: int, with_people: bool) -> void:
-	var n := 4 + rng.randi() % 4
+	var n := 8 + rng.randi() % 5
 	for k in n:
-		var a := k * TAU / n + rng.randf_range(-0.25, 0.25)
-		var r := rng.randf_range(8.0, 12.5)
+		var a := k * TAU / n + rng.randf_range(-0.2, 0.2)
+		var r := (rng.randf_range(8.0, 11.0) if k % 2 == 0 else rng.randf_range(15.0, 19.0))      # an inner and an outer ring of houses
 		var p := site + Vector3(cos(a) * r, 0, sin(a) * r)
 		if Terrain.height(p.x, p.z) < Terrain.WATER_LEVEL + 0.9:
 			continue
@@ -74,6 +75,8 @@ static func village(ch, site: Vector3, rng: RandomNumberGenerator, idx: int, wit
 		hay.position = Vector3(hp.x, Terrain.height(hp.x, hp.z) + 1.0, hp.z)
 		hay.material_override = Props.mat(Color("c9a64a"), 1.0)
 		ch.add_child(hay)
+	# the villagers: every village is lived in, not only the first few
+	Multitude.spawn(ch, site, 9 + rng.randi() % 8, 15.0, 3.0, 900 + idx)
 	if with_people:
 		for k in 2:
 			var pp := site + Vector3(rng.randf_range(-5, 5), 0, rng.randf_range(-5, 5))

@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Fauna := preload("res://scripts/fauna.gd")
 const Sfx := preload("res://scripts/sfx.gd")
@@ -54,6 +55,7 @@ func build(ch) -> void:
 	esau.visible = false
 	ch.goal_override = {"pos": far_bank + Vector3(0, 0, 4.0), "kind": "none"}
 	villages = World.villages(ch, 5, 71, [Vector3.ZERO, ford, esau_pos], ["Mahanaim", "Succoth", "Shechem", "Penuel", "Seir"], 3, 60.0, 62.0)
+	_crowds(ch)
 
 static func rng_f(a: float, b: float, seed_i: int) -> float:
 	return lerpf(a, b, fposmod(sin(seed_i * 12.9898) * 43758.5453, 1.0))
@@ -237,3 +239,8 @@ func _dawn(ch) -> void:
 		a.walk_to(Kit.ground(a.global_position + Vector3(0, 0, -50.0)), 1.2)
 	ch.goal_override = {"pos": Kit.ground(far_bank + Vector3(0, 0, 40.0)), "kind": "none"}
 	Props.bubble(ch.player, "Peniel", 4.5, 2.8)
+
+## The people of the land: more than the few who speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, esau_pos, 160, 20.0, 3.0, 71)
+	Multitude.spawn(ch, ford + Vector3(-34.0, 0, 6.0), 60, 14.0, 3.0, 72)

@@ -1,11 +1,14 @@
 shader_type spatial;
 render_mode cull_back;
 
-// A multitude of simple but properly proportioned people drawn in one go. Vertex alpha tells the parts apart:
-// 0 tunic and sleeves, 0.25 sash, 0.5 hair or headcloth, 0.75 sandals, 1 skin. Each figure gets its own skin tone and sway.
+// A multitude of simple but properly proportioned people drawn in one go. Vertex alpha tells the parts apart (see multitude.gd).
+// Each figure gets its own tunic colour, a second colour for mantle and sash, skin tone, hair or headcloth, a beard (some), a sway
+// and a slow wander about its spot so the crowd mills about instead of standing like pins.
 varying vec3 robe;
 varying float part;
 varying float rnd;
+
+const vec3 SEC[6] = vec3[6](vec3(0.55, 0.20, 0.16), vec3(0.20, 0.30, 0.50), vec3(0.72, 0.55, 0.20), vec3(0.62, 0.58, 0.46), vec3(0.30, 0.22, 0.16), vec3(0.45, 0.20, 0.35));
 
 void vertex() {
 	robe = INSTANCE_CUSTOM.rgb;
@@ -13,23 +16,33 @@ void vertex() {
 	rnd = INSTANCE_CUSTOM.a;
 	float ph = rnd * 6.2831;
 	float h = clamp(VERTEX.y, 0.0, 1.8);
-	VERTEX.y += abs(sin(TIME * 4.0 + ph)) * 0.03;
-	VERTEX.x += sin(TIME * 2.2 + ph) * 0.03 * h;
+	VERTEX.y += abs(sin(TIME * 3.0 + ph)) * 0.025;
+	VERTEX.x += sin(TIME * 1.6 + ph) * 0.025 * h;
+	VERTEX.xz += vec2(sin(TIME * 0.17 + ph * 3.0), cos(TIME * 0.13 + ph * 5.0)) * 1.1;
 }
 
 void fragment() {
-	vec3 skin = mix(vec3(0.42, 0.28, 0.19), vec3(0.64, 0.46, 0.33), fract(rnd * 7.0));
-	vec3 hair = vec3(0.10, 0.07, 0.05);
-	vec3 c = robe;
-	if (part > 0.9) {
+	float r2 = fract(rnd * 13.0);
+	vec3 skin = mix(vec3(0.40, 0.26, 0.17), vec3(0.66, 0.48, 0.34), fract(rnd * 7.0));
+	vec3 hair = mix(vec3(0.08, 0.06, 0.05), vec3(0.28, 0.22, 0.17), fract(rnd * 5.0) * 0.5);
+	vec3 sec = SEC[int(fract(rnd * 17.0) * 6.0)];
+	vec3 c = robe;      // already sRGB-like
+	if (part > 0.93) {
 		c = skin;
-	} else if (part > 0.7) {
-		c = vec3(0.30, 0.20, 0.12);
-	} else if (part > 0.4) {
-		c = mix(hair, robe * 1.12, step(0.55, fract(rnd * 13.0)));
-	} else if (part > 0.15) {
-		c = robe * 0.55;
+	} else if (part > 0.78) {
+		c = vec3(0.06, 0.04, 0.03);
+	} else if (part > 0.6) {
+		c = vec3(0.28, 0.18, 0.1);
+	} else if (part > 0.42) {
+		c = vec3(0.92, 0.9, 0.85);
+	} else if (part > 0.3) {
+		if (fract(rnd * 29.0) < 0.5) discard;
+		c = hair * 1.1;
+	} else if (part > 0.18) {
+		c = mix(hair, robe * 0.8, step(0.55, r2));
+	} else if (part > 0.05) {
+		c = sec;
 	}
-	ALBEDO = c;
+	ALBEDO = pow(c, vec3(2.2));       // the colours above are picked as they should look (sRGB)
 	ROUGHNESS = 0.95;
 }
