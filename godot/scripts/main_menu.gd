@@ -518,30 +518,50 @@ func _build_credits() -> void:
 	shade.color = Color(0.03, 0.02, 0.06, 0.88)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_credits.add_child(shade)
-	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_credits.add_child(cc)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 28)
+	_credits.add_child(margin)
 	var vb := VBoxContainer.new()
-	vb.custom_minimum_size = Vector2(min(get_viewport_rect().size.x - 60.0, 860.0), 0)
-	vb.add_theme_constant_override("separation", 18)
-	cc.add_child(vb)
+	vb.add_theme_constant_override("separation", 14)
+	margin.add_child(vb)
+	# The BACK button sits in a fixed bar at the top so it can never scroll out of view; the text scrolls below it.
+	var bar := HBoxContainer.new()
+	vb.add_child(bar)
+	var back := _button("←  BACK", _close_credits)
+	back.custom_minimum_size = Vector2(170, 48)
+	bar.add_child(back)
+	var hint := Label.new()
+	hint.text = "Scroll for more  ·  Esc to go back"
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 14)
+	hint.add_theme_color_override("font_color", Color(0.9, 0.82, 0.7, 0.7))
+	bar.add_child(hint)
+	var panel := PanelContainer.new()
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", _box(Color(0.09, 0.07, 0.12, 0.9), Color(GOLD, 0.35), 2, 12, 22))
+	vb.add_child(panel)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(scroll)
 	var rt := RichTextLabel.new()
 	rt.bbcode_enabled = true
 	rt.fit_content = true
 	rt.scroll_active = false
+	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rt.text = CREDITS_BB
 	rt.add_theme_font_size_override("normal_font_size", 18)
 	rt.add_theme_font_size_override("bold_font_size", 18)
 	rt.add_theme_color_override("default_color", Color(0.95, 0.9, 0.8))
+	rt.add_theme_constant_override("line_separation", 5)
 	rt.meta_clicked.connect(func(m: Variant) -> void:
 		# only ever open web links we wrote ourselves
 		if str(m).begins_with("https://"):
 			OS.shell_open(str(m)))
-	vb.add_child(rt)
-	var back := _button("←  BACK", _close_credits)
-	back.custom_minimum_size = Vector2(180, 50)
-	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vb.add_child(back)
+	scroll.add_child(rt)
 
 func _open_credits() -> void:
 	_credits.modulate.a = 0.0
