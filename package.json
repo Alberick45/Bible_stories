@@ -4,9 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "site": "node tools/build_site.mjs",
+    "legacy:dev": "vite --config legacy/vite.config.js",
+    "build": "node tools/build_site.mjs",
+    "legacy:build": "vite build --config legacy/vite.config.js",
+    "legacy:preview": "vite preview --config legacy/vite.config.js"
   },
   "dependencies": {
     "gsap": "^3.12.2",

@@ -22,7 +22,7 @@ function copyRuntimePublicAssets() {
     writeBundle() {
       const includeLocalModels = process.env.OFFLINE_ASSETS === '1';
       const publicRoot = path.resolve('public');
-      const outRoot = path.resolve('dist');
+      const outRoot = path.resolve('dist-legacy');
 
       const copyFile = (relativePath) => {
         const source = path.join(publicRoot, relativePath);
@@ -61,6 +61,8 @@ function copyRuntimePublicAssets() {
 }
 
 export default defineConfig({
+  root: path.resolve('legacy'),
+  publicDir: path.resolve('public'),
   plugins: [copyRuntimePublicAssets()],
   resolve: {
     alias: {
@@ -83,6 +85,8 @@ export default defineConfig({
     exclude: ['onnxruntime-web', 'kokoro-js', '@realtimex/piper-tts-web'],
   },
   build: {
+    outDir: path.resolve('dist-legacy'),
+    emptyOutDir: true,
     copyPublicDir: false,
     chunkSizeWarningLimit: 100000, // 100MB — TTS models are huge
     rollupOptions: {
@@ -98,6 +102,7 @@ export default defineConfig({
     },
   },
   server: {
+    fs: { allow: [path.resolve('.')] },
     // Required for SharedArrayBuffer (WASM threading)
     headers: {
       'Cross-Origin-Embedder-Policy': 'require-corp',
