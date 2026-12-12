@@ -5,12 +5,14 @@ extends RefCounted
 const Props := preload("res://scripts/props.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Egypt := preload("res://scripts/egypt.gd")
+const Waters := preload("res://scripts/waters.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 
 var city: Dictionary
 var pharaoh: Node3D
 var river: Vector3
-var nile: Node3D
+var bank: Vector3
+var stand: Vector3
 var fields: Vector3
 var gate: Vector3
 var _taken: Array = []
@@ -21,9 +23,16 @@ func build(ch) -> void:
 	gate = city["gate"]
 	pharaoh = Kit.person(ch, "nimrod", city["palace"]["throne"], 1.0, {"shirt": Color("f4efe0"), "shorts": Color("d9aa3a"), "sneakers": Color("7a5a2a")})
 	pharaoh.visible = false
-	river = Props.flat(_taken, -60.0, 40.0, 40.0, 40.0)
-	nile = Exodus.water(ch, river, 40.0, 14.0, Color("3d7391"), 0.9, 5.0)
-	fields = Props.flat(_taken, -70.0, -60.0, 40.0, 30.0)
+	var nile: Dictionary = Waters.feature("river")
+	var half := float(nile["width"]) * 0.5
+	var info: Dictionary = Waters.nearest_on_path(nile["pts"], Vector3(-70.0, 0, 40.0))
+	river = info["pt"]
+	var nrm: Vector3 = info["normal"]
+	var bank_dir: Vector3 = nrm if nrm.x > 0.0 else -nrm
+	var edge := Waters.dry_from(river, bank_dir, half * 0.5)
+	bank = edge + bank_dir * 1.0
+	stand = edge + bank_dir * 10.0
+	fields = Props.flat(_taken, -30.0, -70.0, 40.0, 30.0)
 	ch.player.global_position = Kit.ground(gate + Vector3(0, 0, 8.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(gate, city["palace"]["door"])
 	ch.goal_override = {"pos": gate, "kind": "none"}
@@ -68,8 +77,8 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 			ch.goal_override = {"points": _stubble_points(), "kind": "none"}
 			Kit.teleport(ch, fields + Vector3(0, 0, 14.0), Kit.yaw_to(fields + Vector3(0, 0, 14.0), fields))
 		elif ins.contains("river"):
-			ch.goal_override = {"pos": Kit.ground(river + Vector3(0, 0, 11.0)), "kind": "none"}
-			Kit.teleport(ch, river + Vector3(10.0, 0, 18.0), Kit.yaw_to(river + Vector3(10.0, 0, 18.0), river))
+			ch.goal_override = {"pos": Kit.ground(bank), "kind": "none"}
+			Kit.teleport(ch, stand, Kit.yaw_to(stand, river))
 		elif ins.contains("rod"):
 			_done["plague"] = true
 			ch.sky.hour = 11.0
@@ -82,7 +91,7 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 		_hall(ch)
 	elif t.contains("lifted up the rod") and not _done.has("blood"):
 		_done["blood"] = true
-		_blood()
+		_blood(ch)
 	elif t.contains("frogs") and not _done.has("frogs"):
 		_done["frogs"] = true
 		_frogs(ch)
@@ -105,11 +114,12 @@ func _hall(ch) -> void:
 	aar.target = pharaoh
 	ch.hud.fade_in(1.0)
 
-func _blood() -> void:
-	for c in nile.get_children():
-		var mi := c as MeshInstance3D
-		if mi:
-			mi.material_override = Props.mat(Color("7a0f0f"), 0.3, 0.2, 0.95)
+## The Nile turns to blood: the water runs red and the fish die.
+func _blood(ch) -> void:
+	var m: ShaderMaterial = ch.water.material_override
+	m.set_shader_parameter("shallow", Color(0.55, 0.06, 0.05))
+	m.set_shader_parameter("deep", Color(0.25, 0.02, 0.02))
+	ch.lake.visible = false
 
 func _frogs(ch) -> void:
 	var rng := RandomNumberGenerator.new()

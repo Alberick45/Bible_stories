@@ -129,6 +129,7 @@ const EXTRA_THEMES := {
 }
 const SkyCycle := preload("res://scripts/skycycle.gd")
 const Lake := preload("res://scripts/fish.gd")
+const Waters := preload("res://scripts/waters.gd")
 const START_HOUR := {"hagar": 9.5, "sodom": 17.6, "rebekah": 17.2, "esau": 10.0, "laban": 8.0, "peniel": 22.4, "joseph": 9.0, "bondage": 9.0, "bush": 9.0, "plagues": 10.0, "passover": 17.0, "redsea": 5.5, "wilderness": 7.0, "sinai": 8.0, "calf": 11.0, "tabernacle": 10.0, "potiphar": 10.0, "cupbearer": 15.0, "pharaoh": 6.0, "famine": 9.0, "cup": 11.0, "israel": 10.0, "creation": 9.0, "eden": 8.0, "cainabel": 10.0, "noah": 11.0, "babel": 13.0, "moriah": 6.8}
 
 var theme: Dictionary
@@ -188,6 +189,7 @@ func _ready() -> void:
 	theme = THEMES.get(id, EXTRA_THEMES.get(id, THEMES["eden"]))
 	_rng.seed = hash(id)
 	Terrain.relief = theme["relief"]
+	Terrain.load_waters(id)
 
 	_build_environment()
 	_build_terrain()
@@ -202,6 +204,7 @@ func _ready() -> void:
 	add_child(lake)
 	lake.setup(water, 16, hash(id))
 	lake.visible = theme["water"]
+	Waters.populate(self)
 
 	player = CharacterBody3D.new()
 	player.set_script(PLAYER)

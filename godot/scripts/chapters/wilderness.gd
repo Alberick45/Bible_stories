@@ -6,6 +6,7 @@ const Props := preload("res://scripts/props.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 const Sfx := preload("res://scripts/sfx.gd")
+const Waters := preload("res://scripts/waters.gd")
 
 var camp: Vector3
 var rock: Vector3
@@ -23,7 +24,7 @@ func build(ch) -> void:
 		var a := i * 0.8
 		var p := Kit.person(ch, ["builder", "cain", "abel", "isaac"][i % 4], camp + Vector3(cos(a) * 5.0, 0, sin(a) * 5.0), 1.0, {"shirt": Color("c9b891"), "shorts": Color("7a6a50")})
 		folk.append(p)
-	rock = Props.flat(_taken, 75.0, 55.0, 40.0, 40.0)
+	rock = Kit.ground(Vector3(80.0, 0, 60.0))
 	var r := Props.box(ch, Vector3(4.5, 3.2, 3.2), Kit.ground(rock) + Vector3(0, 1.6, 0), Color("8f8777"), 0.4)
 	Props.solid(ch, Vector3(4.5, 3.2, 3.2), r.position)
 	rock_node = r
@@ -49,9 +50,9 @@ func on_marker(ch, idx: int) -> void:
 			(flakes[idx] as Node3D).queue_free()
 	elif _done.has("rock") and not _done.has("water"):
 		_done["water"] = true
-		var mouth := Kit.ground(rock) + Vector3(0, 1.6, 4.0)
-		Exodus.gush(ch, mouth, Vector3(0, 0, 1))
-		Exodus.water(ch, rock + Vector3(0, 0, 12.0), 3.0, 14.0, Color("4f9ae0"), 0.75, 3.0)
+		var mouth := Kit.ground(rock) + Vector3(0.4, 1.3, 3.2)
+		Exodus.gush(ch, mouth, Vector3(0.25, 0, 1))
+		Exodus.stream(ch, Waters.feature("wadi")["pts"], 4.5)
 		Sfx.play_splash(ch, -2.0)
 		Kit.act(ch, "pray", 2.0)
 		for p in folk:

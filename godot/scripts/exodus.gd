@@ -4,6 +4,58 @@ extends RefCounted
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
 
+const WATER_SHADER := preload("res://shaders/water.gdshader")
+
+static func water_material(shallow: Color, deep: Color, alpha := 0.8) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = WATER_SHADER
+	m.set_shader_parameter("shallow", shallow)
+	m.set_shader_parameter("deep", deep)
+	m.set_shader_parameter("alpha", alpha)
+	return m
+
+## A ribbon of running water that follows a path along the ground (a stream in a dry wadi). Returns the mesh node; fade it in with `reveal`.
+static func stream(parent: Node3D, pts: Array, width: float) -> MeshInstance3D:
+	var path: Array = []
+	for i in range(pts.size() - 1):
+		var a := Vector2(pts[i][0], pts[i][1])
+		var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+		var n := maxi(int(a.distance_to(b) / 2.5), 1)
+		for k in n:
+			path.append(a.lerp(b, float(k) / n))
+	path.append(Vector2(pts[pts.size() - 1][0], pts[pts.size() - 1][1]))
+	var verts := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var idx := PackedInt32Array()
+	for i in path.size():
+		var p: Vector2 = path[i]
+		var prev: Vector2 = path[maxi(i - 1, 0)]
+		var nxt: Vector2 = path[mini(i + 1, path.size() - 1)]
+		var tan := (nxt - prev).normalized()
+		var nrm := Vector2(-tan.y, tan.x) * width * 0.5 * (1.0 - 0.35 * float(i) / path.size())     # narrows away from the spring
+		var y := Terrain.height(p.x, p.y) + 0.3
+		verts.append(Vector3(p.x + nrm.x, y, p.y + nrm.y))
+		verts.append(Vector3(p.x - nrm.x, y, p.y - nrm.y))
+		uvs.append(Vector2(0, float(i)))
+		uvs.append(Vector2(1, float(i)))
+		if i > 0:
+			var k := i * 2
+			idx.append_array([k - 2, k - 1, k, k - 1, k + 1, k])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	var mat := water_material(Color("5fb0d8"), Color("2f7fb0"), 0.0)
+	mi.material_override = mat
+	parent.add_child(mi)
+	mi.create_tween().tween_method(func(v: float) -> void: mat.set_shader_parameter("alpha", v), 0.0, 0.85, 3.0)
+	return mi
+
 static func _g(p: Vector3) -> Vector3:
 	return Vector3(p.x, Terrain.height(p.x, p.z), p.z)
 

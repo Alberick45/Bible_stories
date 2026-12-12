@@ -5,6 +5,7 @@ uniform vec3 shallow : source_color = vec3(0.2, 0.55, 0.6);
 uniform vec3 deep : source_color = vec3(0.03, 0.15, 0.25);
 uniform float alpha = 0.72;
 uniform float brightness = 1.0;
+uniform sampler2D depth_tex : hint_depth_texture, repeat_disable, filter_nearest;
 
 varying vec3 wpos;
 
@@ -29,9 +30,18 @@ void fragment() {
 	NORMAL_MAP = vec3(0.5 + g.x * 0.6, 0.5 + g.y * 0.6, 1.0);
 	NORMAL_MAP_DEPTH = 1.0;
 	float f = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.0);
-	vec3 c = mix(deep, shallow, 0.35 + 0.4 * n1 + f * 0.6);
+	// how much water lies between the surface and the ground below: clear and pale at the shore, dark and deep in the middle, with foam at the edge
+	float dz = texture(depth_tex, SCREEN_UV).x;
+	vec4 vp = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, dz, 1.0);
+	vp.xyz /= vp.w;
+	float thick = max(-vp.z + VERTEX.z, 0.0);
+	float dd = clamp(thick / 7.0, 0.0, 1.0);
+	vec3 c = mix(shallow, deep, dd);
+	c = mix(c, shallow * 1.25, (0.25 + 0.4 * n1) * (1.0 - dd) + f * 0.25);
+	float foam = (1.0 - smoothstep(0.0, 0.55, thick)) * (0.55 + 0.45 * n2);
+	c = mix(c, vec3(0.92, 0.97, 1.0), foam * 0.8);
 	ALBEDO = c * brightness;
-	ALPHA = clamp(mix(alpha, 1.0, f * 0.6), 0.0, 1.0);
+	ALPHA = clamp(mix(0.3, alpha + 0.2 * dd, smoothstep(0.0, 1.6, thick)) + foam * 0.4 + f * 0.15, 0.0, 1.0);
 	ROUGHNESS = 0.06;
 	METALLIC = 0.0;
 	SPECULAR = 0.9;

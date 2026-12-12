@@ -9,6 +9,7 @@ var _spots: Array = []
 var _rng := RandomNumberGenerator.new()
 var _leap_timer := 1.5
 var _t := 0.0
+var max_r := 125.0            # how far from the spawn point fish may swim (seas and rivers are far out)
 
 func setup(water_node: Node3D, count: int, seed_val: int) -> void:
 	water = water_node
@@ -30,6 +31,20 @@ func setup(water_node: Node3D, count: int, seed_val: int) -> void:
 		var s: Vector3 = _spots[_rng.randi() % _spots.size()]
 		f.position = Vector3(s.x, 0, s.z)
 		fishes.append({"n": f, "heading": _rng.randf() * TAU, "speed": _rng.randf_range(0.8, 1.6), "leap": -1.0, "from": Vector3.ZERO, "to": Vector3.ZERO, "ph": _rng.randf() * TAU})
+
+## More fish for a sea, river or stream cut into the terrain: `spots` are points over deep water; `size` scales the fish.
+func add_life(spots: Array, count: int, size: float, seed_val: int) -> void:
+	if spots.is_empty():
+		return
+	_rng.seed = seed_val
+	var pal := [Color("b8c6d8"), Color("e0a050"), Color("8fb8a0"), Color("c8d0d8"), Color("6a8ab0")]
+	for i in count:
+		var f := _make_fish(pal[i % pal.size()])
+		f.scale = Vector3.ONE * 2.2 * size * _rng.randf_range(0.8, 1.4)
+		add_child(f)
+		var s: Vector3 = spots[_rng.randi() % spots.size()]
+		f.position = Vector3(s.x, 0, s.z)
+		fishes.append({"n": f, "heading": _rng.randf() * TAU, "speed": _rng.randf_range(0.8, 1.8), "leap": -1.0, "from": Vector3.ZERO, "to": Vector3.ZERO, "ph": _rng.randf() * TAU})
 
 func _mat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -105,7 +120,7 @@ func _process(delta: float) -> void:
 		else:
 			var dir := Vector3(sin(f["heading"]), 0, cos(f["heading"]))
 			var np: Vector3 = n.position + dir * f["speed"] * delta
-			if Terrain.height(np.x, np.z) > Terrain.WATER_LEVEL - 0.6 or Vector2(np.x, np.z).length() > 125.0:
+			if Terrain.height(np.x, np.z) > Terrain.WATER_LEVEL - 0.6 or Vector2(np.x, np.z).length() > max_r:
 				f["heading"] += PI * 0.8 + _rng.randf_range(-0.4, 0.4)
 			else:
 				n.position.x = np.x

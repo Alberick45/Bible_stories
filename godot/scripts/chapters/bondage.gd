@@ -3,6 +3,7 @@ extends RefCounted
 ## him out of the Nile, the grown Moses sees his people's burdens, flees, and rests at the well in Midian.
 
 const Terrain := preload("res://scripts/terrain.gd")
+const Waters := preload("res://scripts/waters.gd")
 const Props := preload("res://scripts/props.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Egypt := preload("res://scripts/egypt.gd")
@@ -12,6 +13,11 @@ const Sfx := preload("res://scripts/sfx.gd")
 const WORKERS := ["builder", "cain", "abel", "isaac"]
 
 var river: Vector3
+var dir: Vector3
+var bank_dir: Vector3
+var half := 9.0
+var stand: Vector3
+var pr_spawn: Vector3
 var reeds: Vector3
 var yard: Vector3
 var midian: Vector3
@@ -27,11 +33,20 @@ var _taken: Array = []
 var _done := {}
 
 func build(ch) -> void:
-	river = Props.flat(_taken, -60.0, 50.0, 40.0, 40.0)
+	var nile: Dictionary = Waters.feature("river")
+	half = float(nile["width"]) * 0.5
+	var info: Dictionary = Waters.nearest_on_path(nile["pts"], Vector3(-70.0, 0, 40.0))
+	river = info["pt"]
+	dir = info["dir"]
+	var nrm: Vector3 = info["normal"]
+	bank_dir = nrm if nrm.x > 0.0 else -nrm          # the near (east) bank, towards the start of the map
+	var edge := Waters.dry_from(river, bank_dir, half * 0.5)          # where the bank is really dry
+	reeds = edge + bank_dir * 1.0
+	stand = edge + bank_dir * 12.0
+	pr_spawn = edge + bank_dir * 26.0 + dir * 16.0
 	_nile(ch)
-	reeds = Kit.ground(river + Vector3(7.5, 0, 6.0))
 	# the brick yard: pits, stacks of mud brick, houses of the Hebrews, workers and a taskmaster
-	yard = Props.flat(_taken, -80.0, -50.0, 40.0, 40.0)
+	yard = Props.flat(_taken, -25.0, -75.0, 40.0, 40.0)
 	_brick_yard(ch)
 	# Midian: a well in open country with a flock and Jethro's daughters
 	midian = Props.flat(_taken, 100.0, 60.0, 40.0, 40.0)
@@ -48,13 +63,13 @@ func build(ch) -> void:
 		s.home = s.position
 		s.radius = 5.0
 	# Pharaoh's daughter and her maidens wait out of sight until the ark is found
-	princess = Kit.person(ch, "eve", river + Vector3(-26.0, 0, 24.0), 1.0, {"shirt": Color("f2ead4"), "shorts": Color("d9aa3a")})
+	princess = Kit.person(ch, "eve", pr_spawn, 1.0, {"shirt": Color("f2ead4"), "shorts": Color("d9aa3a")})
 	princess.visible = false
 	for i in 3:
-		var m := Kit.person(ch, "eve", river + Vector3(-28.0 + i * 1.6, 0, 26.0), 1.0, {"shirt": Color("e6d8b8"), "shorts": Color("c9a96a")})
+		var m := Kit.person(ch, "eve", pr_spawn + Vector3(i * 1.6, 0, 2.0), 1.0, {"shirt": Color("e6d8b8"), "shorts": Color("c9a96a")})
 		m.visible = false
 		maidens.append(m)
-	ch.player.global_position = Kit.ground(river + Vector3(15.0, 0, 11.0)) + Vector3(0, 0.4, 0)
+	ch.player.global_position = Kit.ground(stand) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(ch.player.global_position, reeds)
 	ch.goal_override = {"pos": reeds, "kind": "none"}
 
@@ -63,32 +78,28 @@ func map_pins(_ch) -> Array:
 		{"pos": yard, "col": Color("b08a5a"), "kind": "place", "label": "Brick yard"},
 		{"pos": midian, "col": Color("e6c27a"), "kind": "place", "label": "Midian"}]
 
+## The Nile is cut into the terrain (data/waters.json); here are its reeds along both banks, and the basket floating in the reed fringe.
 func _nile(ch) -> void:
-	# The ground slopes, so the river is a chain of short slabs, each lifted to the highest ground under it.
-	for i in 12:
-		var z := -24.0 + i * 4.0 + 2.0
-		var top := -100.0
-		for dx in [-4.5, 4.5]:
-			for dz in [-2.0, 2.0]:
-				top = maxf(top, Terrain.height(river.x + dx, river.z + z + dz))
-		var seg := Props.box(ch, Vector3(9.0, 0.3, 4.1), Vector3(river.x, top - 0.1, river.z + z), Color("3d7391"))
-		seg.material_override = Props.mat(Color("3d7391"), 0.15, 0.0, 0.9)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 22
-	for i in 36:
-		var bank := 1.0 if i % 2 == 0 else -1.0
-		_reed(ch, river + Vector3(bank * rng.randf_range(5.3, 7.2), 0, rng.randf_range(-22.0, 22.0)), rng)
-	# the reeds where the ark is hidden are denser
-	for i in 16:
-		_reed(ch, reeds + Vector3(rng.randf_range(-1.5, 1.5), 0, rng.randf_range(-3.0, 3.0)), rng)
+	for i in 70:
+		var t := rng.randf_range(-40.0, 40.0)
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var sp := Waters.dry_from(river + dir * t, bank_dir * side, 1.0)
+		_reed(ch, sp - bank_dir * side * rng.randf_range(0.0, 2.2), rng)
+	for i in 22:         # the reeds where the ark is hidden are denser
+		_reed(ch, reeds + dir * rng.randf_range(-3.5, 3.5) - bank_dir * rng.randf_range(0.0, 2.6), rng)
 	basket = Node3D.new()
-	basket.position = Vector3(river.x + 3.6, Terrain.height(river.x + 3.6, river.z + 6.0) + 0.1, river.z + 6.0)
+	basket.position = Vector3(reeds.x, Terrain.WATER_LEVEL + 0.06, reeds.z) - bank_dir * 2.4
 	ch.add_child(basket)
 	Props.box(basket, Vector3(1.0, 0.35, 0.65), Vector3(0, 0.15, 0), Color("8a6a3a"))
 	Props.box(basket, Vector3(0.8, 0.12, 0.45), Vector3(0, 0.36, 0), Color("c9a96a"))
 	baby = Props.box(basket, Vector3(0.38, 0.2, 0.22), Vector3(0, 0.46, 0), Color("e8c8a0"))
 	baby.visible = false
 	basket.visible = false
+	var bob: Tween = basket.create_tween().set_loops()
+	bob.tween_property(basket, "position:y", Terrain.WATER_LEVEL + 0.1, 1.6).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(basket, "position:y", Terrain.WATER_LEVEL + 0.03, 1.6).set_trans(Tween.TRANS_SINE)
 
 func _reed(parent: Node3D, pos: Vector3, rng: RandomNumberGenerator) -> void:
 	var h := rng.randf_range(1.6, 3.0)
@@ -141,7 +152,7 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 		taskmaster.gesture("angry")
 	elif t.contains("took for him an ark of bulrushes") and not _done.has("ark"):
 		_done["ark"] = true
-		await Kit.teleport(ch, river + Vector3(15.0, 0, 11.0), Kit.yaw_to(river + Vector3(15.0, 0, 11.0), reeds))
+		await Kit.teleport(ch, stand, Kit.yaw_to(stand, reeds))
 		basket.visible = true
 		baby.visible = true
 	elif t.contains("daughter of Pharaoh came down") and not _done.has("princess"):
@@ -170,14 +181,14 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 
 func _princess_arrives(ch) -> void:
 	princess.visible = true
-	princess.global_position = Kit.ground(river + Vector3(-26.0, 0, 24.0))
+	princess.global_position = Kit.ground(pr_spawn)
 	princess.target = basket
 	princess.follow = true
 	princess.follow_dist = 2.0
 	for i in maidens.size():
 		var m: Node3D = maidens[i]
 		m.visible = true
-		m.global_position = Kit.ground(river + Vector3(-28.0 + i * 1.6, 0, 26.0))
+		m.global_position = Kit.ground(pr_spawn + Vector3(i * 1.6, 0, 2.0))
 		m.target = princess
 		m.follow = true
 		m.follow_dist = 2.5 + i * 0.8

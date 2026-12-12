@@ -1,40 +1,58 @@
 extends RefCounted
-## The Red Sea (Exodus 14-15). You play Moses at the shore: Pharaoh's chariots behind, the sea ahead. Stretch out the rod, cross between the walls of water,
-## watch the sea return, and hear Miriam's song.
+## The Red Sea (Exodus 14-15). The sea is cut into the terrain (data/waters.json) and is deep, with fish below and birds above. You play Moses at the shore:
+## Pharaoh's chariots behind, the sea ahead. Stretch out the rod, a dry road rises through the middle with walls of water on both sides, the people cross,
+## the sea returns over the Egyptians, and Miriam sings.
 
+const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 
-const SEA := Color("2f6f9a")
+const ROAD_X0 := 34.0
+const ROAD_X1 := 122.0
+const ROAD_HALF := 6.0
+const ROAD_TOP := -2.2
 
 var shore: Vector3
 var far: Vector3
-var mid_water: Node3D
+var road: Node3D
 var walls: Array = []
 var chariots: Array = []
 var miriam: Node3D
-var _taken: Array = []
 var _done := {}
 
 func build(ch) -> void:
-	shore = Props.flat(_taken, -40.0, 0.0, 40.0, 40.0)
-	var cx := shore.x + 40.0
-	Exodus.water(ch, Vector3(cx, 0, shore.z - 20.0), 64.0, 30.0, SEA, 0.9, 8.0)
-	Exodus.water(ch, Vector3(cx, 0, shore.z + 20.0), 64.0, 30.0, SEA, 0.9, 8.0)
-	mid_water = Exodus.water(ch, Vector3(cx, 0, shore.z), 64.0, 10.0, SEA, 0.9, 8.0)
+	shore = Kit.ground(Vector3(10.0, 0, 0.0))
+	far = Kit.ground(Vector3(134.0, 0, 0.0))
+	# the dry road: a block of sand that rises out of the deep (hidden below the sea until the sea is parted)
+	road = Node3D.new()
+	road.position = Vector3((ROAD_X0 + ROAD_X1) * 0.5, ROAD_TOP - 7.0 - 16.0, 0)
+	ch.add_child(road)
+	var sand := Props.box(road, Vector3(ROAD_X1 - ROAD_X0, 14.0, ROAD_HALF * 2.0), Vector3.ZERO, Color("c9b27a"))
+	var body := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = sand.mesh.get_aabb().size
+	cs.shape = bs
+	body.add_child(cs)
+	road.add_child(body)
+	# the walls of water either side (the sea's own water, standing up)
 	for s in [-1.0, 1.0]:
 		var w := Node3D.new()
-		w.position = Vector3(cx, _top_h(cx, shore.z) - 0.2, shore.z + s * 5.6)
+		w.position = Vector3((ROAD_X0 + ROAD_X1) * 0.5, Terrain.WATER_LEVEL - 0.2, s * (ROAD_HALF + 0.9))
 		ch.add_child(w)
-		var m := Props.box(w, Vector3(64.0, 1.0, 1.6), Vector3(0, 0.5, 0), SEA)
-		m.material_override = Props.mat(SEA, 0.1, 0.0, 0.8)
+		var m := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(ROAD_X1 - ROAD_X0, 1.0, 1.8)
+		m.mesh = bm
+		m.position.y = 0.5
+		m.material_override = Props.mat(Color(0.2, 0.45, 0.72), 0.1, 0.25, 0.7)
+		w.add_child(m)
 		w.scale = Vector3(1.0, 0.01, 1.0)
 		walls.append(w)
-	far = Kit.ground(Vector3(cx + 38.0, 0, shore.z))
 	for i in 5:
 		var c := Node3D.new()
-		c.position = Kit.ground(shore + Vector3(-34.0 - i * 3.0, 0, -8.0 + i * 4.0))
+		c.position = Kit.ground(shore + Vector3(-24.0 - i * 3.0, 0, -8.0 + i * 4.0))
 		ch.add_child(c)
 		Props.box(c, Vector3(1.4, 0.5, 1.0), Vector3(0, 0.7, 0), Color("c9a24a"))
 		Props.box(c, Vector3(0.12, 1.2, 1.4), Vector3(0.6, 0.8, 0), Color("7a5a2a"))
@@ -50,16 +68,10 @@ func build(ch) -> void:
 		p.follow_dist = 3.0 + (i % 5) * 1.5
 	miriam = Kit.person(ch, "eve", far + Vector3(6.0, 0, 4.0), 1.0, {"shirt": Color("e8d8a8"), "shorts": Color("c9a96a")})
 	miriam.visible = false
-	ch.player.global_position = Kit.ground(shore) + Vector3(0, 0.4, 0)
+	ch.player.global_position = shore + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(shore, far)
 	ch.sky.hour = 5.5
-	ch.goal_override = {"pos": Kit.ground(shore + Vector3(4.0, 0, 0)), "kind": "none"}
-
-func _top_h(x: float, z: float) -> float:
-	var top := -100.0
-	for dx in [-30.0, 0.0, 30.0]:
-		top = maxf(top, Kit.ground(Vector3(x + dx, 0, z)).y)
-	return top
+	ch.goal_override = {"pos": Kit.ground(shore + Vector3(8.0, 0, 0)), "kind": "none"}
 
 func map_pins(_ch) -> Array:
 	return [{"pos": shore, "col": Color("e6c27a"), "kind": "place", "label": "Shore"},
@@ -89,24 +101,29 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 func _part(ch) -> void:
 	Kit.act(ch, "pray", 3.0)
 	ch.sky.hour = 6.5
-	mid_water.visible = false
+	ch.set_weather("cloudy")
+	Terrain.platforms.append({"x0": ROAD_X0, "x1": ROAD_X1, "z0": -ROAD_HALF, "z1": ROAD_HALF, "y": ROAD_TOP})
+	var up: Tween = ch.create_tween()
+	up.tween_property(road, "position:y", ROAD_TOP - 7.0, 5.0).set_trans(Tween.TRANS_SINE)
 	for w in walls:
 		var tw: Tween = ch.create_tween()
-		tw.tween_property(w, "scale:y", 9.0, 4.0)
+		tw.tween_property(w, "scale:y", 10.0, 5.0).set_trans(Tween.TRANS_SINE)
 
 func _chase(ch) -> void:
 	for i in chariots.size():
 		var c: Node3D = chariots[i]
 		var tw: Tween = ch.create_tween()
-		tw.tween_property(c, "position:x", shore.x + 30.0 + i * 3.0, 14.0)
+		tw.tween_property(c, "position:x", ROAD_X0 + 50.0 + i * 3.0, 14.0)
 
 func _close(ch) -> void:
-	mid_water.visible = true
+	Terrain.platforms.clear()
+	var down: Tween = ch.create_tween()
+	down.tween_property(road, "position:y", ROAD_TOP - 7.0 - 16.0, 3.0)
 	for w in walls:
 		var tw: Tween = ch.create_tween()
 		tw.tween_property(w, "scale:y", 0.01, 2.0)
 	for c in chariots:
 		var cn: Node3D = c
 		var tw2: Tween = ch.create_tween()
-		tw2.tween_property(cn, "position:y", cn.position.y - 4.0, 3.0)
+		tw2.tween_property(cn, "position:y", cn.position.y - 6.0, 3.0)
 		tw2.tween_callback(cn.hide)

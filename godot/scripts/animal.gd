@@ -149,7 +149,7 @@ func _fly(delta: float) -> void:
 	var a := _t * 0.4 + _phase
 	var r := radius * (0.55 + 0.45 * absf(sin(_phase)))
 	var p := home + Vector3(cos(a) * r, 0, sin(a) * r)
-	p.y = Terrain.height(p.x, p.z) + _bird_alt + sin(_t * 0.7 + _phase) * 1.5
+	p.y = maxf(Terrain.height(p.x, p.z), Terrain.WATER_LEVEL) + _bird_alt + sin(_t * 0.7 + _phase) * 1.5
 	var dir := (p - global_position)
 	if dir.length() > 0.001:
 		rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), clamp(delta * 3.0, 0.0, 1.0))
