@@ -110,3 +110,7 @@ Each Exodus chapter populates `legacy/src/scenes/data/exodus.js` (currently empt
 - **What players can open** is `godot/data/release.json`. A chapter in `released` is playable; anything else in the story shows as *Coming soon*. After the last released chapter the game shows a *More chapters coming soon* message. To ship Exodus chapters, finish their scenes, then add their ids to `released`.
 - **Team site** (`site/`, deployed by `.github/workflows/pages.yml` to GitHub Pages): live chapter viewer generated from the game data (`node tools/build_site.mjs`), a download section (`site/data/downloads.json`) and a request form that opens a pre-filled GitHub issue (`.github/ISSUE_TEMPLATE/chapter-request.yml`). One-time setup: GitHub repo Settings > Pages > Source: GitHub Actions.
 - **Copyright checklist:** `THIRD_PARTY_NOTICES.md`. Open actions before release: private repo or remove raw Mixamo files, confirm Poly Pizza author/licences, add Godot licence text, choose a project licence.
+
+
+## Exodus scenes (2026-12-12)
+All 9 Exodus chapter scenes are built (bondage, bush, plagues, passover, redsea, wilderness, sinai, calf, tabernacle). Still open: hand-play and polish each, generate voices (node tools/generate_voices.mjs), then add the ids to godot/data/release.json.

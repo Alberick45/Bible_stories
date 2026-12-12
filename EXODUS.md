@@ -23,7 +23,9 @@ Status (2026-12-12): **story, scripture and goals are done for all nine chapters
 
 Not covered (law codes and repeated instruction text): Ex 21-23 (judgments), 26-30 (detailed furnishings and priests), 35-39 (construction repeats 25-31). They are summarised through the `tabernacle` chapter and can be added as optional reading panels later.
 
-## Scene work still to do (phase 2)
+## Scene work (phase 2): all 9 chapter scenes are built (godot/scripts/chapters/<id>.gd, shared props in scripts/exodus.gd). They have been smoke-tested and screenshotted, not hand-played; expect polish passes.
+
+## Original scene plan
 Each chapter needs `godot/scripts/chapters/<id>.gd` plus table entries (`PLAYER_ROLE`, `TREE_MIX`, `FAUNA_MIX`, `EXTRA_THEMES`, `START_HOUR`) in `chapter.gd`. Egypt pieces already exist in `scripts/egypt.gd`.
 
 1. (DONE, scene built in `bondage.gd`) `bondage`: Nile with reeds, brick pits and taskmasters (reuse the `Egypt` mudhouses and a new brick yard), the ark basket on the river, Pharaoh's daughter and maidens, a Midian well with seven daughters and a flock.
