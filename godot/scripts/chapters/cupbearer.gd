@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Rig := preload("res://scripts/rig.gd")
 const Egypt := preload("res://scripts/egypt.gd")
@@ -43,6 +44,7 @@ func build(ch) -> void:
 	ch.player.global_position = Kit.ground(prison["yard"]) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(ch.player.global_position, prison["cells"][1])
 	ch.goal_override = {"points": _around(vine_pos + Vector3(0, 0, 3.0), 2.6), "kind": "none"}
+	_crowds(ch)
 
 func _around(c: Vector3, r: float) -> Array:
 	var pts: Array = []
@@ -194,3 +196,9 @@ func _forgotten(ch) -> void:
 	ch.hud.fade_in(1.6)
 	Kit.act(ch, "pray", 6.0)
 	Props.bubble(ch.player, "...", 4.0, 2.4)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, prison["yard"], 16, 7.0, 1.0, 21)
+	Multitude.spawn(ch, field_pos, 34, 16.0, 2.0, 22)
+	Multitude.spawn(ch, vine_pos, 18, 12.0, 2.0, 23)

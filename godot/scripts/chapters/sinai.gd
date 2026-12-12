@@ -3,6 +3,7 @@ extends RefCounted
 ## the ten commandments and the tables of stone.
 
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 
@@ -32,6 +33,7 @@ func build(ch) -> void:
 	ch.goal_override = {"pos": Kit.ground(foot + Vector3(0, 0, 10.0)), "kind": "none"}
 	tablets = Exodus.tablets(ch, Kit.ground(peak + Vector3(3.0, 0, 2.0)), 0.9)
 	tablets.visible = false
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	return [{"pos": camp, "col": Color("e6c27a"), "kind": "place", "label": "Camp"},
@@ -69,3 +71,7 @@ func _to_summit(ch) -> void:
 	ch.player.velocity = Vector3.ZERO
 	ch.player.yaw = Kit.yaw_to(peak, peak + Vector3(5.0, 0, 0))
 	ch.hud.fade_in(1.2)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, camp, 380, 34.0, 5.0, 38)

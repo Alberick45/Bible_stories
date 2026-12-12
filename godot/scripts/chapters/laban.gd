@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const City := preload("res://scripts/city.gd")
 const Fauna := preload("res://scripts/fauna.gd")
@@ -67,6 +68,7 @@ func build(ch) -> void:
 	ch.goal_override = {"pos": well_pos + Vector3(0, 0, -3.5), "kind": "none"}
 	villages = [{"pos": town, "col": Color("c9985a"), "kind": "place", "label": "Haran"}]
 	villages.append_array(World.villages(ch, 5, 61, [Vector3.ZERO, well_pos, town, home], ["Nahor", "Padan-aram", "Harran", "Gilead", "Mizpah"], 3, 60.0, 60.0))
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	var out: Array = [{"pos": well_pos, "col": Color("7fd0ff"), "kind": "place", "label": "The well"},
@@ -199,3 +201,8 @@ func _multiply(ch) -> void:
 		var s := Kit.person(ch, ["cain", "builder"][i % 2], home + Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(12, 22)))
 		World.wander(s, home)
 	ch.player.yaw = Kit.yaw_to(ch.player.global_position, home + Vector3(0, 0, 25))
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, town, 80, 32.0, 8.0, 17)
+	Multitude.spawn(ch, home, 22, 16.0, 4.0, 18)

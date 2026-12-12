@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const City := preload("res://scripts/city.gd")
 const Sfx := preload("res://scripts/sfx.gd")
@@ -54,6 +55,7 @@ func build(ch) -> void:
 	World.village(ch, zoar, rng, 2, true)
 	villages = [{"pos": zoar, "col": Color("c9985a"), "kind": "place", "label": "Zoar"}]
 	villages.append_array(World.villages(ch, 4, 29, [Vector3.ZERO, town, zoar, ridge_pt], ["Gomorrah", "Admah", "Zeboiim", "Bela"], 3, 70.0, 65.0))
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	var out: Array = [{"pos": town, "col": Color("e0884a"), "kind": "place", "label": "Sodom"},
@@ -232,3 +234,7 @@ func _salt(ch) -> void:
 	ch.player.pitch = 0.25
 	Sfx.play_chime(ch)
 	ch.goal_override = {"pos": pillar_pos + Vector3(3.0, 0, 3.0), "kind": "none"}
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, town, 120, 40.0, 6.0, 12)

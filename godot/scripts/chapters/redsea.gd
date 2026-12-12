@@ -5,6 +5,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 
@@ -72,6 +73,7 @@ func build(ch) -> void:
 	ch.player.yaw = Kit.yaw_to(shore, far)
 	ch.sky.hour = 5.5
 	ch.goal_override = {"pos": Kit.ground(shore + Vector3(8.0, 0, 0)), "kind": "none"}
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	return [{"pos": shore, "col": Color("e6c27a"), "kind": "place", "label": "Shore"},
@@ -105,9 +107,16 @@ func _part(ch) -> void:
 	Terrain.platforms.append({"x0": ROAD_X0, "x1": ROAD_X1, "z0": -ROAD_HALF, "z1": ROAD_HALF, "y": ROAD_TOP})
 	var up: Tween = ch.create_tween()
 	up.tween_property(road, "position:y", ROAD_TOP - 7.0, 5.0).set_trans(Tween.TRANS_SINE)
+	up.tween_callback(_cross.bind(ch))
 	for w in walls:
 		var tw: Tween = ch.create_tween()
 		tw.tween_property(w, "scale:y", 10.0, 5.0).set_trans(Tween.TRANS_SINE)
+
+## The whole people go over on dry ground, a long column down the middle of the road.
+func _cross(ch) -> void:
+	for k in 7:
+		var c: Node3D = Multitude.spawn(ch, Vector3(ROAD_X0 + 3.0 + k * 9.0, 0, 0), 65, 4.6, 0.0, 60 + k)
+		c.call("go_to", Vector3(ROAD_X1 + 14.0 + (k % 3) * 5.0, 0, (k - 3) * 3.0), 1.9)
 
 func _chase(ch) -> void:
 	for i in chariots.size():
@@ -127,3 +136,7 @@ func _close(ch) -> void:
 		var tw2: Tween = ch.create_tween()
 		tw2.tween_property(cn, "position:y", cn.position.y - 6.0, 3.0)
 		tw2.tween_callback(cn.hide)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, shore + Vector3(-18.0, 0, 0), 420, 42.0, 5.0, 37)

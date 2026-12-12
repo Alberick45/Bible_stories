@@ -3,6 +3,7 @@ extends RefCounted
 ## the pillar of cloud and fire out of Egypt with the people.
 
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Egypt := preload("res://scripts/egypt.gd")
 const Fauna := preload("res://scripts/fauna.gd")
@@ -11,6 +12,7 @@ const Exodus := preload("res://scripts/exodus.gd")
 const FOLK := ["builder", "cain", "abel", "isaac", "eve"]
 
 var goshen: Vector3
+var goshen_crowd: Node3D
 var houses: Array = []      # {"door": Vector3, "rot": float, "mark": Vector3}
 var lamb: Node3D
 var pillar_at: Vector3
@@ -38,6 +40,7 @@ func build(ch) -> void:
 	ch.player.global_position = Kit.ground(goshen + Vector3(0, 0, 11.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(goshen, goshen + Vector3(0, 0, -17.0))
 	ch.goal_override = {"pos": houses[0]["mark"], "kind": "none"}
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	return [{"pos": goshen, "col": Color("e6c27a"), "kind": "place", "label": "Goshen"}]
@@ -98,3 +101,12 @@ func _people(ch) -> void:
 		p.follow = true
 		p.follow_dist = 3.0 + (i % 6) * 1.4
 	ch.sky.hour = 5.0
+	# and the whole host behind them: they set out after the pillar in a long column
+	goshen_crowd.call("go_to", pillar_at + Vector3(0, 0, 14.0), 2.2)
+	for k in 5:
+		var c: Node3D = Multitude.spawn(ch, goshen + Vector3(-18.0 - k * 10.0, 0, 6.0 * (k % 2)), 70, 7.0, 0.0, 50 + k)
+		c.call("go_to", pillar_at + Vector3(-6.0 - k * 4.0, 0, 18.0 + k * 3.0), 2.0)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	goshen_crowd = Multitude.spawn(ch, goshen, 130, 13.0, 2.0, 36)

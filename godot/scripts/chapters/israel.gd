@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Rig := preload("res://scripts/rig.gd")
 const Egypt := preload("res://scripts/egypt.gd")
@@ -57,6 +58,7 @@ func build(ch) -> void:
 	ch.player.yaw = Kit.yaw_to(ch.player.global_position, hall + Vector3(0, 0, 8.0))
 	ch.sky.hour = 10.0
 	ch.goal_override = {"points": _brother_points(), "kind": "none"}
+	_crowds(ch)
 
 func _cave(ch) -> void:
 	var rock := Color("8a8070")
@@ -357,3 +359,9 @@ func _end(ch) -> void:
 	Props.box(coffin, Vector3(0.9, 0.5, 2.2), Vector3(0, 0.3, 0), Color("6a4a2a"))
 	Props.box(coffin, Vector3(0.7, 0.1, 1.9), Vector3(0, 0.6, 0), Egypt.GOLD)
 	Sfx.play_chime(ch)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, city["centre"], 90, 46.0, 24.0, 30)
+	Multitude.spawn(ch, camp, 70, 20.0, 5.0, 31)
+	Multitude.spawn(ch, goshen, 50, 24.0, 4.0, 32)

@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Rig := preload("res://scripts/rig.gd")
 const Egypt := preload("res://scripts/egypt.gd")
@@ -50,6 +51,7 @@ func build(ch) -> void:
 	ch.player.yaw = Kit.yaw_to(ch.player.global_position, river)
 	ch.sky.hour = 5.6
 	ch.goal_override = {"points": [Kit.ground(river + Vector3(-4, 0, 0)), Kit.ground(river + Vector3(4, 0, 0))], "kind": "none"}
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	var out: Array = [{"pos": river, "col": Color("7fd0ff"), "kind": "place", "label": "The river"},
@@ -244,3 +246,8 @@ func _crowd(ch) -> void:
 			Props.bubble(a, "Bread!", 5.0)
 		if i == 6:
 			Props.bubble(a, "Go to Joseph!", 5.0)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, palace["hall"], 34, 7.0, 2.0, 24)
+	Multitude.spawn(ch, gate, 70, 30.0, 6.0, 25)

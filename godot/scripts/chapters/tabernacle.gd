@@ -3,6 +3,7 @@ extends RefCounted
 ## and the altar in the court, and see the cloud cover the tent and the glory of the Lord fill it.
 
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 
@@ -26,6 +27,7 @@ func build(ch) -> void:
 	ch.player.global_position = Kit.ground(court + Vector3(0, 0, 26.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(court + Vector3(0, 0, 26.0), court)
 	ch.goal_override = {"pos": court + Vector3(0, 0, 14.0), "kind": "none"}
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	return [{"pos": court, "col": Color("e0b43a"), "kind": "place", "label": "The tabernacle"}]
@@ -90,3 +92,7 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 		_done["night"] = true
 		ch.sky.hour = 21.0
 		Exodus.pillar(ch, court + Vector3(0, 0, -3.5), true)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, court + Vector3(0, 0, 34.0), 260, 24.0, 3.0, 41)

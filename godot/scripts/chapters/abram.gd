@@ -5,6 +5,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Npc := preload("res://scripts/npc.gd")
 const Sfx := preload("res://scripts/sfx.gd")
 const Fauna := preload("res://scripts/fauna.gd")
@@ -63,6 +64,7 @@ func build(ch) -> void:
 		p.y = Terrain.height(p.x, p.z)
 		pts.append(p)
 	ch.goal_override = {"points": pts, "kind": "stars"}
+	_crowds(ch)
 
 ## Abram's camp: a ring of tents, a great tent of his own, several fires, water jars, and crates.
 func _build_camp(ch) -> void:
@@ -269,3 +271,8 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 func on_marker(ch, _idx: int) -> void:
 	# touching a star: it flares, and Abram counts it
 	Sfx.play_chime(ch)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, camp, 40, 28.0, 6.0, 13)
+	Multitude.spawn(ch, lot_camp, 24, 16.0, 4.0, 14)

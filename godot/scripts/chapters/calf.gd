@@ -3,6 +3,7 @@ extends RefCounted
 ## the calf, and is called up again to hew two new tables.
 
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 
@@ -33,6 +34,7 @@ func build(ch) -> void:
 	ch.player.yaw = Kit.yaw_to(peak, camp)
 	ch.sky.hour = 6.0
 	ch.goal_override = {"pos": Kit.ground(camp + Vector3(5.0, 0, 5.0)), "kind": "none"}
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	return [{"pos": camp, "col": Color("e0b43a"), "kind": "place", "label": "The camp"},
@@ -99,3 +101,7 @@ func _to_summit(ch) -> void:
 	Exodus.pillar(ch, peak, false)
 	tablets.global_position = Kit.ground(peak + Vector3(2.0, 0, 3.0))
 	tablets.rotation.z = 0.0
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, camp, 420, 34.0, 8.0, 40)

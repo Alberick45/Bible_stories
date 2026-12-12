@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Npc := preload("res://scripts/npc.gd")
 const Sfx := preload("res://scripts/sfx.gd")
 const City := preload("res://scripts/city.gd")
@@ -51,6 +52,7 @@ func build(ch) -> void:
 	# far villages of the same plain: the earth is already full of people
 	var avoid: Array = [Vector3.ZERO, tower]
 	villages = World.villages(ch, 8, 11, avoid, ["Erech", "Accad", "Calneh", "Nineveh", "Rehoboth", "Calah", "Resen", "Ur"], 2, 75.0, 60.0)
+	_crowds(ch)
 
 func _build_tower(ch) -> void:
 	var root := Node3D.new()
@@ -254,3 +256,7 @@ func on_marker(ch, idx: int) -> void:
 		who.target = ch.player
 		Props.bubble(who, TONGUES[(idx + 2) % TONGUES.size()], 4.5)
 		who.gesture("talk")
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, tower, 230, 58.0, 16.0, 11)

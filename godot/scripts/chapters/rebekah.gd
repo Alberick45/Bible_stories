@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Fauna := preload("res://scripts/fauna.gd")
 const Sfx := preload("res://scripts/sfx.gd")
@@ -66,6 +67,7 @@ func build(ch) -> void:
 	ch.goal_override = {"pos": well_pos + Vector3(0, 0, -4.0), "kind": "none"}
 	villages = [{"pos": town, "col": Color("c9985a"), "kind": "place", "label": "City of Nahor"}]
 	villages.append_array(World.villages(ch, 6, 24, [Vector3.ZERO, well_pos, town, isaac_pos], ["Haran", "Padan-aram", "Beer-lahai-roi", "Gerar", "Beersheba", "Hebron"], 3, 60.0, 58.0))
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	var out: Array = [{"pos": well_pos, "col": Color("7fd0ff"), "kind": "place", "label": "The well"},
@@ -149,3 +151,8 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 		rebekah.walk_to(tent_pos + Vector3(2.8, 0, 0), 1.6)
 		isaac.walk_to(tent_pos + Vector3(3.6, 0, 1.0), 1.6)
 		Sfx.play_chime(ch)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, town, 70, 30.0, 8.0, 15)
+	Multitude.spawn(ch, well_pos, 12, 7.0, 2.0, 16)

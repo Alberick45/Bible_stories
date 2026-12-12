@@ -3,6 +3,7 @@ extends RefCounted
 ## the locusts and the darkness that can be felt.
 
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Egypt := preload("res://scripts/egypt.gd")
 const Waters := preload("res://scripts/waters.gd")
@@ -36,6 +37,7 @@ func build(ch) -> void:
 	ch.player.global_position = Kit.ground(gate + Vector3(0, 0, 8.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(gate, city["palace"]["door"])
 	ch.goal_override = {"pos": gate, "kind": "none"}
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	return [{"pos": city["centre"], "col": Color("e0b43a"), "kind": "place", "label": "Pharaoh's palace"},
@@ -141,3 +143,8 @@ func _frogs(ch) -> void:
 		tw.tween_property(f, "position:y", g.y + 0.15, 0.22)
 		tw.tween_interval(rng.randf_range(0.2, 1.0))
 		f.create_tween().tween_callback(f.queue_free).set_delay(30.0)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, city["centre"], 90, 48.0, 24.0, 34)
+	Multitude.spawn(ch, fields, 130, 26.0, 3.0, 35)

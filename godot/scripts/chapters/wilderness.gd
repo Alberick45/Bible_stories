@@ -3,6 +3,7 @@ extends RefCounted
 ## hold up Moses' hands on the hill.
 
 const Props := preload("res://scripts/props.gd")
+const Multitude := preload("res://scripts/multitude.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 const Sfx := preload("res://scripts/sfx.gd")
@@ -32,6 +33,7 @@ func build(ch) -> void:
 	ch.player.global_position = Kit.ground(camp + Vector3(0, 0, 9.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(camp + Vector3(0, 0, 9.0), camp)
 	ch.goal_override = {"pos": rock, "kind": "none"}
+	_crowds(ch)
 
 func map_pins(_ch) -> Array:
 	return [{"pos": camp, "col": Color("e6c27a"), "kind": "place", "label": "Camp"},
@@ -117,3 +119,7 @@ func _hold_hands(ch) -> void:
 	aa.hold("pray")
 	hur.hold("pray")
 	Kit.act(ch, "pray", 10.0)
+
+## The multitude: far more people than the few who step forward to speak.
+func _crowds(ch) -> void:
+	Multitude.spawn(ch, camp, 300, 32.0, 5.0, 39)
