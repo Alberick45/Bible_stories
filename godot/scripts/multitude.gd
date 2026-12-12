@@ -148,6 +148,8 @@ func _update() -> void:
 
 ## Swap about half of the simple figures for the real characters, so the crowd is made of people of every look.
 func _add_models() -> void:
+	if DisplayServer.get_name() == "headless":
+		return          # no renderer to skin meshes (the tests); the simple figures stand in
 	if _baked.is_empty():
 		if _baking:
 			while _baking and is_inside_tree():
