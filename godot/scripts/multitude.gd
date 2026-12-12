@@ -41,6 +41,23 @@ static func spawn(parent: Node3D, c: Vector3, n: int, radius: float, hole := 0.0
 	m.call("setup", c, n, radius, hole, seed_val, palette)
 	return m
 
+static func _cyl(top: float, bottom: float, h: float, seg: int) -> CylinderMesh:
+	var c := CylinderMesh.new()
+	c.top_radius = top
+	c.bottom_radius = bottom
+	c.height = h
+	c.radial_segments = seg
+	c.rings = 1
+	return c
+
+static func _ball(r: float) -> SphereMesh:
+	var m := SphereMesh.new()
+	m.radius = r
+	m.height = r * 2.0
+	m.radial_segments = 8
+	m.rings = 5
+	return m
+
 static func _build_mesh() -> ArrayMesh:
 	if _mesh != null:
 		return _mesh
@@ -48,33 +65,30 @@ static func _build_mesh() -> ArrayMesh:
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
 	var idx := PackedInt32Array()
-	var robe := CylinderMesh.new()
-	robe.top_radius = 0.15
-	robe.bottom_radius = 0.21
-	robe.height = 1.15
-	robe.radial_segments = 7
-	robe.rings = 1
-	var head := SphereMesh.new()
-	head.radius = 0.11
-	head.height = 0.23
-	head.radial_segments = 6
-	head.rings = 3
-	var arm := CylinderMesh.new()
-	arm.top_radius = 0.045
-	arm.bottom_radius = 0.04
-	arm.height = 0.62
-	arm.radial_segments = 5
-	arm.rings = 1
-	var parts := [[robe, Vector3(0, 0.58, 0), 0.0], [head, Vector3(0, 1.3, 0), 1.0], [arm, Vector3(-0.2, 0.85, 0), 0.0], [arm, Vector3(0.2, 0.85, 0), 0.0]]
+	# An adult 1.75 m tall in the artist's canon: 7.5 heads, shoulders about two head-widths, elbows at the navel, hands at mid-thigh.
+	var parts: Array = []
+	parts.append([_cyl(0.19, 0.27, 1.2, 9), Transform3D(Basis.IDENTITY, Vector3(0, 0.78, 0)), 0.0])                  # tunic
+	parts.append([_ball(0.2), Transform3D(Basis.from_scale(Vector3(1.15, 0.5, 0.68)), Vector3(0, 1.38, 0)), 0.0])     # shoulders
+	parts.append([_cyl(0.215, 0.225, 0.09, 9), Transform3D(Basis.IDENTITY, Vector3(0, 1.0, 0)), 0.25])                 # sash
+	parts.append([_cyl(0.05, 0.055, 0.13, 6), Transform3D(Basis.IDENTITY, Vector3(0, 1.5, 0)), 1.0])                    # neck
+	parts.append([_ball(0.095), Transform3D(Basis.from_scale(Vector3(0.95, 1.25, 1.05)), Vector3(0, 1.62, 0.005)), 1.0])  # head
+	parts.append([_ball(0.104), Transform3D(Basis.from_scale(Vector3(1.0, 1.0, 1.0)), Vector3(0, 1.655, -0.022)), 0.5])   # hair or headcloth
+	for sd in [-1.0, 1.0]:
+		parts.append([_cyl(0.05, 0.042, 0.3, 6), Transform3D(Basis(Vector3(0, 0, 1), -sd * 0.07), Vector3(sd * 0.245, 1.23, 0)), 0.0])   # sleeve
+		parts.append([_cyl(0.036, 0.03, 0.3, 6), Transform3D(Basis(Vector3(0, 0, 1), -sd * 0.05), Vector3(sd * 0.265, 0.94, 0)), 1.0])   # forearm
+		parts.append([_ball(0.04), Transform3D(Basis.IDENTITY, Vector3(sd * 0.275, 0.77, 0)), 1.0])                                        # hand
+		parts.append([_cyl(0.055, 0.045, 0.2, 6), Transform3D(Basis.IDENTITY, Vector3(sd * 0.09, 0.1, 0)), 1.0])                          # shin
+		parts.append([_ball(0.05), Transform3D(Basis.from_scale(Vector3(1.0, 0.5, 2.0)), Vector3(sd * 0.09, 0.03, 0.06)), 0.75])          # sandal
 	for p in parts:
 		var arr: Array = (p[0] as Mesh).get_mesh_arrays()
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var nr: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 		var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		var t: Transform3D = p[1]
 		var base := verts.size()
 		for i in v.size():
-			verts.append(v[i] + (p[1] as Vector3))
-			norms.append(nr[i])
+			verts.append(t * v[i])
+			norms.append((t.basis * nr[i]).normalized())
 			cols.append(Color(0, 0, 0, p[2]))
 		for i in ix:
 			idx.append(i + base)
@@ -110,7 +124,7 @@ func setup(c: Vector3, n: int, radius: float, hole: float, seed_val: int, palett
 			continue
 		_offs.append(o)
 		_yaw.append(rng.randf() * TAU)
-		_size.append(rng.randf_range(1.2, 1.4) if rng.randf() > 0.15 else rng.randf_range(0.75, 0.95))     # a few children
+		_size.append(rng.randf_range(0.92, 1.08) if rng.randf() > 0.15 else rng.randf_range(0.58, 0.74))     # a few children
 	count = _offs.size()
 	_mm.instance_count = count
 	for i in count:
@@ -144,7 +158,7 @@ func _update() -> void:
 		var mm: MultiMesh = g[0]
 		var idx: PackedInt32Array = g[1]
 		for j in idx.size():
-			mm.set_instance_transform(j, _xf(idx[j], 0.78))
+			mm.set_instance_transform(j, _xf(idx[j], 1.0))
 
 ## Swap about half of the simple figures for the real characters, so the crowd is made of people of every look.
 func _add_models() -> void:
