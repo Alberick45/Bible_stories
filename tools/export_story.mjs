@@ -4,6 +4,7 @@ import { scenes } from '../src/scenes/SceneData.js';
 import { CHARACTER_CONFIG, makeCacheKey } from '../src/scenes/data/shared.js';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { CHAPTERS as EXTRA, MORIAH, ORDER as FULL_ORDER, INTERLUDES as EXTRA_INTERLUDES, EXTRA_VOICES } from './extra_chapters.mjs';
+import './exodus_chapters.mjs';   // Exodus 1-40: registers its chapters, order, interludes and voices into the shared tables above
 
 const strip = (h) => h
   .replace(/<span id="[^"]*">(\d+)<\/span>/g, '$1')
@@ -76,7 +77,8 @@ for (const id of Object.keys(interludes)) {
 }
 // Scripture panel for the extra chapters: the narrated verses themselves.
 for (const id of Object.keys(EXTRA)) {
-  scripture[id] = { label: id, title: id + ' (KJV)', verses: chapters[id].filter((b) => b.type === 'narrative').map((b, i) => ({ v: String(i + 1), t: b.text })) };
+  const ref = EXTRA_INTERLUDES[id]?.ref || id;
+  scripture[id] = { label: ref, title: ref + ' (KJV)', verses: chapters[id].filter((b) => b.type === 'narrative').map((b, i) => ({ v: String(i + 1), t: b.text })) };
 }
 Object.assign(interludes, EXTRA_INTERLUDES);
 for (const id of Object.keys(EXTRA_INTERLUDES)) {
