@@ -21,9 +21,18 @@
     "pharaoh",
     "famine",
     "cup",
-    "israel"
+    "israel",
+    "bondage",
+    "bush",
+    "plagues",
+    "passover",
+    "redsea",
+    "wilderness",
+    "sinai",
+    "calf",
+    "tabernacle"
   ],
-  "banner": "Genesis is complete. Exodus is next, with the books that follow. More chapters are coming soon.",
+  "banner": "Genesis and Exodus are playable. More books are coming soon.",
   "coming_soon_books": [
     {
       "title": "Leviticus to Deuteronomy",
