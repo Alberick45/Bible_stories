@@ -10,6 +10,7 @@ signal zoom_reset
 signal speed_changed(mult: float)
 signal weather_pressed
 signal time_pressed
+signal skipday_pressed
 signal auto_toggled(on: bool)
 signal card_finished
 
@@ -46,6 +47,9 @@ var _veil: ColorRect
 const MapView := preload("res://scripts/mapview.gd")
 var _mini: Control
 var _map_overlay: Control
+var _cal_overlay: Control
+var _cal_box: VBoxContainer
+var _cal_len_btn: Button
 var _map_full: Control
 var _under: ColorRect
 var _dim: ColorRect
@@ -260,6 +264,8 @@ func _ready() -> void:
 	_auto_btn = _btn("Voice auto: Off", _toggle_auto, 150)
 	stack.add_child(_weather_btn)
 	stack.add_child(_time_btn)
+	stack.add_child(_btn("Next day  >>", func(): skipday_pressed.emit(), 150))
+	stack.add_child(_btn("Calendar  [L]", func(): toggle_calendar(), 150))
 	stack.add_child(_auto_btn)
 	_info = Label.new()
 	_info.add_theme_font_size_override("font_size", 15)
@@ -303,6 +309,7 @@ func _ready() -> void:
 
 	_build_hub()
 	_build_map()
+	_build_calendar()
 	_build_scroll()
 	_build_card()
 
@@ -404,6 +411,87 @@ func _build_map() -> void:
 	card.size = Vector2(540, 10)   # shrinks to fit its content
 	card.set_anchors_preset(Control.PRESET_CENTER)
 	card.call_deferred("set_anchors_and_offsets_preset", Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+
+## The calendar page: this month as a grid of days (today in gold), the moon, the season, and how long a day lasts.
+func _build_calendar() -> void:
+	var r := _overlay("Calendar")
+	_cal_overlay = r[0]
+	_cal_box = r[1]
+	var card: PanelContainer = _cal_overlay.get_child(1)
+	card.custom_minimum_size = Vector2(620, 0)
+	card.set_anchors_preset(Control.PRESET_CENTER)
+	card.call_deferred("set_anchors_and_offsets_preset", Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+
+func toggle_calendar() -> void:
+	_cal_overlay.visible = not _cal_overlay.visible
+	if _cal_overlay.visible:
+		_refresh_calendar()
+
+func _cal_label(t: String, size := 16, col := Color(0.3, 0.22, 0.12)) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	return l
+
+func _refresh_calendar() -> void:
+	var Cal := GameState.BibleCal
+	for i in range(_cal_box.get_child_count() - 1, 0, -1):    # keep the heading (child 0)
+		_cal_box.get_child(i).queue_free()
+	var y := GameState.cal_y
+	var m := GameState.cal_m
+	var d := GameState.cal_d
+	if y == 1 and m == 7 and d <= 7:
+		_cal_box.add_child(_cal_label("The first week: Day %d of Creation" % d, 22))
+		_cal_box.add_child(_cal_label("God worked six days and rested on the seventh. A day was counted from evening to morning.", 15))
+	else:
+		_cal_box.add_child(_cal_label("%s  -  year ~%d of the world" % [Cal.month_name(m), y], 22))
+		_cal_box.add_child(_cal_label(Cal.month_note(m), 15))
+	var grid := GridContainer.new()
+	grid.columns = 10
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	var days := Cal.month_len(m)
+	for i in range(1, days + 1):
+		var cell := PanelContainer.new()
+		cell.custom_minimum_size = Vector2(52, 38)
+		var bg := Color(0.82, 0.76, 0.62, 0.9)
+		var fg := Color(0.3, 0.22, 0.12)
+		if i == d:
+			bg = Color(0.85, 0.62, 0.15, 1.0)
+			fg = Color(1, 1, 1)
+		elif i < d:
+			bg = Color(0.72, 0.66, 0.52, 0.7)
+		cell.add_theme_stylebox_override("panel", _style(bg, Color(0.55, 0.42, 0.2), 4, 3))
+		var lbl := _cal_label(str(i), 17, fg)
+		var ml: float = Cal.moon_light(i)
+		if i == 1:
+			lbl.text = "%d
+new" % i
+		elif i >= 14 and i <= 16 and ml > 0.93:
+			lbl.text = "%d
+full" % i
+		cell.add_child(lbl)
+		grid.add_child(cell)
+	var holder := CenterContainer.new()
+	holder.add_child(grid)
+	_cal_box.add_child(holder)
+	_cal_box.add_child(_cal_label("Today: %s   |   Day %d of this chapter   |   %s" % [Cal.long_date(y, m, d), GameState.cal_chapter_days, Cal.moon_name(d)], 16))
+	_cal_box.add_child(_cal_label("Months follow the moon: the new moon begins each month, so Passover on the 14th falls at the full moon. A leap month was added about every third year.", 13, Color(0.4, 0.3, 0.18)))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	_cal_len_btn = _btn("Day length: %d min" % GameState.day_minutes, func():
+		GameState.day_minutes = 5 if GameState.day_minutes == 20 else (10 if GameState.day_minutes == 5 else 20)
+		_cal_len_btn.text = "Day length: %d min" % GameState.day_minutes, 180)
+	row.add_child(_cal_len_btn)
+	row.add_child(_btn("Next day  >>", func():
+		_cal_overlay.visible = false
+		skipday_pressed.emit(), 150))
+	row.add_child(_btn("Close  [L]", func(): _cal_overlay.visible = false, 130))
+	_cal_box.add_child(row)
 
 func toggle_map() -> void:
 	_map_overlay.visible = not _map_overlay.visible
@@ -609,6 +697,24 @@ func show_day(title: String, sub := "") -> void:
 	t.tween_property(_day, "modulate:a", 0.0, 1.6)
 	t.parallel().tween_property(_day_sub, "modulate:a", 0.0, 1.6)
 
+## Time between two chapters: the number counts up, so the days are seen to pass.
+func show_days_pass(gap: int, sub: String) -> void:
+	var years := gap >= 700
+	var total := float(gap) / 354.0 if years else float(gap)
+	_day_sub.text = sub
+	var t := create_tween()
+	t.tween_property(_day, "modulate:a", 1.0, 0.6)
+	t.parallel().tween_property(_day_sub, "modulate:a", 1.0, 0.6)
+	t.tween_method(func(v: float) -> void:
+		var n := int(round(v))
+		if years:
+			_day.text = "%d %s LATER" % [n, "YEAR" if n == 1 else "YEARS"]
+		else:
+			_day.text = "%d %s LATER" % [n, "DAY" if n == 1 else "DAYS"], 0.0, total, minf(2.6, 0.8 + total * 0.05))
+	t.tween_interval(1.8)
+	t.tween_property(_day, "modulate:a", 0.0, 1.6)
+	t.parallel().tween_property(_day_sub, "modulate:a", 0.0, 1.6)
+
 func show_narration(speaker: String, text: String, voice_len := 0.0) -> void:
 	_panel.visible = true
 	_actions.visible = false
@@ -667,11 +773,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_hub.visible = false
 		_scroll.visible = false
 		_map_overlay.visible = false
+		_cal_overlay.visible = false
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_L and not _card_active:
+		toggle_calendar()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M and not _card_active:
 		toggle_map()
 		get_viewport().set_input_as_handled()
 		return
-	if _hub.visible or _scroll.visible or _map_overlay.visible:
+	if _hub.visible or _scroll.visible or _map_overlay.visible or _cal_overlay.visible:
 		return
 	if _card_active:
 		if event.is_action_pressed("advance") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and event.device != InputEvent.DEVICE_ID_EMULATION):

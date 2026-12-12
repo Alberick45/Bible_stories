@@ -171,6 +171,9 @@ var _atmo_tween: Tween
 var goal_markers: Array = []
 var goal_needed := 0
 var goal_found := 0
+var _cal_gap := 0             # days since the previous chapter (shown as a counter when the chapter opens)
+var _marks_done := {}
+var _skipping := false
 var goal_text := ""
 var quest_animals: Array = []
 var _ending := false
@@ -226,6 +229,7 @@ func _ready() -> void:
 	hud.speed_changed.connect(_on_speed)
 	hud.weather_pressed.connect(func(): hud.set_weather_text(sky.cycle_weather_mode()))
 	hud.time_pressed.connect(func(): hud.set_time_text(sky.cycle_time_mode()))
+	hud.skipday_pressed.connect(_skip_day)
 	hud.auto_toggled.connect(func(on): if not on: _awaiting_auto = false)
 	hud.set_auto(_has_voice())
 
@@ -238,6 +242,7 @@ func _ready() -> void:
 	hud.set_lives(lives)
 	hud.setup_map(MapView.make_texture(Color(theme["ga"]), Color(theme["gb"]), theme["water"]), Terrain.SIZE * 0.5)
 
+	_cal_gap = GameState.cal_enter(id)
 	sky = SkyCycle.new()
 	add_child(sky)
 	sky.setup(self, START_HOUR.get(id, 9.0))
@@ -249,6 +254,64 @@ func _ready() -> void:
 		if extras.has_method("build"):
 			extras.build(self)
 	_intro()
+
+## Opening a chapter: how many days have passed since the last one, then today's date.
+func _show_date() -> void:
+	if _cal_gap >= 2:
+		hud.show_days_pass(_cal_gap, sky.BibleCal.long_date(GameState.cal_y, GameState.cal_m, GameState.cal_d))
+	else:
+		sky.announce_day()
+
+## Scripture dates the story (the flood, the Passover, the tabernacle): move the calendar when the text says so.
+func _apply_marks(b: Dictionary) -> void:
+	if b["type"] != "narrative":
+		return
+	for m in sky.BibleCal.marks(theme_id):
+		var key := String(m["contains"])
+		if _marks_done.has(key) or not String(b["text"]).contains(key):
+			continue
+		_marks_done[key] = true
+		var n := 0
+		if m.has("add"):
+			n = int(m["add"])
+		else:
+			var dt: Array = m["date"]
+			n = sky.BibleCal.to_abs(int(dt[0]), int(dt[1]), int(dt[2])) - GameState.cal_abs()
+		if n > 0:
+			GameState.cal_advance(n)
+			if m.has("hour"):
+				sky.hour = float(m["hour"])
+				sky._last_hour = sky.hour
+			sky.announce_day()
+
+## Between tasks the day ends: night falls, you rest, and the next morning begins (days did pass between these events).
+func _rest() -> void:
+	player.movement_enabled = false
+	await hud.fade_out(0.9).finished
+	if not is_instance_valid(self):
+		return
+	sky.skip_to_morning()
+	hud.set_weather_text(sky.weather_name.capitalize() if sky.weather_mode > 0 else "Auto")
+	await get_tree().create_timer(0.5).timeout
+	hud.fade_in(1.2)
+	await get_tree().create_timer(2.4).timeout
+
+func _after_goal(wait: float) -> void:
+	await get_tree().create_timer(wait).timeout
+	if sky.BibleCal.rests(theme_id) and GameState.cal_set and beat_index + 1 < beats.size() and not _ending:
+		await _rest()
+	_next_beat()
+
+func _skip_day() -> void:
+	if _skipping or hud._card_active or _ending:
+		return
+	_skipping = true
+	await hud.fade_out(0.7).finished
+	if is_instance_valid(self):
+		sky.skip_to_morning()
+		await get_tree().create_timer(0.3).timeout
+		hud.fade_in(1.0)
+	_skipping = false
 
 func _has_voice() -> bool:
 	for b in beats:
@@ -293,6 +356,7 @@ func _intro() -> void:
 	var il: Dictionary = GameState.interludes.get(theme_id, {})
 	if il.is_empty():
 		hud.fade_in(2.0)
+		_show_date()
 		_next_beat()
 		return
 	hud.show_card(il["ref"], il["title"], il["lines"][0])
@@ -309,6 +373,7 @@ func _intro() -> void:
 	hud.hide_card(1.0)
 	_camera_glide()
 	hud.fade_in(2.6)
+	_show_date()
 	await get_tree().create_timer(2.2).timeout
 	_next_beat()
 
@@ -751,6 +816,7 @@ func _next_beat() -> void:
 		_end_chapter()
 		return
 	var b: Dictionary = beats[beat_index]
+	_apply_marks(b)
 	if extras and extras.has_method("on_beat"):
 		extras.on_beat(self, beat_index, b)
 	if b["type"] == "narrative":
@@ -772,6 +838,7 @@ func _skip_intro() -> void:
 	# Jump to the next interactive beat (or the end), still applying scene hooks in between so the world is consistent.
 	while beat_index + 1 < beats.size() and beats[beat_index + 1]["type"] == "narrative":
 		beat_index += 1
+		_apply_marks(beats[beat_index])
 		if extras and extras.has_method("on_beat"):
 			extras.on_beat(self, beat_index, beats[beat_index])
 	_next_beat()
@@ -904,8 +971,7 @@ func _discover(a: Node3D) -> void:
 				q.beacon.queue_free()
 				q.beacon = null
 		quest_animals.clear()
-		await get_tree().create_timer(2.2).timeout
-		_next_beat()
+		_after_goal(2.2)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if quest_animals.is_empty() or not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
@@ -1067,5 +1133,4 @@ func _on_marker_entered(body: Node, marker: Node3D) -> void:
 	goal_found += 1
 	_refresh_goal_text()
 	if goal_found >= goal_needed:
-		await get_tree().create_timer(0.8).timeout
-		_next_beat()
+		_after_goal(0.8)

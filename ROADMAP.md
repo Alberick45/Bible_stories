@@ -114,3 +114,6 @@ Each Exodus chapter populates `legacy/src/scenes/data/exodus.js` (currently empt
 
 ## Exodus scenes (2026-12-12)
 All 9 Exodus chapter scenes are built (bondage, bush, plagues, passover, redsea, wilderness, sinai, calf, tabernacle). Still open: hand-play and polish each, generate voices (node tools/generate_voices.mjs), then add the ids to godot/data/release.json.
+
+## Calendar (2026-12-12)
+Bible calendar in data/calendar.json + scripts/biblecal.gd: Abib-first lunar months, dates per chapter, Scripture-dated marks (Flood, Passover, tabernacle), day counter and moon phase on the HUD, season-based weather, rest between tasks (next morning), Next day button, Calendar page [L], day length 5/10/20 min. Years are Ussher approximations.

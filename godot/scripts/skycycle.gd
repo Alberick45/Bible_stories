@@ -4,7 +4,8 @@ extends Node
 
 const Sfx := preload("res://scripts/sfx.gd")
 
-const DAY_SECONDS := 600.0  # real seconds for a full 24 h cycle
+const BibleCal := preload("res://scripts/biblecal.gd")
+const SEASONLESS := ["creation", "eden", "noah"]   # these keep their own weather; every other chapter follows the Bible's seasons
 
 const WEATHERS := {
 	"clear": {"cloud": 0.0, "dark": 0.0, "fog": 0.0, "rain": 0.0, "wind": 1.0, "storm": 0.0},
@@ -44,6 +45,8 @@ var moon_light: DirectionalLight3D
 var _weather_timer := 40.0
 var _lightning_timer := 6.0
 var _rng := RandomNumberGenerator.new()
+var _last_hour := 9.0
+var _banner_due := false
 
 func setup(chapter, start_hour: float) -> void:
 	ch = chapter
@@ -64,6 +67,7 @@ func setup(chapter, start_hour: float) -> void:
 	ch.add_child(rain_audio)
 	rain_audio.play()
 	_weather_timer = _rng.randf_range(50.0, 110.0)
+	_last_hour = hour
 
 func _build_rain() -> void:
 	rain = GPUParticles3D.new()
@@ -121,7 +125,11 @@ func clock_text() -> String:
 	elif h >= 11 and h < 15: part = "Midday"
 	elif h >= 15 and h < 18: part = "Afternoon"
 	elif h >= 18 and h < 21: part = "Dusk"
-	return "%s  %02d:%02d  |  %s" % [part, h, int((hour - floor(hour)) * 60.0), weather_name.capitalize()]
+	var date_line := "Day %d  -  %s" % [GameState.cal_chapter_days, BibleCal.short_date(GameState.cal_y, GameState.cal_m, GameState.cal_d)]
+	if GameState.cal_y == 1 and GameState.cal_m == 7 and GameState.cal_d <= 7:
+		date_line = BibleCal.short_date(1, 7, GameState.cal_d)
+	return "%s
+%s  %02d:%02d  |  %s" % [date_line, part, h, int((hour - floor(hour)) * 60.0), weather_name.capitalize()]
 
 # ------------------------------------------------------------ simulation
 
@@ -134,25 +142,60 @@ func _process(delta: float) -> void:
 		ch.apply_atmo(compute())
 	_update_rain(delta)
 	ch.hud.set_info(clock_text() if enabled else "")
+	_check_new_day()
 
 func _advance_time(delta: float) -> void:
 	if night_theme:
 		return
 	var fixed: float = TIME_CHOICES[time_mode][1]
 	if fixed < 0.0:
-		hour = fmod(hour + delta * 24.0 / DAY_SECONDS, 24.0)
+		hour = fmod(hour + delta * 24.0 / (GameState.day_minutes * 60.0), 24.0)
 	else:
 		var diff := fposmod(fixed - hour, 24.0)
 		if diff > 12.0:
 			diff -= 24.0
 		hour = fposmod(hour + clamp(diff, -delta * 6.0, delta * 6.0), 24.0)
 
+## Midnight turns the date; the new day is announced at dawn and brings new weather.
+func _check_new_day() -> void:
+	if hour < _last_hour - 12.0 and enabled and not night_theme:
+		GameState.cal_advance(1)
+		_banner_due = true
+		_weather_timer = 0.5
+	_last_hour = hour
+	if _banner_due and hour >= 6.0 and hour < 14.0:
+		_banner_due = false
+		announce_day()
+
+func announce_day() -> void:
+	var sub := BibleCal.long_date(GameState.cal_y, GameState.cal_m, GameState.cal_d)
+	var title := "Day %d" % GameState.cal_chapter_days
+	if GameState.cal_y == 1 and GameState.cal_m == 7 and GameState.cal_d <= 7:
+		title = BibleCal.short_date(1, 7, GameState.cal_d)
+		sub = "The evening and the morning"
+	ch.hud.show_day(title, "%s   -   %s" % [sub, BibleCal.moon_name(GameState.cal_d)])
+
+func _roll_weather() -> String:
+	var pool: Array = AUTO_POOL.get(ch.theme_id, ["clear"]) if SEASONLESS.has(ch.theme_id) else BibleCal.weather_pool(GameState.cal_m)
+	return pool[_rng.randi() % pool.size()]
+
+## Sleep until morning: on to the next day (or just to dawn if it is already past midnight).
+func skip_to_morning() -> void:
+	if hour >= 6.0:
+		GameState.cal_advance(1)
+	hour = 6.3
+	_last_hour = hour
+	_banner_due = false
+	if weather_mode == 0:
+		weather_name = _roll_weather()
+		_weather_timer = _rng.randf_range(60.0, 130.0)
+	announce_day()
+
 func _update_weather(delta: float) -> void:
 	if weather_mode == 0:
 		_weather_timer -= delta
 		if _weather_timer <= 0.0:
-			var pool: Array = AUTO_POOL.get(ch.theme_id, ["clear"])
-			weather_name = pool[_rng.randi() % pool.size()]
+			weather_name = _roll_weather()
 			_weather_timer = _rng.randf_range(60.0, 130.0)
 	var target: Dictionary = WEATHERS[weather_name]
 	for k in w:
@@ -240,7 +283,7 @@ func compute() -> Dictionary:
 	ch.sky_mat.set_shader_parameter("moon_dir", moon_dir)
 	if not night_theme:
 		moon_light.look_at_from_position(moon_dir * 100.0, Vector3.ZERO)
-		moon_light.light_energy = (1.0 - day) * 1.0 * (1.0 - dark * 0.7)
+		moon_light.light_energy = (1.0 - day) * (0.2 + 0.8 * BibleCal.moon_light(GameState.cal_d)) * (1.0 - dark * 0.7)
 		moon_light.visible = moon_light.light_energy > 0.01
 
 	var clouds: float = clamp(float(th["clouds"]) * 0.7 + w["cloud"] * 0.75, 0.0, 1.0)
@@ -249,7 +292,7 @@ func compute() -> Dictionary:
 		"amb_col": amb_col, "amb_e": amb_e, "sun_e": sun_e, "sun_col": sun_col,
 		"fog_col": hor, "fog_d": float(th["fog"]) + w["fog"] + (0.0012 if day < 0.5 else 0.0),
 		"stars": (1.0 - day) * (1.0 - w["cloud"] * 0.85) if not night_theme else float(th["stars"]) * (1.0 - w["cloud"] * 0.8),
-		"moon": ((1.0 - day) * 0.95 * (1.0 - w["cloud"] * 0.6)) if not night_theme else float(th["moon"]) * (1.0 - w["cloud"] * 0.6),
+		"moon": ((1.0 - day) * (0.35 + 0.6 * BibleCal.moon_light(GameState.cal_d)) * (1.0 - w["cloud"] * 0.6)) if not night_theme else float(th["moon"]) * (1.0 - w["cloud"] * 0.6),
 		"clouds": clouds, "sun_vis": day * (1.0 - dark),
 	}
 

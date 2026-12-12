@@ -10,6 +10,7 @@ var camp: Vector3
 var peak: Vector3
 var foot: Vector3
 var tablets: Node3D
+var look: Node3D
 var _taken: Array = []
 var _done := {}
 
@@ -18,10 +19,13 @@ func build(ch) -> void:
 	foot = Props.flat(_taken, peak.x * 0.55, peak.z * 0.55, 40.0, 20.0)
 	camp = Props.flat(_taken, foot.x - 30.0, foot.z + 30.0, 40.0, 30.0)
 	Kit.camp(ch, camp, 8, 14.0, [Color("d9d0b8"), Color("c4b89a"), Color("e6dcc4"), Color("b8a888")], 1.1)
+	look = Node3D.new()
+	look.position = Kit.ground(foot) + Vector3(0, 3.0, 0)
+	ch.add_child(look)
 	for i in 10:
 		var a := i * 0.65
 		var p := Kit.person(ch, ["builder", "cain", "abel", "isaac", "eve"][i % 5], camp + Vector3(cos(a) * 6.0, 0, sin(a) * 6.0), 1.0, {"shirt": Color("e0d6bc"), "shorts": Color("7a6a50")})
-		p.target = ch.player
+		p.target = look
 	Exodus.fence(ch, foot, 24.0, 14.0, Color("c9b891"))          # the bounds set about the mount
 	ch.player.global_position = Kit.ground(camp + Vector3(0, 0, 9.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(camp, foot)

@@ -160,6 +160,55 @@ static func plague_fall(parent: Node3D, pos: Vector3, locusts: bool, secs: float
 	parent.add_child(p)
 	p.create_tween().tween_callback(p.queue_free).set_delay(secs)
 
+## Water bursting from a rock: a thick arc of spray, foam where it lands, and a stream running away from the rock.
+static func gush(parent: Node3D, pos: Vector3, dir: Vector3) -> Node3D:
+	var root := Node3D.new()
+	root.position = pos
+	parent.add_child(root)
+	var d := dir.normalized()
+	var jet := CPUParticles3D.new()
+	jet.amount = 520
+	jet.lifetime = 1.3
+	jet.direction = d + Vector3(0, 0.55, 0)
+	jet.spread = 9.0
+	jet.initial_velocity_min = 6.0
+	jet.initial_velocity_max = 8.5
+	jet.gravity = Vector3(0, -11.0, 0)
+	var dm := SphereMesh.new()
+	dm.radius = 0.06
+	dm.height = 0.12
+	dm.radial_segments = 6
+	dm.rings = 3
+	jet.mesh = dm
+	jet.material_override = Props.mat(Color(0.35, 0.62, 0.95), 0.05, 0.45, 0.78)
+	jet.scale_amount_min = 0.6
+	jet.scale_amount_max = 1.5
+	root.add_child(jet)
+	var foam := CPUParticles3D.new()
+	foam.position = d * 5.2 + Vector3(0, -1.2, 0)
+	foam.amount = 90
+	foam.lifetime = 0.9
+	foam.direction = Vector3(0, 1, 0)
+	foam.spread = 40.0
+	foam.initial_velocity_min = 1.0
+	foam.initial_velocity_max = 2.4
+	foam.gravity = Vector3(0, -5.0, 0)
+	var fm := SphereMesh.new()
+	fm.radius = 0.06
+	fm.height = 0.12
+	fm.radial_segments = 5
+	fm.rings = 2
+	foam.mesh = fm
+	foam.material_override = Props.mat(Color(0.7, 0.85, 1.0), 0.3, 0.5, 0.6)
+	root.add_child(foam)
+	var li := OmniLight3D.new()
+	li.light_color = Color(0.6, 0.8, 1.0)
+	li.light_energy = 1.2
+	li.omni_range = 10.0
+	li.position = d * 3.0 + Vector3(0, 1.0, 0)
+	root.add_child(li)
+	return root
+
 static func fence(parent: Node3D, c: Vector3, w: float, d: float, col: Color = Color("e9e2d0")) -> Node3D:
 	var f := Node3D.new()
 	f.position = _g(c)

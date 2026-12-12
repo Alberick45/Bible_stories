@@ -5,11 +5,14 @@ extends RefCounted
 const Props := preload("res://scripts/props.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
+const Sfx := preload("res://scripts/sfx.gd")
 
 var camp: Vector3
 var rock: Vector3
 var peak: Vector3
 var flakes: Array = []
+var folk: Array = []
+var rock_node: Node3D
 var _taken: Array = []
 var _done := {}
 
@@ -19,10 +22,11 @@ func build(ch) -> void:
 	for i in 8:
 		var a := i * 0.8
 		var p := Kit.person(ch, ["builder", "cain", "abel", "isaac"][i % 4], camp + Vector3(cos(a) * 5.0, 0, sin(a) * 5.0), 1.0, {"shirt": Color("c9b891"), "shorts": Color("7a6a50")})
-		p.target = ch.player
+		folk.append(p)
 	rock = Props.flat(_taken, 75.0, 55.0, 40.0, 40.0)
 	var r := Props.box(ch, Vector3(4.5, 3.2, 3.2), Kit.ground(rock) + Vector3(0, 1.6, 0), Color("8f8777"), 0.4)
 	Props.solid(ch, Vector3(4.5, 3.2, 3.2), r.position)
+	rock_node = r
 	peak = Props.summit(110.0)
 	ch.player.global_position = Kit.ground(camp + Vector3(0, 0, 9.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(camp + Vector3(0, 0, 9.0), camp)
@@ -45,8 +49,13 @@ func on_marker(ch, idx: int) -> void:
 			(flakes[idx] as Node3D).queue_free()
 	elif _done.has("rock") and not _done.has("water"):
 		_done["water"] = true
-		Exodus.water(ch, rock + Vector3(0, 0, 6.0), 3.0, 10.0, Color("5aa0d8"), 0.9, 3.0)
+		var mouth := Kit.ground(rock) + Vector3(0, 1.6, 4.0)
+		Exodus.gush(ch, mouth, Vector3(0, 0, 1))
+		Exodus.water(ch, rock + Vector3(0, 0, 12.0), 3.0, 14.0, Color("4f9ae0"), 0.75, 3.0)
+		Sfx.play_splash(ch, -2.0)
 		Kit.act(ch, "pray", 2.0)
+		for p in folk:
+			(p as Node3D).gesture("jump")
 	elif _done.has("hill"):
 		Kit.act(ch, "pray", 12.0)
 
@@ -66,7 +75,8 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 			ch.goal_override = {"points": _manna_points(), "kind": "none"}
 		elif ins.contains("rock"):
 			_done["rock"] = true
-			ch.goal_override = {"pos": rock + Vector3(0, 0, 4.0), "kind": "none"}
+			_gather(ch)
+			ch.goal_override = {"pos": rock + Vector3(6.0, 0, 3.0), "kind": "none"}
 		elif ins.contains("hill"):
 			_done["hill"] = true
 			ch.goal_override = {"pos": Kit.ground(peak + Vector3(-8.0, 0, 0)), "kind": "none"}
@@ -78,6 +88,14 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 	elif t.contains("hands were heavy") and not _done.has("heavy"):
 		_done["heavy"] = true
 		_hold_hands(ch)
+
+## The people come out to the rock and stand round it, watching it, not the player.
+func _gather(ch) -> void:
+	for i in folk.size():
+		var p: Node3D = folk[i]
+		var a := PI * 0.15 + i * (PI * 0.7 / float(folk.size()))
+		p.target = rock_node
+		p.walk_to(Kit.ground(rock + Vector3(cos(a) * 10.0, 0, sin(a) * 10.0 + 4.0)), 5.0)
 
 ## Two lines of fighters below the hill.
 func _battle(ch) -> void:

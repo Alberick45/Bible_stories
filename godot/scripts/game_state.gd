@@ -50,6 +50,16 @@ var completed: Dictionary = {}  # chapter_id -> true
 var tts_enabled: bool = false
 var came_from_intro := false
 
+# ---- the calendar (see biblecal.gd): the current date in the story, carried from one chapter to the next
+const BibleCal := preload("res://scripts/biblecal.gd")
+var cal_y := 1
+var cal_m := 7
+var cal_d := 1
+var cal_set := false
+var cal_flow := false         # true while moving straight on to the next chapter in the story
+var cal_chapter_days := 1     # which day of this chapter it is
+var day_minutes := 10         # real minutes for a full day and night (5, 10 or 20)
+
 func _ready() -> void:
 	preload("res://scripts/cursors.gd").apply(get_tree())
 	var f :=FileAccess.open(STORY_PATH, FileAccess.READ)
@@ -88,6 +98,32 @@ func next_released_after(id: String) -> String:
 func title_of(id: String) -> String:
 	return CHAPTER_TITLES.get(id, id.capitalize())
 
+func cal_abs() -> int:
+	return BibleCal.to_abs(cal_y, cal_m, cal_d)
+
+## Called when a chapter begins: moves the date to the chapter's own date and returns how many days passed since the last chapter (0 if none).
+func cal_enter(id: String) -> int:
+	var a := BibleCal.anchor(id)
+	if a.is_empty():
+		return 0
+	var gap := 0
+	if cal_set and cal_flow:
+		gap = BibleCal.to_abs(int(a[0]), int(a[1]), int(a[2])) - cal_abs()
+	cal_y = int(a[0])
+	cal_m = int(a[1])
+	cal_d = int(a[2])
+	cal_set = true
+	cal_flow = false
+	cal_chapter_days = 1
+	return maxi(gap, 0)
+
+func cal_advance(n: int) -> void:
+	var a := BibleCal.from_abs(cal_abs() + n)
+	cal_y = int(a[0])
+	cal_m = int(a[1])
+	cal_d = int(a[2])
+	cal_chapter_days += n
+
 func start_chapter(id: String) -> void:
 	current_chapter = id
 	get_tree().change_scene_to_file("res://scenes/chapter.tscn")
@@ -96,6 +132,7 @@ func finish_chapter() -> void:
 	completed[current_chapter] = true
 	var nxt := next_released_after(current_chapter)
 	if nxt != "":
+		cal_flow = true
 		start_chapter(nxt)
 	else:
 		show_coming_soon = banner != ""       # the menu shows the "more chapters are coming soon" message once
