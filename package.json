@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "dev": "node tools/build_site.mjs && vite site --port 5180 --open",
     "site": "node tools/build_site.mjs",
     "legacy:dev": "vite --config legacy/vite.config.js",
     "build": "node tools/build_site.mjs",
