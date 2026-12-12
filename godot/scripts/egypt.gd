@@ -4,6 +4,7 @@ extends RefCounted
 
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
+const Models := preload("res://scripts/models.gd")
 
 const SAND := Color("d8c49a")
 const STONE := Color("cbb88e")
@@ -214,3 +215,48 @@ static func city(parent: Node3D, taken: Array, cx: float, cz: float, seed_i: int
 		pyramid(parent, Vector3(-175.0, 0, -190.0), 120.0)
 		pyramid(parent, Vector3(-95.0, 0, -205.0), 70.0)
 	return {"palace": pal, "centre": c, "gate": _ground(c + Vector3(0, 0, 46.0)), "houses": houses}
+
+## A grain sack: a fat burlap body with a tied neck, so it reads as a sack and not a box. `size` 1.0 is about 0.8 m tall.
+static func sack(parent: Node3D, pos: Vector3, size: float = 1.0, col: Color = Color("b79b62")) -> Node3D:
+	var n: Node3D = _root(parent, pos)
+	var body := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.36 * size
+	sm.height = 0.62 * size
+	body.mesh = sm
+	body.position.y = 0.3 * size
+	body.scale = Vector3(1.0, 1.0, 0.8)
+	body.material_override = Props.mat(col, 1.0)
+	n.add_child(body)
+	var neck := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.14 * size
+	cm.bottom_radius = 0.09 * size
+	cm.height = 0.22 * size
+	neck.mesh = cm
+	neck.position.y = 0.66 * size
+	neck.material_override = Props.mat(col.darkened(0.12), 1.0)
+	n.add_child(neck)
+	var tie := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.07 * size
+	tm.outer_radius = 0.1 * size
+	tie.mesh = tm
+	tie.position.y = 0.6 * size
+	tie.material_override = Props.mat(Color("5a3f22"), 1.0)
+	n.add_child(tie)
+	return n
+
+## Food on the ground or a table: bread, fruit, a roast leg and corn. Uses the real food models and falls back to coloured blocks.
+static func food(parent: Node3D, pos: Vector3, scale_f: float = 1.0) -> Node3D:
+	var n: Node3D = _root(parent, pos)
+	var items: Array = [["Bread", Vector3(-0.35, 0, 0), 0.22, Color("c98f4a")], ["Apple", Vector3(0.05, 0, 0.18), 0.12, Color("b53a2a")],
+		["ChickenLeg", Vector3(0.38, 0, -0.05), 0.2, Color("b8742e")], ["Corn_Harvested", Vector3(-0.05, 0, -0.3), 0.2, Color("e0c050")]]
+	for it in items:
+		var ip: Vector3 = it[1] * scale_f
+		var m: Node3D = null
+		if Models.has(String(it[0])):
+			m = Models.spawn(n, String(it[0]), ip, float(it[2]) * scale_f, 0.0)
+		if m == null:
+			Props.box(n, Vector3.ONE * float(it[2]) * scale_f, ip + Vector3(0, float(it[2]) * 0.5 * scale_f, 0), it[3])
+	return n

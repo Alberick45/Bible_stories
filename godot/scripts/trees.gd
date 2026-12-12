@@ -13,9 +13,9 @@ const MODEL_TREES := {
 	"oak": [["tree_oak", "tree_detailed", "tree_default"], 7.5, 0.6],
 	"cedar": [["tree_pineTallA", "tree_pineTallB", "tree_pineTallC", "tree_pineTallD"], 14.0, 0.7],
 	"cypress": [["tree_pineSmallA", "tree_pineSmallB", "tree_thin"], 10.0, 0.35],
-	"acacia": [["tree_plateau", "tree_plateau"], 6.5, 0.32],
+	"acacia": [["tree_plateau", "tree_plateau"], 6.5, 0.45],
 	"willow": [["tree_fat", "tree_oak"], 7.0, 0.5],
-	"palm": [["tree_palmTall", "tree_palmDetailedTall", "tree_palmBend"], 9.5, 0.3],
+	"palm": [["tree_palmTall", "tree_palmDetailedTall", "tree_palmBend"], 9.5, 0.4],
 }
 
 static var _fruit_mesh: SphereMesh

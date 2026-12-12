@@ -208,12 +208,14 @@ func _ring(ch) -> void:
 		Rig.dress(ch.player.model, ROYAL)
 	var chain := MeshInstance3D.new()
 	var tm := TorusMesh.new()
-	tm.inner_radius = 0.2
-	tm.outer_radius = 0.27
+	tm.inner_radius = 0.2        # a thin gold collar resting on the shoulders (the pivot is at the hips, so +0.58 m is the base of the neck)
+	tm.outer_radius = 0.225
+	tm.rings = 24
 	chain.mesh = tm
 	chain.material_override = Props.mat(Egypt.GOLD, 0.25, 0.6)
-	chain.position = Vector3(0, 0.55, 0.05)
-	chain.rotation.x = deg_to_rad(80)
+	chain.position = Vector3(0, 0.6, 0.03)
+	chain.rotation.x = deg_to_rad(12)
+	chain.scale = Vector3(1.0, 1.0, 0.7)
 	ch.player.pivot.add_child(chain)
 	for c in courtiers:
 		c.hold("pray")

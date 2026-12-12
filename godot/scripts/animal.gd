@@ -24,6 +24,8 @@ var scripted := false     # a chapter drives this bird along its own path (e.g. 
 var _last_pos := Vector3.ZERO
 var march_to := Vector3.ZERO   # set by a chapter to walk the animal somewhere (e.g. up the Ark's ramp)
 var marching := false
+var follow_target: Node3D = null   # a chapter sets this so the animal trails behind someone (e.g. donkeys behind Judah); stops at follow_dist
+var follow_dist := 4.0
 var anim: AnimationPlayer      # set for animals built from a rigged model (Quaternius); procedural ones swing `legs` instead
 var _anim_cur := ""
 var body: Node3D               # a static (unrigged) model: bobbed and swayed while walking
@@ -89,18 +91,29 @@ func _process(delta: float) -> void:
 		_fly(delta)
 		return
 	_timer -= delta
-	if _timer <= 0.0 and not marching:
+	if _timer <= 0.0 and not marching and follow_target == null:
 		_pick()
 	var p := global_position
+	var trail := 1.0
 	if marching:
 		_target = march_to
 		_walking = true
+	elif follow_target != null:
+		var away := follow_target.global_position - p
+		away.y = 0.0
+		var gap := away.length()
+		if gap > follow_dist:
+			_target = follow_target.global_position - away.normalized() * (follow_dist * 0.8)
+			_walking = true
+			trail = 2.6 if gap > follow_dist + 6.0 else 1.6
+		else:
+			_walking = false
 	if _walking:
 		var to := _target - p
 		to.y = 0
 		if to.length() > (2.0 if marching else 0.6):
 			var dir := to.normalized()
-			p += dir * speed * (2.4 if marching else 1.0) * delta
+			p += dir * speed * (2.4 if marching else trail) * delta
 			rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), clamp(delta * 4.0, 0.0, 1.0))
 		elif marching:
 			marching = false

@@ -41,12 +41,21 @@ func build(ch) -> void:
 	inn = Props.flat(_taken, -40.0, 50.0, 40.0, 40.0)
 	for i in 4:
 		var d: Node3D = Fauna.create("donkey")
-		d.position = Kit.ground(city["gate"] + Vector3(-6 + i * 4.0, 0, 8.0))
+		d.position = Kit.ground(camp + Vector3(7 + i * 2.5, 0, 6))
 		ch.fauna_root.add_child(d)
 		d.home = d.position
 		d.radius = 2.0
 		d.discovered = true
+		d.follow_target = ch.player
+		d.follow_dist = 4.5 + i * 1.7
 		donkeys.append(d)
+		_load_donkey(d, 0)         # provisions and money for the journey
+	var g0: Vector3 = city["gate"]
+	Egypt.granary(ch, g0 + Vector3(15.0, 0, 6.0), 0.9)
+	for i in 3:
+		Egypt.grain_heap(ch, g0 + Vector3(-14.0 + i * 3.0, 0, 3.0), 1.4)
+	Egypt.food(ch, g0 + Vector3(-18.0, 0, 8.0), 1.4)
+	Egypt.food(ch, g0 + Vector3(-8.0, 0, 9.0), 1.4)
 	ch.player.global_position = Kit.ground(camp + Vector3(0, 0, 9)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(ch.player.global_position, camp)
 	ch.goal_override = {"pos": city["gate"], "kind": "none"}
@@ -60,7 +69,7 @@ func on_marker(ch, idx: int) -> void:
 		var s: Node3D = sacks[idx]
 		var d: Node3D = donkeys[idx % donkeys.size()]
 		s.queue_free()
-		Props.box(d, Vector3(0.9, 0.5, 0.6), Vector3(0, 1.45, 0), Color("a8905a"))
+		_load_donkey(d, 1 + idx)
 		Sfx.play_chime(ch)
 
 func on_beat(ch, _i: int, b: Dictionary) -> void:
@@ -118,6 +127,19 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 	elif t.contains("My son shall not go down") and not _done.has("no"):
 		_done["no"] = true
 		jacob.hold("pray")
+
+func _load_donkey(d: Node3D, n: int) -> void:
+	var side := -1.0 if n % 2 == 0 else 1.0
+	var s: Node3D = Egypt.sack(d, Vector3(side * 0.32, 0.95 + 0.18 * float(n / 2), 0.0), 0.85)
+	s.rotation.z = side * -0.2
+
+## Donkeys trail the player; after a fade-and-teleport scene they catch up at once instead of crossing the map.
+func process(ch, _delta: float) -> void:
+	for d in donkeys:
+		var dn: Node3D = d
+		if dn.global_position.distance_to(ch.player.global_position) > 40.0:
+			var k := donkeys.find(d)
+			dn.global_position = Kit.ground(ch.player.global_position + Vector3(-3.0 - k * 1.6, 0, 4.0 + (k % 2) * 2.0))
 
 func _follow(ch) -> void:
 	for i in brothers.size():
@@ -197,7 +219,7 @@ func _gate_scene(ch) -> void:
 		br.global_position = Kit.ground(g + Vector3(-8.0 + i * 2.0, 0, 12.0))
 		br.target = ch.player
 	for p in _sack_points():
-		sacks.append(Props.box(ch, Vector3(0.9, 0.55, 0.6), p + Vector3(0, 0.3, 0), Color("a8905a")))
+		sacks.append(Egypt.sack(ch, p, 1.3))
 	ch.hud.fade_in(1.0)
 
 func _inn(ch) -> void:
@@ -217,6 +239,7 @@ func _inn(ch) -> void:
 		br.global_position = Kit.ground(inn + Vector3(cos(a) * 4.5, 0, sin(a) * 4.5))
 		br.target = ch.player
 		br.follow = false
+	Egypt.food(ch, inn + Vector3(2.5, 0, 3.0), 1.3)
 	var money := Props.box(ch, Vector3(0.5, 0.06, 0.4), inn + Vector3(-1.5, 0.2, 4.2), Color("e4e8f0"))
 	money.material_override = Props.mat(Color("e4e8f0"), 0.3, 1.2)
 	Props.bubble(ch.player, "My money is restored!", 4.5)
