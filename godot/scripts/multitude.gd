@@ -4,10 +4,19 @@ extends Node3D
 
 const Terrain := preload("res://scripts/terrain.gd")
 const SHADER := preload("res://shaders/crowd.gdshader")
+const Rig := preload("res://scripts/rig.gd")
 
+## The real Mixamo people who also stand in the crowd (frozen in an idle or mid-stride pose, drawn many at a time).
+const MODELS := ["cain", "eve", "nimrod", "isaac", "abel"]
+const POSES := [["idle", 0.0], ["walk", 0.35]]
+const REAL_SHARE := 0.5
+const REAL_RANGE := 120.0
 const PALETTE := [Color("c9b891"), Color("b8a070"), Color("8a6a4a"), Color("d8cdb0"), Color("a65a3a"), Color("6f7a92"), Color("7a8a5a"), Color("c9a24a"), Color("e0d6bc"), Color("5a6a8a")]
 
 static var _mesh: ArrayMesh
+static var _baked: Array = []          # ArrayMesh per model and pose
+static var _baked_model: Array = []    # which model each one is
+static var _baking := false
 
 var centre := Vector3.ZERO
 var count := 0
@@ -16,6 +25,10 @@ var _offs := PackedVector2Array()
 var _yaw := PackedFloat32Array()
 var _size := PackedFloat32Array()
 var _mm: MultiMesh
+var _cols := PackedColorArray()
+var _cone_idx := PackedInt32Array()
+var _real: Array = []                  # [MultiMesh, PackedInt32Array of figure indices]
+var _seed := 1
 var _goal := Vector3.ZERO
 var _speed := 0.0
 var _moving := false
@@ -77,6 +90,7 @@ static func _build_mesh() -> ArrayMesh:
 
 func setup(c: Vector3, n: int, radius: float, hole: float, seed_val: int, palette: Array) -> void:
 	centre = c
+	_seed = seed_val
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
 	_mm = MultiMesh.new()
@@ -101,7 +115,9 @@ func setup(c: Vector3, n: int, radius: float, hole: float, seed_val: int, palett
 	_mm.instance_count = count
 	for i in count:
 		var col: Color = palette[rng.randi() % palette.size()]
-		_mm.set_instance_custom_data(i, Color(col.r, col.g, col.b, rng.randf()))
+		_cols.append(Color(col.r, col.g, col.b, rng.randf()))
+		_cone_idx.append(i)
+		_mm.set_instance_custom_data(i, _cols[i])
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = _mm
 	mi.material_override = ShaderMaterial.new()
@@ -111,15 +127,136 @@ func setup(c: Vector3, n: int, radius: float, hole: float, seed_val: int, palett
 	add_child(mi)
 	_update()
 	set_process(false)
+	_add_models()
 
 func _y_at(x: float, z: float) -> float:
 	return fixed_y if not is_nan(fixed_y) else Terrain.height(x, z)
 
+func _xf(i: int, k: float) -> Transform3D:
+	var p := Vector3(centre.x + _offs[i].x, 0, centre.z + _offs[i].y)
+	p.y = _y_at(p.x, p.z)
+	return Transform3D(Basis(Vector3.UP, _yaw[i]).scaled(Vector3.ONE * _size[i] * k), p)
+
 func _update() -> void:
+	for j in _cone_idx.size():
+		_mm.set_instance_transform(j, _xf(_cone_idx[j], 1.0))
+	for g in _real:
+		var mm: MultiMesh = g[0]
+		var idx: PackedInt32Array = g[1]
+		for j in idx.size():
+			mm.set_instance_transform(j, _xf(idx[j], 0.78))
+
+## Swap about half of the simple figures for the real characters, so the crowd is made of people of every look.
+func _add_models() -> void:
+	if _baked.is_empty():
+		if _baking:
+			while _baking and is_inside_tree():
+				await get_tree().process_frame
+		else:
+			_baking = true
+			await _bake_all()
+			_baking = false
+	if _baked.is_empty() or not is_inside_tree():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _seed * 31 + 7
+	var groups: Array = []
+	for k in _baked.size():
+		groups.append(PackedInt32Array())
+	var cones := PackedInt32Array()
 	for i in count:
-		var p := Vector3(centre.x + _offs[i].x, 0, centre.z + _offs[i].y)
-		p.y = _y_at(p.x, p.z)
-		_mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, _yaw[i]).scaled(Vector3.ONE * _size[i]), p))
+		if rng.randf() < REAL_SHARE:
+			var want: String = "isaac" if _size[i] < 1.0 else String(MODELS[rng.randi() % MODELS.size()])
+			var opts: Array = []
+			for k in _baked.size():
+				if _baked_model[k] == want:
+					opts.append(k)
+			if opts.is_empty():
+				cones.append(i)
+			else:
+				var gk: int = opts[rng.randi() % opts.size()]
+				var cur: PackedInt32Array = groups[gk]
+				cur.append(i)
+				groups[gk] = cur
+		else:
+			cones.append(i)
+	_cone_idx = cones
+	_mm.instance_count = cones.size()
+	for j in cones.size():
+		_mm.set_instance_custom_data(j, _cols[cones[j]])
+	for k in _baked.size():
+		var idx: PackedInt32Array = groups[k]
+		if idx.is_empty():
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = _baked[k]
+		mm.instance_count = idx.size()
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visibility_range_end = REAL_RANGE
+		mi.extra_cull_margin = 40.0
+		add_child(mi)
+		_real.append([mm, idx])
+	_update()
+
+## Pose each character once (standing, and mid-stride), bake the skinned mesh and keep it for every crowd to share.
+func _bake_all() -> void:
+	for nm in MODELS:
+		var packed: Variant = load("res://assets/characters/%s.fbx" % nm)
+		if packed == null or not is_inside_tree():
+			continue
+		var root := Node3D.new()
+		add_child(root)
+		root.position = Vector3(0, -400, 0)
+		var model: Node3D = (packed as PackedScene).instantiate()
+		root.add_child(model)
+		Rig.fit(model, 1.72)
+		var anim: AnimationPlayer = Rig.animator(model, ["idle", "walk"])
+		for pose in POSES:
+			if not is_inside_tree():
+				break
+			if anim.has_animation(pose[0]):
+				anim.play(pose[0])
+				anim.seek(pose[1], true)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var merged: ArrayMesh = _merge(root)
+			if merged != null and merged.get_surface_count() > 0:
+				_baked.append(merged)
+				_baked_model.append(nm)
+		root.queue_free()
+
+func _merge(root: Node3D) -> ArrayMesh:
+	var out := ArrayMesh.new()
+	var inv := root.global_transform.affine_inverse()
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var nm := String(mi.name).to_lower()
+		if not mi.visible or nm.contains("cigar") or nm.contains("teeth") or nm.contains("eyelash"):
+			continue
+		var baked: ArrayMesh = mi.bake_mesh_from_current_skeleton_pose()
+		if baked == null:
+			continue
+		var t: Transform3D = inv * mi.global_transform
+		for sf in baked.get_surface_count():
+			var arr: Array = baked.surface_get_arrays(sf)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var nr: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+			for i in v.size():
+				v[i] = t * v[i]
+			for i in nr.size():
+				nr[i] = (t.basis * nr[i]).normalized()
+			var clean: Array = []
+			clean.resize(Mesh.ARRAY_MAX)
+			clean[Mesh.ARRAY_VERTEX] = v
+			clean[Mesh.ARRAY_NORMAL] = nr
+			clean[Mesh.ARRAY_TEX_UV] = arr[Mesh.ARRAY_TEX_UV]
+			clean[Mesh.ARRAY_INDEX] = arr[Mesh.ARRAY_INDEX]
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, clean)
+			out.surface_set_material(out.get_surface_count() - 1, mi.get_active_material(sf))
+	return out
 
 ## Walk the whole crowd, as one body, to `p` at `speed` metres a second.
 func go_to(p: Vector3, speed := 1.6) -> void:
