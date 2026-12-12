@@ -21,7 +21,7 @@ function copyRuntimePublicAssets() {
     apply: 'build',
     writeBundle() {
       const includeLocalModels = process.env.OFFLINE_ASSETS === '1';
-      const publicRoot = path.resolve('public');
+      const publicRoot = path.resolve('legacy/public');
       const outRoot = path.resolve('dist-legacy');
 
       const copyFile = (relativePath) => {
@@ -62,7 +62,8 @@ function copyRuntimePublicAssets() {
 
 export default defineConfig({
   root: path.resolve('legacy'),
-  publicDir: path.resolve('public'),
+  publicDir: path.resolve('legacy/public'),
+  base: '/legacy/',
   plugins: [copyRuntimePublicAssets()],
   resolve: {
     alias: {

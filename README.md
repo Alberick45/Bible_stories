@@ -81,7 +81,7 @@ The game is being moved to the Godot engine. The web (Three.js) version stays in
 npm run build
 ```
 
-The build intentionally excludes the ~2.2 GB local FBX model library in `public/`; character models load from the Hugging Face CDN first. Only runtime movement animations (about 19 MB) are copied into `dist/`. For an offline demo that also bundles the local model fallbacks, build with `OFFLINE_ASSETS=1` (`$env:OFFLINE_ASSETS=1; npm run build` in PowerShell). This adds roughly 292 MB of fallback models.
+The build intentionally excludes the ~2.2 GB local FBX model library in `legacy/public/`; character models load from the Hugging Face CDN first. Only runtime movement animations (about 19 MB) are copied into `dist/`. For an offline demo that also bundles the local model fallbacks, build with `OFFLINE_ASSETS=1` (`$env:OFFLINE_ASSETS=1; npm run build` in PowerShell). This adds roughly 292 MB of fallback models.
 
 ---
 

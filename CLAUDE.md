@@ -1,6 +1,6 @@
 # Working rules for AI agents and contributors
 
-Two builds live here: the original Three.js web game (`src/`, `main.js`) and the Godot 4 port (`godot/`), which is where new work goes.
+Two builds live here: the original Three.js web game (everything in `legacy/`; no new work goes there) and the Godot 4 port (`godot/`), which is where new work goes.
 Read `godot/README.md` for the architecture and `ROADMAP.md` for status and deadlines.
 
 ## Before you change anything in `godot/`

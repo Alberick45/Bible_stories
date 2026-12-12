@@ -82,7 +82,7 @@ Priority gaps: Gen 25–27 (explains why Jacob is at Bethel), Gen 18–19, Gen 2
 8. **Golden Calf (32–34)**: Aaron, broken tablets, renewal.
 9. **Tabernacle (25–31, 35–40)**: pattern, construction, glory fills the tent. *Interactive: assemble the furnishings.*
 
-Each Exodus chapter populates `src/scenes/data/exodus.js` (currently empty) and registers a loader in `SCENE_LOADERS` in `src/main.js`.
+Each Exodus chapter populates `legacy/src/scenes/data/exodus.js` (currently empty) and registers a loader in `SCENE_LOADERS` in `legacy/src/main.js`.
 
 ## 4. Ship-Ready checklist
 

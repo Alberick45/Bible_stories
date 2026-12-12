@@ -15,7 +15,7 @@ Audit date: 2026-12-12. This is a engineering review of what is in the repositor
 | Narration audio | Kokoro-82M text-to-speech, generated locally by `tools/generate_voices.mjs` | Apache 2.0 | Credit (done) | OK. Voices are synthetic. Do not describe them as a real person. |
 | Game engine | Godot 4 | MIT | The MIT notice must ship with the game | **Action:** add Godot's licence text to the Credits screen or a bundled `LICENSES.txt` (Godot exposes it as `Engine.get_license_text()` and `Engine.get_license_info()`). |
 | Cursors, sounds, icons, sky, water, Egypt buildings | Drawn or synthesised in code | Ours | No | OK. |
-| Legacy web game (`src/`, `main.js`) | Three.js (MIT), GSAP (GreenSock standard licence), Kokoro-js (Apache 2.0), Piper TTS web (voice models have their own licences) | Mixed | MIT/Apache notices if redistributed | The public site no longer serves this game. **Action:** if the old web game is ever published again, check each Piper voice model's licence (some are non-commercial). |
+| Legacy web game (`legacy/`) | Three.js (MIT), GSAP (GreenSock standard licence), Kokoro-js (Apache 2.0), Piper TTS web (voice models have their own licences) | Mixed | MIT/Apache notices if redistributed | The public site no longer serves this game. **Action:** if the old web game is ever published again, check each Piper voice model's licence (some are non-commercial). |
 
 ## 2. Other things to check before release
 1. **Project licence.** There is no `LICENSE` file for our own code and story. Choose one (or "all rights reserved") so contributors know where they stand.

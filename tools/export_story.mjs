@@ -1,7 +1,7 @@
 // Exports the narration/quest data from the web version into Godot's story.json
 // Run from repo root: node tools/export_story.mjs
-import { scenes } from '../src/scenes/SceneData.js';
-import { CHARACTER_CONFIG, makeCacheKey } from '../src/scenes/data/shared.js';
+import { scenes } from '../legacy/src/scenes/SceneData.js';
+import { CHARACTER_CONFIG, makeCacheKey } from '../legacy/src/scenes/data/shared.js';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { CHAPTERS as EXTRA, MORIAH, ORDER as FULL_ORDER, INTERLUDES as EXTRA_INTERLUDES, EXTRA_VOICES } from './extra_chapters.mjs';
 import './exodus_chapters.mjs';   // Exodus 1-40: registers its chapters, order, interludes and voices into the shared tables above
@@ -37,8 +37,8 @@ chapters.moriah = MORIAH.map(toBeat);
 for (const [id, beats] of Object.entries(EXTRA)) chapters[id] = beats.map(toBeat);
 order.length = 0; order.push(...FULL_ORDER);
 const extraCfg = { ...EXTRA_VOICES };
-// KJV scripture panel text lives in src/main.js (SCRIPTURE_TEXTS); extract it without importing the DOM code.
-const mainSrc = readFileSync('src/main.js', 'utf8');
+// KJV scripture panel text lives in legacy/src/main.js (SCRIPTURE_TEXTS); extract it without importing the DOM code.
+const mainSrc = readFileSync('legacy/src/main.js', 'utf8');
 const start = mainSrc.indexOf('const SCRIPTURE_TEXTS = {');
 const end = mainSrc.indexOf('\n};', start);
 const raw = new Function('return ' + mainSrc.slice(start + 'const SCRIPTURE_TEXTS = '.length, end + 2))();
