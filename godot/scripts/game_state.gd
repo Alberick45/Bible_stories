@@ -2,6 +2,7 @@ extends Node
 ## Autoload: loads story.json (exported from the web version) and tracks progress.
 
 const STORY_PATH := "res://data/story.json"
+const RELEASE_PATH := "res://data/release.json"
 
 const CHAPTER_TITLES := {
 	"creation": "Creation — Genesis 1",
@@ -19,9 +20,28 @@ const CHAPTER_TITLES := {
 	"peniel": "The Return & Peniel — Genesis 31–33",
 	"joseph": "Joseph's Dream — Genesis 37",
 	"bethel": "Jacob at Bethel — Genesis 28",
+	"potiphar": "Joseph in Potiphar's House — Genesis 39",
+	"cupbearer": "The Cupbearer & the Baker — Genesis 40",
+	"pharaoh": "Pharaoh's Dreams — Genesis 41",
+	"famine": "The Famine & the Brothers — Genesis 42",
+	"cup": "Benjamin & the Silver Cup — Genesis 43–44",
+	"israel": "I Am Joseph — Genesis 45–50",
+	"bondage": "Bondage & the Basket — Exodus 1–2",
+	"bush": "The Burning Bush — Exodus 3–4",
+	"plagues": "The Plagues of Egypt — Exodus 5–10",
+	"passover": "Passover & the Exodus — Exodus 11–13",
+	"redsea": "The Red Sea — Exodus 14–15",
+	"wilderness": "Manna & the Rock — Exodus 15–17",
+	"sinai": "Mount Sinai — Exodus 19–20, 24",
+	"calf": "The Golden Calf — Exodus 32–34",
+	"tabernacle": "The Tabernacle — Exodus 25–40",
 }
 
 var order: Array = []
+var released: Array = []              # chapter ids players can open (the rest show as "coming soon")
+var coming_soon_books: Array = []     # [{title, ref, note}] shown after the last released chapter
+var banner: String = ""
+var show_coming_soon: bool = false
 var chapters: Dictionary = {}
 var scripture: Dictionary = {}
 var interludes: Dictionary = {}
@@ -41,6 +61,29 @@ func _ready() -> void:
 	chapters = data["chapters"]
 	scripture = data.get("scripture", {})
 	interludes = data.get("interludes", {})
+	_load_release()
+
+## data/release.json says which chapters players can open and what is "coming soon". No file means everything is released.
+func _load_release() -> void:
+	released = order.duplicate()
+	var rf := FileAccess.open(RELEASE_PATH, FileAccess.READ)
+	if rf == null:
+		return
+	var rdata: Variant = JSON.parse_string(rf.get_as_text())
+	if rdata is Dictionary:
+		var rd: Dictionary = rdata
+		released = rd.get("released", released)
+		banner = String(rd.get("banner", ""))
+		coming_soon_books = rd.get("coming_soon_books", [])
+
+func is_released(id: String) -> bool:
+	return released.has(id)
+
+func next_released_after(id: String) -> String:
+	var i := order.find(id)
+	if i >= 0 and i + 1 < order.size() and is_released(order[i + 1]):
+		return order[i + 1]
+	return ""
 
 func title_of(id: String) -> String:
 	return CHAPTER_TITLES.get(id, id.capitalize())
@@ -51,10 +94,11 @@ func start_chapter(id: String) -> void:
 
 func finish_chapter() -> void:
 	completed[current_chapter] = true
-	var i := order.find(current_chapter)
-	if i >= 0 and i + 1 < order.size():
-		start_chapter(order[i + 1])
+	var nxt := next_released_after(current_chapter)
+	if nxt != "":
+		start_chapter(nxt)
 	else:
+		show_coming_soon = banner != ""       # the menu shows the "more chapters are coming soon" message once
 		to_menu()
 
 func to_menu() -> void:

@@ -1,0 +1,39 @@
+{
+  "_note": "Single source of truth for what players can open. Move a chapter id from coming_soon_chapters into released when its scenes are finished. The team site (site/) reads this file too.",
+  "released": [
+    "creation",
+    "eden",
+    "cainabel",
+    "noah",
+    "babel",
+    "abram",
+    "hagar",
+    "sodom",
+    "moriah",
+    "rebekah",
+    "esau",
+    "bethel",
+    "laban",
+    "peniel",
+    "joseph",
+    "potiphar",
+    "cupbearer",
+    "pharaoh",
+    "famine",
+    "cup",
+    "israel"
+  ],
+  "banner": "Genesis is complete. Exodus is next, with the books that follow. More chapters are coming soon.",
+  "coming_soon_books": [
+    {
+      "title": "Leviticus to Deuteronomy",
+      "ref": "",
+      "note": "Planned"
+    },
+    {
+      "title": "Joshua onward",
+      "ref": "",
+      "note": "Planned"
+    }
+  ]
+}

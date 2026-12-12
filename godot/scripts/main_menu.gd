@@ -52,6 +52,9 @@ func _ready() -> void:
 	_on_resized()
 	_resume_id = _find_resume()
 	_refresh_resume()
+	if GameState.show_coming_soon:
+		GameState.show_coming_soon = false
+		_show_banner()
 	if GameState.came_from_intro:      # the light of the opening melts into the title
 		GameState.came_from_intro = false
 		var veil := ColorRect.new()
@@ -242,17 +245,17 @@ func _build_main() -> void:
 	if not OS.has_feature("web"):
 		box.add_child(_button("QUIT", func(): get_tree().quit()))
 	var foot := Label.new()
-	foot.text = "%d chapters  ·  %d completed" % [GameState.order.size(), GameState.completed.size()]
+	foot.text = "%d chapters  ·  %d completed  ·  more coming soon" % [GameState.released.size(), GameState.completed.size()]
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	foot.add_theme_font_size_override("font_size", 14)
 	foot.add_theme_color_override("font_color", Color(0.9, 0.82, 0.7, 0.7))
 	box.add_child(foot)
 
 func _find_resume() -> String:
-	for id in GameState.order:
+	for id in GameState.released:
 		if not GameState.completed.has(id):
 			return id
-	return GameState.order[0] if GameState.order.size() > 0 else ""
+	return GameState.released[0] if GameState.released.size() > 0 else ""
 
 func _refresh_resume() -> void:
 	if _resume_id == "":
@@ -329,10 +332,57 @@ func _build_picker() -> void:
 	for id in GameState.order:
 		n += 1
 		_grid.add_child(_card(id, n))
+	for book in GameState.coming_soon_books:
+		var bk: Dictionary = book
+		n += 1
+		_grid.add_child(_soon_card(String(bk.get("title", "")), String(bk.get("ref", "")), String(bk.get("note", "Planned")), n))
+
+## A greyed-out card for something that is not playable yet.
+func _soon_card(title: String, ref: String, note: String, n: int) -> Control:
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size = Vector2(0, 88)
+	card.add_theme_stylebox_override("panel", _box(Color(0.07, 0.06, 0.09, 0.7), Color(GOLD, 0.15), 2, 10, 12))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	card.add_child(row)
+	var num := Label.new()
+	num.text = str(n)
+	num.custom_minimum_size = Vector2(58, 0)
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	num.add_theme_font_size_override("font_size", 40)
+	num.add_theme_color_override("font_color", Color(0.5, 0.45, 0.4))
+	row.add_child(num)
+	var txt := VBoxContainer.new()
+	txt.alignment = BoxContainer.ALIGNMENT_CENTER
+	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(txt)
+	var t := Label.new()
+	t.text = title if ref == "" else "%s — %s" % [title, ref]
+	t.clip_text = true
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	t.add_theme_font_size_override("font_size", 23)
+	t.add_theme_color_override("font_color", Color(0.6, 0.57, 0.52))
+	txt.add_child(t)
+	var r := Label.new()
+	r.text = note
+	r.add_theme_font_size_override("font_size", 15)
+	r.add_theme_color_override("font_color", Color(0.55, 0.5, 0.45, 0.85))
+	txt.add_child(r)
+	var mark := Label.new()
+	mark.text = "SOON"
+	mark.add_theme_font_size_override("font_size", 14)
+	mark.add_theme_color_override("font_color", Color(GOLD, 0.7))
+	mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(mark)
+	return card
 
 func _card(id: String, n: int) -> Control:
 	var done: bool = GameState.completed.has(id)
 	var parts := _split_title(id)
+	if not GameState.is_released(id):
+		return _soon_card(String(parts[0]), String(parts[1]), "Written, scenes in production", n)
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.custom_minimum_size = Vector2(0, 88)
@@ -406,20 +456,53 @@ func _unhandled_input(event: InputEvent) -> void:
 		_close_picker()
 		_close_credits()
 
+## Shown once after the last playable chapter: the rest of the story is coming soon.
+func _show_banner() -> void:
+	var layer := ColorRect.new()
+	layer.color = Color(0.03, 0.02, 0.06, 0.88)
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(layer)
+	var c := CenterContainer.new()
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(c)
+	var v := VBoxContainer.new()
+	v.custom_minimum_size = Vector2(620, 0)
+	v.add_theme_constant_override("separation", 22)
+	c.add_child(v)
+	var h := Label.new()
+	h.text = "MORE CHAPTERS COMING SOON"
+	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	h.add_theme_font_size_override("font_size", 40)
+	h.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
+	h.add_theme_color_override("font_outline_color", Color(0.25, 0.1, 0.02))
+	h.add_theme_constant_override("outline_size", 8)
+	v.add_child(h)
+	var m := Label.new()
+	m.text = GameState.banner
+	m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	m.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	m.add_theme_font_size_override("font_size", 22)
+	m.add_theme_color_override("font_color", Color(0.96, 0.92, 0.82))
+	v.add_child(m)
+	v.add_child(_button("CONTINUE", layer.queue_free, true))
+
 # ---------------------------------------------------------------- credits
 
 const CREDITS_BB := """[center][font_size=34][color=#ffe08a]CREDITS[/color][/font_size][/center]
 
 [b]3D models[/b]
-• [url=https://poly.pizza/u/molochdadev]Animals by molochdadev[/url] via [url=https://poly.pizza]Poly Pizza[/url] — [b]CC-BY 3.0[/b] (sheep, goat, lion, zebra, giraffe, elephant, bear, ostrich, antelope, buffalo, rhino, tiger, the Eden serpent and more)
+• [url=https://poly.pizza/u/molochdadev]Animals by molochdadev[/url] via [url=https://poly.pizza]Poly Pizza[/url] — [b][url=https://creativecommons.org/licenses/by/3.0/]CC BY 3.0[/url][/b], converted, scaled and given game behaviour by us (sheep, goat, lion, zebra, giraffe, elephant, bear, ostrich, antelope, buffalo, rhino, tiger, the Eden serpent and more)
 • [url=https://quaternius.com]Quaternius[/url] — Animated Animals, Stylized Nature MegaKit, Medieval Village MegaKit, Book and Open Book, Universal Base Characters, crops, food and items — [b]CC0[/b]
 • [url=https://kenney.nl]Kenney[/url] — Nature Kit and Fantasy Town Kit — [b]CC0[/b]
 
 [b]Characters and animation[/b]
-• Characters and motion clips from [url=https://www.mixamo.com]Mixamo[/url] (Adobe)
+• Characters and motion clips from [url=https://www.mixamo.com]Mixamo[/url] (Adobe), used under Mixamo's terms for games and projects
+
+[b]Engine[/b]
+• Made with [url=https://godotengine.org]Godot Engine[/url] (MIT licence, © Juan Linietsky, Ariel Manzur and Godot Engine contributors)
 
 [b]Voices[/b]
-• Narration: [url=https://github.com/hexgrad/kokoro]Kokoro-82M[/url] neural text-to-speech (Apache 2.0)
+• Narration: [url=https://github.com/hexgrad/kokoro]Kokoro-82M[/url] neural text-to-speech (Apache 2.0). The voices are synthetic; no real person's voice is imitated.
 
 [b]Scripture[/b]
 • King James Version (public domain)
