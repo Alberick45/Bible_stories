@@ -13,10 +13,40 @@ const CH := "res://assets/characters/%s.fbx"
 static func ground(p: Vector3) -> Vector3:
 	return Vector3(p.x, Terrain.height(p.x, p.z), p.z)
 
+## Extra women, downloaded with tools/fetch_characters.mjs (not kept in git). Without them every woman is the one built-in woman.
+const WOMEN := ["kate", "louise", "jody", "suzie", "martha"]
+const WOMEN_PATH := "res://assets/characters_online/%s.fbx"
+static var _woman_next := 0
+
+## The next downloaded woman, or "" when none are installed.
+static func _woman_path() -> String:
+	for k in WOMEN.size():
+		var nm: String = WOMEN[(_woman_next + k) % WOMEN.size()]
+		var p: String = WOMEN_PATH % nm
+		if ResourceLoader.exists(p):
+			_woman_next = (_woman_next + k + 1) % WOMEN.size()
+			return p
+	return ""
+
+## Modern clothes recoloured as a period dress in the given colour (shoes become sandals, zips and socks vanish).
+static func period_dress(c: Color) -> Dictionary:
+	var base := c.darkened(0.2)
+	return {"shirt": base, "pants": base.darkened(0.1), "cloth": base, "suit": base, "coat": base.lightened(0.1),
+		"shoe": Color("5a4630"), "sneakers": Color("5a4630"), "heels": Color("5a4630"), "socks": null, "zipper": null}
+
 static func person(ch, model: String, pos: Vector3, size := 1.0, clothes := {}) -> Node3D:
-	var n: Node3D = Npc.spawn(ch, CH % model, ground(pos), clothes)
-	if size != 1.0:
-		n.scale = Vector3.ONE * size
+	var path: String = CH % model
+	var dress: Dictionary = clothes
+	var sz: float = size
+	if model == "eve" and clothes.has("tint"):          # a named woman: use one of the downloaded women when they are installed
+		var w: String = _woman_path()
+		if w != "":
+			path = w
+			dress = period_dress(clothes["tint"])
+			sz = size * 0.96
+	var n: Node3D = Npc.spawn(ch, path, ground(pos), dress)
+	if sz != 1.0:
+		n.scale = Vector3.ONE * sz
 	return n
 
 ## A ring of tents round a fire; returns the tents.

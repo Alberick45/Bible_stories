@@ -28,3 +28,7 @@ Audit date: 2026-12-12. This is a engineering review of what is in the repositor
 ## 3. How to keep this true
 - Any new model, sound, font or image: add a row here and to the in-game Credits **before** merging.
 - Register new models in `assets/models/index.json` and keep the pack's licence file next to it.
+
+## Extra character models (downloaded, not in git)
+
+`tools/fetch_characters.mjs` downloads five women (kate, louise, jody, suzie, martha) from the project's own Hugging Face repo (alby365/bible-game-assets) into `godot/assets/characters_online/`, which is git-ignored. The repo is tagged "openrail", but these look like Mixamo-style characters (their meshes are named Ch21, Ch07 ...), so Mixamo's terms may also apply: confirm where each came from before shipping. The game falls back to the built-in woman when they are not installed.

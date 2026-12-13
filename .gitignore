@@ -56,3 +56,6 @@ pnpm-debug.log*
 **/shannon.fbx
 
 dist-legacy/
+
+# large character models fetched by tools/fetch_characters.mjs
+godot/assets/characters_online/
