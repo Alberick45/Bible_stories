@@ -23,6 +23,7 @@ void vertex() {
 
 void fragment() {
 	float r2 = fract(rnd * 13.0);
+	bool woman = fract(rnd * 31.0) < 0.5;
 	vec3 skin = mix(vec3(0.40, 0.26, 0.17), vec3(0.66, 0.48, 0.34), fract(rnd * 7.0));
 	vec3 hair = mix(vec3(0.08, 0.06, 0.05), vec3(0.28, 0.22, 0.17), fract(rnd * 5.0) * 0.5);
 	vec3 sec = SEC[int(fract(rnd * 17.0) * 6.0)];
@@ -33,13 +34,16 @@ void fragment() {
 		c = vec3(0.06, 0.04, 0.03);
 	} else if (part > 0.6) {
 		c = vec3(0.28, 0.18, 0.1);
-	} else if (part > 0.42) {
+	} else if (part > 0.46) {
 		c = vec3(0.92, 0.9, 0.85);
+	} else if (part > 0.38) {
+		if (!woman) discard;
+		c = hair;
 	} else if (part > 0.3) {
-		if (fract(rnd * 29.0) < 0.5) discard;
+		if (woman || fract(rnd * 29.0) < 0.4) discard;
 		c = hair * 1.1;
 	} else if (part > 0.18) {
-		c = mix(hair, robe * 0.8, step(0.55, r2));
+		c = mix(hair, robe * 0.8, step(woman ? 0.3 : 0.55, r2));
 	} else if (part > 0.05) {
 		c = sec;
 	}

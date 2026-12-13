@@ -237,33 +237,55 @@ func _make_coat(ch, holder: Node3D) -> Node3D:
 		Props.box(c, Vector3(0.12, 0.8, 0.08), Vector3(-0.24 + i * 0.12, 0, 0), cols[i])
 	return c
 
+## The sale (Genesis 37:25-28): a caravan of Ishmaelite merchants comes in sight, Judah proposes selling him, twenty pieces of silver
+## change hands, and Joseph is led away behind the camels, bound.
 func _caravan(ch) -> void:
-	var start := Kit.ground(dothan + Vector3(-70, 0, 20))
-	var stop := Kit.ground(pit_pos + Vector3(8, 0, -2))
-	for i in 3:
+	var start := Kit.ground(pit_pos + Vector3(-40, 0, 22))
+	var stop := Kit.ground(pit_pos + Vector3(10, 0, 2))
+	var far := Kit.ground(dothan + Vector3(95, 0, 60))
+	var loads := [Color("c9702a"), Color("7a2f4a"), Color("b8a24a"), Color("4a6a3a")]
+	for i in 4:
 		var c: Node3D = Fauna.create("camel")
-		c.position = start + Vector3(i * 3.0, 0, 0)
+		c.position = start + Vector3(-i * 4.0, 0, i * 1.5)
 		ch.fauna_root.add_child(c)
-		c.home = stop + Vector3(i * 3.0, 0, 0)
-		c.radius = 1.5
+		c.home = stop + Vector3(-3.0 - i * 3.5, 0, i * 1.2)
+		c.radius = 1.0
 		c.discovered = true
+		Props.box(c, Vector3(1.1, 0.7, 1.4), Vector3(0, 2.1, 0), loads[i])          # spices, balm and myrrh, as the text says
+		Props.box(c, Vector3(1.2, 0.12, 1.5), Vector3(0, 1.76, 0), Color("5a4630"))
 		camels.append(c)
-	for i in 2:
-		var m := Kit.person(ch, ["nimrod", "builder"][i], start + Vector3(-3, 0, i * 2.5))
-		m.walk_to(stop + Vector3(-2.5, 0, i * 2.0), 2.8)
+	var MERCH := ["abel", "nimrod", "cain", "builder"]
+	var cols := [Color("2f4f7a"), Color("8c3b2a"), Color("b07a2a"), Color("3b5d63")]
+	for i in 4:
+		var m := Kit.person(ch, MERCH[i], start + Vector3(2.0, 0, -i * 2.0), 1.0, {"shirt": cols[i], "shorts": Color("5a4630")})
+		m.walk_to(stop + Vector3(-1.5, 0, -2.0 + i * 1.8), 3.2)
 		merchants.append(m)
-	Props.bubble(merchants[0], "Twenty pieces of silver", 4.0)
-	# Joseph is lifted out and led away with the caravan
+	# the brothers go out to meet them
+	for i in brothers.size():
+		var br: Node3D = brothers[i]
+		br.walk_to(Kit.ground(stop + Vector3(-5.0 + (i % 5) * 1.3, 0, 3.5 + (i / 5) * 1.6)), 2.4)
 	var tw: Tween = ch.create_tween()
-	tw.tween_interval(3.5)
-	tw.tween_property(ch.player, "global_position", Kit.ground(stop + Vector3(-3, 0, 0)) + Vector3(0, 0.4, 0), 2.0)
-	tw.tween_interval(1.0)
+	tw.tween_interval(6.0)
+	tw.tween_callback(func(): Props.bubble(brothers[3], "Come, and let us sell him to the Ishmeelites", 4.5))
+	tw.tween_interval(4.0)
+	tw.tween_callback(func(): Props.bubble(merchants[0], "Twenty pieces of silver", 4.0))
+	tw.tween_interval(2.0)
+	tw.tween_callback(_coins.bind(ch, stop + Vector3(-3.0, 0, 2.0)))
+	tw.tween_callback(func(): Sfx.play_chime(ch))
+	tw.tween_interval(3.0)
+	# Joseph is lifted out of the pit and led away behind the camels
+	tw.tween_property(ch.player, "global_position", Kit.ground(stop + Vector3(-2.5, 0, -0.5)) + Vector3(0, 0.4, 0), 2.0)
+	tw.tween_interval(1.5)
 	for m in merchants:
-		tw.tween_callback(m.walk_to.bind(Kit.ground(dothan + Vector3(90, 0, 60)), 2.6))
+		tw.tween_callback(m.walk_to.bind(far, 2.4))
 	for c in camels:
-		tw.tween_callback(func(): c.home = Kit.ground(dothan + Vector3(90, 0, 60)))
-	tw.tween_property(ch.player, "global_position", Kit.ground(dothan + Vector3(90, 0, 60)) + Vector3(0, 0.4, 0), 22.0)
-	Sfx.play_chime(ch)
+		tw.tween_callback(func(): c.home = far)
+	tw.tween_property(ch.player, "global_position", far + Vector3(-3.0, 0.4, 0), 36.0)
+
+func _coins(ch, at: Vector3) -> void:
+	for i in 6:
+		var coin := Props.box(ch, Vector3(0.22, 0.04, 0.22), Kit.ground(at) + Vector3((i % 3) * 0.26, 0.08 + (i / 3) * 0.05, 0.0), Color("e0b43a"))
+		coin.material_override = Props.mat(Color("e0b43a"), 0.3, 0.15)
 
 func _bloody_coat(ch) -> void:
 	var p := Kit.ground(pit_pos + Vector3(-6, 0, -2))

@@ -179,7 +179,7 @@ func _outside(ch) -> void:
 	ch.player.yaw = Kit.yaw_to(p, ridge_pt)
 	ch.player.pitch = 0.3
 	for k in 3:        # his wife and his two daughters
-		var f := Kit.person(ch, "eve", p + Vector3(-2.0 + k * 2.0, 0, 3.0), 0.97)
+		var f := Kit.person(ch, "eve", p + Vector3(-2.0 + k * 2.0, 0, 3.0), 0.97, {"tint": [Color("c9d8ff"), Color("ffd0d0"), Color("e0d0ff")][k]})
 		family.append(f)
 		if k == 0:
 			wife = f

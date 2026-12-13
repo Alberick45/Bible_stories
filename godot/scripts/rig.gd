@@ -31,6 +31,8 @@ static func fit(model: Node3D, height := 1.8) -> void:
 ## Re-colour clothing so a modern model reads as a period one. `rules` maps a lowercase mesh-name fragment ("shirt", "shorts",
 ## "sneakers") to a Color (flat cloth) or null (hide that mesh).
 static func dress(model: Node3D, rules: Dictionary) -> void:
+	if rules.has("tint"):
+		tint(model, rules["tint"])
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var n := String(mi.name).to_lower()
 		for key in rules:
@@ -42,6 +44,18 @@ static func dress(model: Node3D, rules: Dictionary) -> void:
 					m.albedo_color = rules[key]
 					m.roughness = 1.0
 					(mi as MeshInstance3D).material_override = m
+
+## Colour a one-piece character (a woman's dress, a robe) without losing its texture: the tint multiplies the painted colours,
+## so the same model can be a queen in white and gold or a maid in blue.
+static func tint(model: Node3D, c: Color) -> void:
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		for sf in m.mesh.get_surface_count():
+			var base: Material = m.get_active_material(sf)
+			if base is StandardMaterial3D:
+				var d := (base as StandardMaterial3D).duplicate() as StandardMaterial3D
+				d.albedo_color = c
+				m.set_surface_override_material(sf, d)
 
 static func animator(model: Node3D, names: Array) -> AnimationPlayer:
 	var anim := AnimationPlayer.new()

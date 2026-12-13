@@ -50,7 +50,7 @@ func build(ch) -> void:
 		Props.box(c, Vector3(0.45, 0.28, 0.38), Vector3(0, 2.1, 0.1), Color("9b3b2a").darkened(0.1 * (i % 3)))
 	abraham = Kit.person(ch, "elder", Vector3(3.5, 0, 1.5))
 	abraham.target = ch.player
-	rebekah = Kit.person(ch, "eve", Kit.ground(town + Vector3(-8, 0, -10)))
+	rebekah = Kit.person(ch, "eve", Kit.ground(town + Vector3(-8, 0, -10)), 1.0, {"tint": Color("cfe8c0")})
 	# she is already at the well, drawing water for the evening, when the servant arrives
 	rebekah.position = Kit.ground(well_pos + Vector3(3.0, 0, 2.5))
 	var pitcher := MeshInstance3D.new()

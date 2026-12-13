@@ -10,6 +10,7 @@ const Rig := preload("res://scripts/rig.gd")
 const MODELS := ["cain", "eve", "nimrod", "isaac", "abel"]
 const POSES := [["idle", 0.0], ["walk", 0.35]]
 const REAL_SHARE := 0.5
+const ADULTS := ["eve", "cain", "eve", "nimrod", "eve", "abel"]      # half of the real people are women (there is one woman model)
 const REAL_RANGE := 120.0
 const PALETTE := [Color("8c3b2a"), Color("2f4f7a"), Color("b07a2a"), Color("5e6b34"), Color("6b4a2e"), Color("3b5d63"), Color("a8552b"), Color("7a2f4a"), Color("c8b88a"), Color("8a8a80"), Color("9a6a3a"), Color("4a4a5e")]
 
@@ -71,7 +72,7 @@ static func _build_mesh() -> ArrayMesh:
 	var cols := PackedColorArray()
 	var idx := PackedInt32Array()
 	# An adult 1.75 m tall in the artist's canon: 7.5 heads, shoulders about two head-widths, elbows at the navel, wrists at the crotch line.
-	# Part codes (vertex alpha): 0 tunic, 0.1 mantle and sash, 0.25 hair, 0.35 beard, 0.5 eye white, 0.7 sandal leather, 0.85 eye, brow and mouth, 1 skin.
+	# Part codes (vertex alpha): 0 tunic, 0.1 mantle and sash, 0.25 hair, 0.35 beard (men), 0.42 long hair (women), 0.5 eye white, 0.7 sandal leather, 0.85 eye, brow and mouth, 1 skin.
 	var parts: Array = []
 	parts.append([_cyl(0.19, 0.27, 1.2, 9), Transform3D(Basis.IDENTITY, Vector3(0, 0.78, 0)), 0.0])                  # tunic
 	parts.append([_ball(0.2), Transform3D(Basis.from_scale(Vector3(1.2, 0.55, 0.72)), Vector3(0, 1.375, 0)), 0.1])    # mantle over the shoulders
@@ -80,6 +81,7 @@ static func _build_mesh() -> ArrayMesh:
 	parts.append([_ball(0.095), Transform3D(Basis.from_scale(Vector3(0.95, 1.25, 1.05)), Vector3(0, 1.62, 0.005)), 1.0])  # head
 	parts.append([_ball(0.104), Transform3D(Basis.IDENTITY, Vector3(0, 1.655, -0.022)), 0.25])                         # hair or headcloth
 	parts.append([_ball(0.06), Transform3D(Basis.from_scale(Vector3(0.95, 0.9, 0.8)), Vector3(0, 1.53, 0.035)), 0.35])  # beard (some figures only)
+	parts.append([_ball(0.1), Transform3D(Basis.from_scale(Vector3(1.0, 1.55, 0.7)), Vector3(0, 1.52, -0.06)), 0.42])      # long hair (women only)
 	parts.append([_ball(0.017), Transform3D(Basis.from_scale(Vector3(0.8, 1.5, 1.4)), Vector3(0, 1.607, 0.104)), 1.0])  # nose
 	parts.append([_ball(0.011), Transform3D(Basis.from_scale(Vector3(1.0, 1.4, 1.0)), Vector3(0, 1.632, 0.098)), 1.0])  # nose bridge
 	parts.append([_box(Vector3(0.042, 0.007, 0.012)), Transform3D(Basis.IDENTITY, Vector3(0, 1.568, 0.094)), 0.85])   # mouth
@@ -199,7 +201,7 @@ func _add_models() -> void:
 	var cones := PackedInt32Array()
 	for i in count:
 		if rng.randf() < REAL_SHARE:
-			var want: String = "isaac" if _size[i] < 1.0 else String(MODELS[rng.randi() % MODELS.size()])
+			var want: String = "isaac" if _size[i] < 1.0 else String(ADULTS[rng.randi() % ADULTS.size()])
 			var opts: Array = []
 			for k in _baked.size():
 				if _baked_model[k] == want:

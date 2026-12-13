@@ -39,7 +39,7 @@ func build(ch) -> void:
 		ch.fauna_root.add_child(a)
 		a.home = p
 		a.radius = 6.0
-	sarah = Kit.person(ch, "eve", camp + Vector3(3, 0, 4))
+	sarah = Kit.person(ch, "eve", camp + Vector3(3, 0, 4), 1.0, {"tint": Color("bcd0ff")})
 	sarah.target = ch.player
 	abraham = Kit.person(ch, "elder", camp + Vector3(-4, 0, 3))
 	fountain = Props.flat(_taken, -95.0, 75.0, 40.0, 20.0)

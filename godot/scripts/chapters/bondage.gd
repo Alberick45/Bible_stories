@@ -54,7 +54,7 @@ func build(ch) -> void:
 	well = Kit.stone_well(ch, midian, false)
 	for i in 7:
 		var a := i * TAU / 7.0
-		var d := Kit.person(ch, "eve", midian + Vector3(cos(a) * 9.0, 0, sin(a) * 9.0), 1.0, {"shirt": Color("9a5a3a").lerp(Color("5a7a9a"), float(i) / 7.0)})
+		var d := Kit.person(ch, "eve", midian + Vector3(cos(a) * 9.0, 0, sin(a) * 9.0), 1.0, {"tint": Color("d9a58a").lerp(Color("9ab4d9"), float(i) / 7.0)})
 		d.visible = false
 		daughters.append(d)
 	for i in 5:
@@ -64,10 +64,10 @@ func build(ch) -> void:
 		s.home = s.position
 		s.radius = 5.0
 	# Pharaoh's daughter and her maidens wait out of sight until the ark is found
-	princess = Kit.person(ch, "eve", pr_spawn, 1.0, {"shirt": Color("f2ead4"), "shorts": Color("d9aa3a")})
+	princess = Kit.person(ch, "eve", pr_spawn, 1.0, {"tint": Color("ffe9a6")})
 	princess.visible = false
 	for i in 3:
-		var m := Kit.person(ch, "eve", pr_spawn + Vector3(i * 1.6, 0, 2.0), 1.0, {"shirt": Color("e6d8b8"), "shorts": Color("c9a96a")})
+		var m := Kit.person(ch, "eve", pr_spawn + Vector3(i * 1.6, 0, 2.0), 1.0, {"tint": [Color("cfe0ff"), Color("e8d0f0"), Color("d4efc8")][i]})
 		m.visible = false
 		maidens.append(m)
 	ch.player.global_position = Kit.ground(stand) + Vector3(0, 0.4, 0)

@@ -52,7 +52,7 @@ func build(ch) -> void:
 	home = Props.flat(_taken, -80.0, 50.0, 35.0, 30.0)
 	Kit.camp(ch, home, 3, 9.0, [Color("7d6a52"), Color("6f5c46")], 1.0)
 	# Rachel is already tending her father's sheep close to the well when Jacob arrives
-	rachel = Kit.person(ch, "eve", Kit.ground(well_pos + Vector3(9.0, 0, -7.0)))
+	rachel = Kit.person(ch, "eve", Kit.ground(well_pos + Vector3(9.0, 0, -7.0)), 1.0, {"tint": Color("ffc9c9")})
 	for i in 5:
 		var rs: Node3D = Fauna.create("sheep")
 		var rp := Kit.ground(well_pos + Vector3(10 + i * 1.6, 0, -9 + (i % 2) * 2.0))
@@ -63,7 +63,7 @@ func build(ch) -> void:
 		rs.discovered = true
 	laban = Kit.person(ch, "nimrod", town + Vector3(-4, 0, -6))
 	laban.visible = false
-	leah = Kit.person(ch, "eve", feast_pos + Vector3(2, 0, 3))
+	leah = Kit.person(ch, "eve", feast_pos + Vector3(2, 0, 3), 1.0, {"tint": Color("d9c6ff")})
 	leah.visible = false
 	ch.goal_override = {"pos": well_pos + Vector3(0, 0, -3.5), "kind": "none"}
 	villages = [{"pos": town, "col": Color("c9985a"), "kind": "place", "label": "Haran"}]

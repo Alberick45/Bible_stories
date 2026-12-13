@@ -52,7 +52,7 @@ func build(ch) -> void:
 	var big := Props.tent(ch, tent_pos, PI / 2.0, Color("9a8460"))
 	big.scale = Vector3.ONE * 1.5
 	isaac = Kit.person(ch, "isaac", tent_pos + Vector3(4.5, 0, 0))
-	rebekah = Kit.person(ch, "eve", camp + Vector3(3, 0, 6))
+	rebekah = Kit.person(ch, "eve", camp + Vector3(3, 0, 6), 1.0, {"tint": Color("cfe8c0")})
 	field = Kit.ground(Vector3(75, 0, -50))
 	esau = Kit.person(ch, "nimrod", field)
 	var rng := RandomNumberGenerator.new()

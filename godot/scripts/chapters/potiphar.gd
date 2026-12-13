@@ -49,7 +49,7 @@ func build(ch) -> void:
 	gate = Kit.ground(estate + Vector3(0, 0, 26.0))
 	potiphar = Kit.person(ch, "builder", estate + Vector3(0, 0, -5), 1.0, RICH)
 	potiphar.target = ch.player
-	wife = Kit.person(ch, "eve", estate + Vector3(-7, 0, -6), 1.0, {"shirt": Color("a8402e"), "shorts": Color("a8402e")})
+	wife = Kit.person(ch, "eve", estate + Vector3(-7, 0, -6), 1.0, {"tint": Color("ff8f7a")})
 	wife.visible = false
 	for i in 3:
 		var s := Kit.person(ch, ["abel", "isaac", "cain"][i], estate + Vector3(-6 + i * 6.0, 0, 2.0), 1.0, LINEN)

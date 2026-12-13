@@ -67,7 +67,7 @@ func build(ch) -> void:
 		p.target = ch.player
 		p.follow = true
 		p.follow_dist = 3.0 + (i % 5) * 1.5
-	miriam = Kit.person(ch, "eve", far + Vector3(6.0, 0, 4.0), 1.0, {"shirt": Color("e8d8a8"), "shorts": Color("c9a96a")})
+	miriam = Kit.person(ch, "eve", far + Vector3(6.0, 0, 4.0), 1.0, {"tint": Color("ffe3a0")})
 	miriam.visible = false
 	ch.player.global_position = shore + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(shore, far)

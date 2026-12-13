@@ -200,7 +200,7 @@ func _build_homeland(ch) -> void:
 		c.discovered = true
 		Props.box(c, Vector3(0.5, 0.3, 0.4), Vector3(0, 2.1, 0.1), Color("9b3b2a").darkened(0.1 * (i % 3)))
 		_caravan.append(c)
-	var wife := Kit.person(ch, "eve", homeland + Vector3(2, 0, -6))
+	var wife := Kit.person(ch, "eve", homeland + Vector3(2, 0, -6), 1.0, {"tint": Color("bcd0ff")})
 	wife.target = ch.player
 	_caravan.append(wife)
 	lot.global_position = Kit.ground(homeland + Vector3(-3, 0, 3))
