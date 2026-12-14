@@ -52,7 +52,8 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:30px 18px 50px;
 <body>
 <header>
   <h1>THE BIBLE GAME</h1>
-  <p>Walk through the Bible in 3D, one story at a time. Genesis is playable now. The rest is coming soon.</p>
+  <p>Walk through the Bible in 3D, one story at a time. Genesis and Exodus are playable now.</p>
+  <p><a class="btn" href="#download">Download the game</a></p>
 </header>
 <nav>
   <a href="#download">Download</a><a href="#chapters">Chapters</a><a href="#suggest">Suggest a story</a><a href="#soon">Coming soon</a><a href="#credits">Credits &amp; licences</a>
@@ -65,7 +66,12 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:30px 18px 50px;
   <section id="download">
     <h2>Download the game</h2>
     <p class="sub">The game is a desktop download so it runs smoothly in 3D.</p>
-    <div class="card" id="dl"></div>
+    <!-- Static fallback (also shown when the page is opened from disk, where fetch() is blocked). boot() replaces it from data/downloads.json. -->
+    <div class="card" id="dl">
+      <p><b>Windows</b> · 676 MB (zip)</p>
+      <p class="note">Windows 10 or 11, 64-bit, with a graphics card that supports Vulkan. Unzip the folder and keep both files together, then run BibleGame.exe. If Windows shows a blue SmartScreen warning, click More info, then Run anyway. Google Drive may say it cannot scan a large file for viruses: choose Download anyway.</p>
+      <a class="btn" href="https://drive.google.com/file/d/1KItkivSLrsXvX-VRZyPEu-9z4c1SL1be/view?usp=sharing">Download for Windows</a>
+    </div>
   </section>
 
   <section id="chapters">
@@ -121,7 +127,13 @@ let DATA;
 document.getElementById('lic').href = REPO + '/blob/main/THIRD_PARTY_NOTICES.md';
 
 async function boot() {
-  const [d, dl] = await Promise.all([fetch('data/chapters.json').then(r => r.json()), fetch('data/downloads.json').then(r => r.json())]);
+  let d, dl;
+  try {
+    [d, dl] = await Promise.all([fetch('data/chapters.json').then(r => r.json()), fetch('data/downloads.json').then(r => r.json())]);
+  } catch (e) {
+    document.getElementById('list').innerHTML = '<p class="note">The chapter list could not load. If you opened this file directly from disk, view the published site instead.</p>';
+    return;   // the static download card above stays visible
+  }
   DATA = d;
   const playable = d.chapters.filter(c => c.status === 'playable').length;
   const goals = d.chapters.reduce((n, c) => n + c.beats.filter(b => b.type === 'goal').length, 0);
