@@ -1,6 +1,10 @@
 {
   "_note": "Edit this file when a build is published. Leave windows.url empty to show 'coming soon' on the site.",
-  "version": "",
-  "windows": { "url": "", "size": "", "notes": "" },
+  "version": "2026-12-14",
+  "windows": {
+    "url": "https://drive.google.com/file/d/1KItkivSLrsXvX-VRZyPEu-9z4c1SL1be/view?usp=sharing",
+    "size": "676 MB (zip)",
+    "notes": "Windows 10 or 11, 64-bit, with a graphics card that supports Vulkan. Unzip the folder and keep both files together, then run BibleGame.exe. If Windows shows a blue SmartScreen warning, click More info, then Run anyway. Google Drive may say it cannot scan a large file for viruses: choose Download anyway."
+  },
   "releasesPage": "https://github.com/Alberick45/Bible_stories/releases"
 }
