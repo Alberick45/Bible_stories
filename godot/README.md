@@ -118,3 +118,13 @@ Real models (all CC0: Kenney Nature Kit and Fantasy Town Kit, Quaternius Stylize
 (Models.spawn(parent, "tree_oak", pos, height)) and re-tones the kits' pastel palettes. Trees (oak, cedar, cypress, acacia, willow, palm),
 tents, campfire stones, houses, the cow/deer/horse/fox/wolf and the intro Bible use them; anything missing falls back to the old
 hand-built version. The opening, menu, cursors and touch joystick are in scripts/intro.gd, main_menu.gd, cursors.gd, 	ouch_controls.gd.
+
+## Terrain3D (optional, experimental)
+`scripts/terrain3d_bridge.gd` can draw the ground with the Terrain3D addon instead of the built-in mesh. Heights are baked from `Terrain.height()`,
+so nothing placed on the ground moves, and the existing collider is kept. Off by default; enable with `game/use_terrain3d=true` under `[game]` in `project.godot`.
+Known issue (2026-12-14): on the Intel UHD GPU used for development Terrain3D crashes Godot 4.8 in Forward+ (its own demo scenes too), but works in Compatibility.
+Not usable for the web build.
+
+## Sharing a build with friends
+Windows: install export templates once (editor: Project > Export > Manage Export Templates), then run `powershell -File tools/export_windows.ps1`.
+It writes `build/BibleGame-windows.zip` (preset in `export_presets.cfg`).

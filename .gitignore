@@ -59,3 +59,6 @@ dist-legacy/
 
 # large character models fetched by tools/fetch_characters.mjs
 godot/assets/characters_online/
+
+# Windows builds from tools/export_windows.ps1
+build/

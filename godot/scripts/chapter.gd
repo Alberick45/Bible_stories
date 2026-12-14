@@ -4,6 +4,7 @@ extends Node3D
 ## Per-chapter behaviour lives in scripts/chapters/<id>.gd (instance with build(ch) / on_beat(ch, i, beat)).
 
 const Terrain := preload("res://scripts/terrain.gd")
+const TERRAIN3D := preload("res://scripts/terrain3d_bridge.gd")
 const Fauna := preload("res://scripts/fauna.gd")
 const Sfx := preload("res://scripts/sfx.gd")
 const HUD := preload("res://scripts/hud.gd")
@@ -644,6 +645,9 @@ func _build_terrain() -> void:
 	cs.shape = (t["mesh"] as ArrayMesh).create_trimesh_shape()
 	body.add_child(cs)
 	add_child(body)
+	# Optional Terrain3D look (project setting game/use_terrain3d): same heights, the collider above stays.
+	if TERRAIN3D.build(self, Color(theme["ga"]), Color(theme["gb"]), Color(theme["dirt"])) != null:
+		mi.visible = false
 
 func _build_water() -> void:
 	water = MeshInstance3D.new()
