@@ -25,6 +25,14 @@ func _initialize() -> void:
 		while ch.beat_index < ch.beats.size() and steps < 400 and not ch._ending:
 			var b: Variant = ch.beats[ch.beat_index] if ch.beat_index >= 0 else null
 			if b != null and b["type"] == "interactive":
+				if ch.ask_names and not ch.quest_animals.is_empty():   # type one name through the box, as a player would
+					var first: Node3D = ch._naming if ch._naming != null else ch.quest_animals[0]   # one may already have wandered up
+					if ch._naming == null:
+						ch._meet(first)
+					ch.hud._name_edit.text = "  Testbeast "
+					ch.hud._submit_name()
+					if first.display_name != "Testbeast":
+						failed.append(id + " (typed name not used)")
 				for a in ch.quest_animals.duplicate():
 					ch._discover(a)
 				for m in ch.goal_markers.duplicate():

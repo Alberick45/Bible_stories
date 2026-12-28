@@ -178,6 +178,9 @@ var _marks_done := {}
 var _skipping := false
 var goal_text := ""
 var quest_animals: Array = []
+var ask_names := false          # a "name the animals" quest: the player types each name
+var _naming: Node3D             # the creature the name box is open for
+var _later: Array = []          # creatures the player put off; asked again only after walking away
 var _ending := false
 
 func _ready() -> void:
@@ -228,6 +231,8 @@ func _ready() -> void:
 	hud.advance_requested.connect(_next_beat)
 	hud.skip_requested.connect(_skip_intro)
 	hud.action_requested.connect(player.do_action)
+	hud.name_entered.connect(_on_name_entered)
+	hud.name_cancelled.connect(_on_name_cancelled)
 	hud.zoom_requested.connect(func(d): player.set_zoom(player.cam_distance + d * 0.9))
 	hud.zoom_reset.connect(func(): player.set_zoom(6.5))
 	hud.speed_changed.connect(_on_speed)
@@ -538,8 +543,10 @@ func _process(delta: float) -> void:
 				continue
 			var d: Vector3 = a.global_position - player.global_position
 			d.y = 0
-			if d.length() < 4.0:
-				_discover(a)
+			if d.length() >= 6.0:
+				_later.erase(a)
+			elif d.length() < 4.0 and not _later.has(a):
+				_meet(a)
 
 # ------------------------------------------------------------------ atmosphere
 
@@ -874,6 +881,7 @@ func _start_goal(b: Dictionary) -> void:
 		need = maxi(need, int(rm.get_string(1)))
 	if multi:
 		goal_needed = need
+		ask_names = RegEx.create_from_string("(?i)\\bname\\b").search(goal_text) != null
 		_start_animal_quest(goal_needed)
 	else:
 		var kind: String = b["target"]
@@ -947,9 +955,38 @@ func _attach_beacon(a: Node3D) -> void:
 	tw.tween_property(gem, "position:y", gem.position.y + 0.25, 0.9).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(gem, "position:y", gem.position.y, 0.9).set_trans(Tween.TRANS_SINE)
 
-func _discover(a: Node3D) -> void:
+## The player has reached or clicked a creature: ask what to call it, or (other quests) just record it.
+func _meet(a: Node3D) -> void:
+	if not ask_names:
+		_discover(a)
+		return
+	if _naming != null or a.discovered or not player.movement_enabled:
+		return
+	_naming = a
+	player.movement_enabled = false
+	hud.ask_name()
+
+func _on_name_entered(given: String) -> void:
+	var a := _naming
+	_close_naming()
+	if is_instance_valid(a):
+		_discover(a, given)
+
+func _on_name_cancelled() -> void:
+	if is_instance_valid(_naming):
+		_later.append(_naming)
+	_close_naming()
+
+func _close_naming() -> void:
+	_naming = null
+	player.movement_enabled = true
+
+## Record a creature. `given` is the name the player typed; without one it keeps its ordinary name.
+func _discover(a: Node3D, given: String = "") -> void:
 	if a.discovered or goal_found >= goal_needed:
 		return
+	if given != "":
+		a.display_name = given
 	a.discovered = true
 	if a.beacon:
 		a.beacon.queue_free()
@@ -981,7 +1018,7 @@ func _discover(a: Node3D) -> void:
 		_after_goal(2.2)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if quest_animals.is_empty() or not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+	if _naming != null or quest_animals.is_empty() or not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
 	var cam: Camera3D = player.cam
 	var best: Node3D = null
@@ -999,7 +1036,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			best = a
 			best_d = d
 	if best:
-		_discover(best)
+		_later.erase(best)
+		_meet(best)
 
 # ---- marker goals
 

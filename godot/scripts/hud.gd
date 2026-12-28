@@ -6,6 +6,8 @@ signal advance_requested
 signal skip_requested
 signal action_requested(name: String)
 signal zoom_requested(delta: float)
+signal name_entered(given: String)
+signal name_cancelled
 signal zoom_reset
 signal speed_changed(mult: float)
 signal weather_pressed
@@ -755,6 +757,65 @@ func hide_goal() -> void:
 	_goal.visible = false
 	_actions.visible = false
 	_hint.visible = false
+
+# ---- naming a creature
+
+var _name_box: PanelContainer
+var _name_edit: LineEdit
+
+## Open the box where the player types a creature's name. Answers with name_entered or name_cancelled.
+func ask_name() -> void:
+	if _name_box == null:
+		_build_name_box()
+	_name_edit.text = ""
+	_name_box.visible = true
+	_name_edit.grab_focus()
+
+func _build_name_box() -> void:
+	_name_box = PanelContainer.new()
+	_name_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_name_box.offset_left = -230
+	_name_box.offset_right = 230
+	_name_box.offset_top = 130  # high up: a phone's keyboard covers the bottom half
+	_name_box.add_theme_stylebox_override("panel", _style(Color(0.05, 0.045, 0.08, 0.92), Color(0.85, 0.7, 0.35, 0.65), 10, 18))
+	_goal.get_parent().add_child(_name_box)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	_name_box.add_child(v)
+	var q := Label.new()
+	q.text = "What will you call this creature?"
+	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	q.add_theme_font_size_override("font_size", 22)
+	v.add_child(q)
+	_name_edit = LineEdit.new()
+	_name_edit.max_length = 24
+	_name_edit.placeholder_text = "Type a name..."
+	_name_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name_edit.add_theme_font_size_override("font_size", 24)
+	_name_edit.text_submitted.connect(func(_t: String) -> void: _submit_name())
+	_name_edit.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventKey and (ev as InputEventKey).pressed and (ev as InputEventKey).keycode == KEY_ESCAPE:
+			_name_edit.accept_event()
+			_cancel_name())
+	v.add_child(_name_edit)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 8)
+	v.add_child(row)
+	row.add_child(_btn("Later  [Esc]", _cancel_name, 130))
+	row.add_child(_btn("Name it  [Enter]", _submit_name, 160))
+
+func _submit_name() -> void:
+	var given := _name_edit.text.strip_edges()
+	if given == "":
+		_name_edit.grab_focus()
+		return
+	_name_box.visible = false
+	name_entered.emit(given)
+
+func _cancel_name() -> void:
+	_name_box.visible = false
+	name_cancelled.emit()
 
 func _on_next() -> void:
 	if _card_active:
