@@ -2,6 +2,8 @@ extends Control
 ## The title screen: a dusk landscape with drifting embers, a gold title, big game-style buttons, and a chapter picker of cards.
 
 const UiSfx := preload("res://scripts/ui_sfx.gd")
+const Quiz := preload("res://scripts/quiz.gd")
+const Scores := preload("res://scripts/scores.gd")
 const GOLD := Color(0.96, 0.78, 0.36)
 const INK := Color(0.07, 0.05, 0.09)
 
@@ -9,6 +11,8 @@ var _bg: Control
 var _main: Control
 var _picker: Control
 var _credits: Control
+var _trivia: Control
+var _trivia_box: VBoxContainer
 var _grid: GridContainer
 var _scroll: ScrollContainer
 var _t := 0.0
@@ -48,6 +52,7 @@ func _ready() -> void:
 	_build_main()
 	_build_picker()
 	_build_credits()
+	_build_trivia()
 	resized.connect(_on_resized)
 	_on_resized()
 	_resume_id = _find_resume()
@@ -199,10 +204,10 @@ func _build_main() -> void:
 	_main = center
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(440, 0)
-	box.add_theme_constant_override("separation", 12)
+	box.add_theme_constant_override("separation", 7)
 	center.add_child(box)
 	var cross := Control.new()
-	cross.custom_minimum_size = Vector2(0, 86)
+	cross.custom_minimum_size = Vector2(0, 80)
 	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cross.draw.connect(func():
 		var c := Vector2(cross.size.x * 0.5, 44.0)
@@ -224,7 +229,7 @@ func _build_main() -> void:
 	title.add_theme_constant_override("shadow_offset_y", 5)
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "WALK THROUGH THE BOOK OF GENESIS"
+	sub.text = "WALK THROUGH GENESIS AND EXODUS"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 16)
 	sub.add_theme_color_override("font_color", Color(0.95, 0.85, 0.7, 0.85))
@@ -232,11 +237,12 @@ func _build_main() -> void:
 	sub.add_theme_constant_override("shadow_offset_y", 2)
 	box.add_child(sub)
 	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 22)
+	gap.custom_minimum_size = Vector2(0, 2)
 	box.add_child(gap)
 	_resume_btn = _button("BEGIN THE JOURNEY", _on_resume, true)
 	box.add_child(_resume_btn)
 	box.add_child(_button("CHAPTERS", _open_picker))
+	box.add_child(_button("BIBLE TRIVIA", _open_trivia))
 	_voice_btn = _button("", _toggle_voice)
 	box.add_child(_voice_btn)
 	_refresh_voice()
@@ -452,9 +458,101 @@ func _close_picker() -> void:
 	_main.visible = true
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE and (_picker.visible or _credits.visible):
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE and (_picker.visible or _credits.visible or _trivia.visible):
 		_close_picker()
 		_close_credits()
+		_close_trivia()
+
+# ---------------------------------------------------------------- bible trivia
+
+func _build_trivia() -> void:
+	_trivia = Control.new()
+	_trivia.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_trivia.visible = false
+	add_child(_trivia)
+	var shade := ColorRect.new()
+	shade.color = Color(0.03, 0.02, 0.06, 0.9)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_trivia.add_child(shade)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 36)
+	_trivia.add_child(margin)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 12)
+	margin.add_child(col)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	col.add_child(head)
+	for spec in [["←  BACK", _close_trivia], ["CHAPTER QUIZZES", _show_quiz_list], ["LEADERBOARD", _show_leaderboard]]:
+		var b := _button(String(spec[0]), spec[1])
+		b.custom_minimum_size = Vector2(210, 50)
+		head.add_child(b)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(scroll)
+	_trivia_box = VBoxContainer.new()
+	_trivia_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_trivia_box.add_theme_constant_override("separation", 8)
+	scroll.add_child(_trivia_box)
+
+func _open_trivia() -> void:
+	_trivia.visible = true
+	_main.visible = false
+	_show_quiz_list()
+
+func _close_trivia() -> void:
+	_trivia.visible = false
+	_main.visible = not (_picker.visible or _credits.visible)
+
+func _clear_trivia() -> void:
+	for c in _trivia_box.get_children():
+		_trivia_box.remove_child(c)
+		c.queue_free()
+
+func _trivia_line(text: String, size: int) -> void:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
+	_trivia_box.add_child(l)
+
+func _show_quiz_list() -> void:
+	_clear_trivia()
+	for id in GameState.released:
+		var total := Quiz.questions_for(id).size()
+		if total == 0:
+			continue
+		var best := Scores.best(id)
+		_trivia_box.add_child(_button("%s      %s" % [GameState.title_of(id), "best %d / %d" % [best, total] if best >= 0 else "not played"], _start_quiz.bind(String(id))))
+
+func _start_quiz(id: String) -> void:
+	var q: CanvasLayer = Quiz.open(self, id)
+	if q != null:
+		await q.closed
+		_show_quiz_list()
+
+func _show_leaderboard() -> void:
+	_clear_trivia()
+	_trivia_line("Best players on this computer", 28)
+	var rows := Scores.table()
+	if rows.is_empty():
+		_trivia_line("No scores yet. Finish a quiz to appear here.", 18)
+	for i in mini(rows.size(), 20):
+		var r: Dictionary = rows[i]
+		_trivia_line("%d.   %s   -   %d points   (%d %s)" % [i + 1, r["name"], r["total"], r["chapters"], "chapter" if r["chapters"] == 1 else "chapters"], 22)
+	var who := LineEdit.new()
+	who.max_length = 16
+	who.text = Scores.player_name()
+	who.placeholder_text = "Who is playing? Type a name and press Enter"
+	who.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	who.text_submitted.connect(func(t: String) -> void:
+		Scores.set_player_name(t)
+		_show_leaderboard())
+	_trivia_box.add_child(who)
 
 ## Shown once after the last playable chapter: the rest of the story is coming soon.
 func _show_banner() -> void:

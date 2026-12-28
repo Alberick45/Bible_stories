@@ -1,0 +1,213 @@
+{
+"_format": "chapter id -> list of [question, right answer, wrong, wrong, wrong, KJV reference]. Answers are shuffled when shown.",
+"creation": [
+ ["What did God create on the first day?", "Light", "The sun and moon", "The animals", "Dry land", "Genesis 1:3-5"],
+ ["What did God call the firmament?", "Heaven", "Earth", "Seas", "Eden", "Genesis 1:8"],
+ ["On which day were the sun, moon and stars made?", "The fourth", "The first", "The second", "The sixth", "Genesis 1:14-19"],
+ ["In whose image was man made?", "God's", "The angels'", "The beasts'", "No one's", "Genesis 1:27"],
+ ["What did God do on the seventh day?", "Rested", "Made the fish", "Made the woman", "Sent rain", "Genesis 2:2"]
+],
+"eden": [
+ ["From what did God form the man?", "The dust of the ground", "Water", "Stone", "A rib", "Genesis 2:7"],
+ ["Who gave names to the living creatures?", "Adam", "Eve", "Noah", "The serpent", "Genesis 2:19-20"],
+ ["What was the woman made from?", "One of Adam's ribs", "Clay", "A tree", "The dust of Eden", "Genesis 2:21-22"],
+ ["Which tree were they told not to eat from?", "The tree of the knowledge of good and evil", "The fig tree", "The olive tree", "The cedar", "Genesis 2:17"],
+ ["What did they sew together to cover themselves?", "Fig leaves", "Palm branches", "Linen", "Wool", "Genesis 3:7"]
+],
+"cainabel": [
+ ["What was Abel's work?", "Keeper of sheep", "Tiller of the ground", "Builder", "Hunter", "Genesis 4:2"],
+ ["What did Cain bring as an offering?", "Fruit of the ground", "A lamb", "Gold", "A ram", "Genesis 4:3"],
+ ["Whose offering did the Lord respect?", "Abel's", "Cain's", "Both", "Neither", "Genesis 4:4-5"],
+ ["What did Cain answer when asked where Abel was?", "Am I my brother's keeper?", "He is in the field", "He is asleep", "He went to Eden", "Genesis 4:9"],
+ ["In which land did Cain dwell afterwards?", "Nod", "Ur", "Goshen", "Canaan", "Genesis 4:16"]
+],
+"noah": [
+ ["Of what wood was the ark made?", "Gopher wood", "Cedar", "Shittim wood", "Oak", "Genesis 6:14"],
+ ["How long did it rain upon the earth?", "Forty days and forty nights", "Seven days", "A hundred days", "Twelve days", "Genesis 7:12"],
+ ["Where did the ark come to rest?", "The mountains of Ararat", "Mount Sinai", "Mount Moriah", "Mount Horeb", "Genesis 8:4"],
+ ["What did the dove bring back?", "An olive leaf", "A fig", "A palm branch", "A stone", "Genesis 8:11"],
+ ["What was the sign of God's covenant?", "A rainbow", "A star", "A pillar of fire", "An altar", "Genesis 9:13"]
+],
+"babel": [
+ ["At first, how many languages did the whole earth have?", "One", "Three", "Seven", "Twelve", "Genesis 11:1"],
+ ["In which plain did the people settle to build?", "Shinar", "Jordan", "Mamre", "Dothan", "Genesis 11:2"],
+ ["What did they use instead of stone?", "Brick", "Wood", "Marble", "Iron", "Genesis 11:3"],
+ ["How high did they want the tower to reach?", "Unto heaven", "Above the trees", "Higher than Ararat", "Forty cubits", "Genesis 11:4"],
+ ["What did the Lord do to stop them?", "Confounded their language", "Sent a flood", "Sent fire", "Sent locusts", "Genesis 11:7-8"]
+],
+"abram": [
+ ["What did the Lord first tell Abram to leave?", "His country, kindred and father's house", "His flocks", "His tent", "His wife", "Genesis 12:1"],
+ ["What did God promise to make of Abram?", "A great nation", "A great city", "A mighty army", "A high priest", "Genesis 12:2"],
+ ["Who was Abram's nephew that went with him?", "Lot", "Laban", "Eliezer", "Ishmael", "Genesis 12:4-5"],
+ ["What did God compare the number of Abram's seed to in Genesis 15?", "The stars", "The trees", "The waves", "The mountains", "Genesis 15:5"],
+ ["What was counted to Abram for righteousness?", "That he believed in the Lord", "His offering", "His wealth", "His journey", "Genesis 15:6"]
+],
+"hagar": [
+ ["What country was Hagar from?", "Egypt", "Moab", "Canaan", "Midian", "Genesis 16:1"],
+ ["What was the name of Hagar's son?", "Ishmael", "Isaac", "Esau", "Lot", "Genesis 16:15"],
+ ["Who found Hagar by a fountain in the wilderness?", "The angel of the Lord", "Abraham", "Sarah", "A shepherd", "Genesis 16:7"],
+ ["What did Hagar call the Lord who spoke to her?", "Thou God seest me", "The God of heaven", "My shield", "The God of battles", "Genesis 16:13"],
+ ["In the second wilderness journey, what did God open her eyes to see?", "A well of water", "A city", "A tree of figs", "A caravan", "Genesis 21:19"]
+],
+"sodom": [
+ ["How many angels came to Sodom at even?", "Two", "One", "Three", "Seven", "Genesis 19:1"],
+ ["Where was Lot sitting when they arrived?", "In the gate of Sodom", "In his field", "By a well", "In a cave", "Genesis 19:1"],
+ ["What rained upon Sodom and Gomorrah?", "Brimstone and fire", "Hail only", "Water", "Sand", "Genesis 19:24"],
+ ["What happened to Lot's wife when she looked back?", "She became a pillar of salt", "She became blind", "She turned to stone", "She fell asleep", "Genesis 19:26"],
+ ["Abraham asked God to spare the city for as few as how many righteous?", "Ten", "Fifty", "One", "A hundred", "Genesis 18:32"]
+],
+"moriah": [
+ ["Whom was Abraham told to offer?", "Isaac", "Ishmael", "Lot", "Jacob", "Genesis 22:2"],
+ ["Who carried the wood for the burnt offering?", "Isaac", "Abraham", "A servant", "A donkey", "Genesis 22:6"],
+ ["What did Abraham say God would provide?", "A lamb", "An ox", "Rain", "A son", "Genesis 22:8"],
+ ["What was caught in a thicket by its horns?", "A ram", "A goat", "A stag", "A bullock", "Genesis 22:13"],
+ ["What did Abraham call that place?", "Jehovahjireh", "Bethel", "Peniel", "Beersheba", "Genesis 22:14"]
+],
+"rebekah": [
+ ["Whom did Abraham send to find a wife for Isaac?", "His eldest servant", "Lot", "Ishmael", "Isaac himself", "Genesis 24:2-4"],
+ ["Where did the servant meet Rebekah?", "At a well", "In a market", "In a field of wheat", "At a city feast", "Genesis 24:11-15"],
+ ["Besides giving him a drink, what did Rebekah offer to do?", "Water his camels", "Carry his bags", "Feed his sheep", "Wash his clothes", "Genesis 24:19"],
+ ["Who was Rebekah's brother?", "Laban", "Lot", "Esau", "Nahor", "Genesis 24:29"],
+ ["What was Isaac doing in the field when he saw the camels coming?", "Meditating", "Sowing", "Hunting", "Sleeping", "Genesis 24:63"]
+],
+"esau": [
+ ["Which of the twins was born first?", "Esau", "Jacob", "Joseph", "Reuben", "Genesis 25:25-26"],
+ ["What kind of man was Esau?", "A cunning hunter", "A plain man dwelling in tents", "A carpenter", "A scribe", "Genesis 25:27"],
+ ["For what did Esau sell his birthright?", "Bread and pottage of lentiles", "Silver", "A bow", "A flock", "Genesis 25:34"],
+ ["Who helped Jacob obtain his father's blessing?", "Rebekah", "Laban", "Rachel", "Esau", "Genesis 27:6-10"],
+ ["What did Isaac say when he felt Jacob's hands?", "The voice is Jacob's voice, but the hands are the hands of Esau", "Thou art not my son", "Who art thou?", "Bring me more venison", "Genesis 27:22"]
+],
+"bethel": [
+ ["What did Jacob use for a pillow?", "A stone", "A sheepskin", "His cloak", "A sheaf", "Genesis 28:11"],
+ ["What did he see in his dream?", "A ladder reaching to heaven", "Seven cows", "A burning bush", "A great fish", "Genesis 28:12"],
+ ["Who was ascending and descending on it?", "The angels of God", "Shepherds", "Priests", "Birds", "Genesis 28:12"],
+ ["What did Jacob name the place?", "Bethel", "Peniel", "Mahanaim", "Salem", "Genesis 28:19"],
+ ["What did Jacob pour on the stone he set up?", "Oil", "Water", "Milk", "Wine", "Genesis 28:18"]
+],
+"laban": [
+ ["How long did Jacob agree to serve for Rachel?", "Seven years", "Three years", "One year", "Twelve years", "Genesis 29:18"],
+ ["Whom did Laban give him first?", "Leah", "Rachel", "Bilhah", "Zilpah", "Genesis 29:23-25"],
+ ["What was Leah's first son called?", "Reuben", "Judah", "Joseph", "Dan", "Genesis 29:32"],
+ ["What did Jacob roll from the well's mouth?", "A stone", "A log", "A wheel", "A door", "Genesis 29:10"],
+ ["What was the name of Rachel's first son?", "Joseph", "Benjamin", "Levi", "Simeon", "Genesis 30:24"]
+],
+"peniel": [
+ ["Whom was Jacob afraid to meet on the way home?", "Esau", "Laban", "Pharaoh", "Ishmael", "Genesis 32:6-7"],
+ ["With whom did Jacob wrestle?", "A man, until the breaking of the day", "His brother", "A lion", "His servant", "Genesis 32:24"],
+ ["What new name was Jacob given?", "Israel", "Judah", "Abraham", "Peniel", "Genesis 32:28"],
+ ["What part of Jacob was put out of joint?", "The hollow of his thigh", "His shoulder", "His hand", "His ankle", "Genesis 32:25"],
+ ["How did Esau greet Jacob?", "He ran, embraced him and kissed him", "He fought him", "He turned away", "He sent him back", "Genesis 33:4"]
+],
+"joseph": [
+ ["What did Jacob make for Joseph?", "A coat of many colours", "A golden ring", "A bow", "A tent", "Genesis 37:3"],
+ ["In Joseph's first dream, what bowed to his sheaf?", "His brothers' sheaves", "The trees", "Seven cows", "The camels", "Genesis 37:7"],
+ ["Which brother first sought to save him from being killed?", "Reuben", "Simeon", "Dan", "Levi", "Genesis 37:21"],
+ ["For how much was Joseph sold?", "Twenty pieces of silver", "Thirty pieces of silver", "Ten shekels of gold", "A bag of corn", "Genesis 37:28"],
+ ["To whom did his brothers sell him?", "Ishmeelites", "Egyptian soldiers", "Philistines", "Moabites", "Genesis 37:28"]
+],
+"potiphar": [
+ ["What was Potiphar?", "An officer of Pharaoh and captain of the guard", "A priest", "A baker", "A shepherd", "Genesis 39:1"],
+ ["Why did everything Joseph did prosper?", "The Lord was with him", "He was rich", "He was Pharaoh's son", "He worked at night", "Genesis 39:2-3"],
+ ["What did Potiphar put into Joseph's hand?", "All that he had", "Only the garden", "His army", "His chariot", "Genesis 39:4"],
+ ["What did Joseph leave in the hand of Potiphar's wife?", "His garment", "His ring", "His staff", "His sandal", "Genesis 39:12"],
+ ["Where was Joseph put after she accused him?", "In prison", "In a pit", "In the desert", "In the brickfields", "Genesis 39:20"]
+],
+"cupbearer": [
+ ["Which two officers were put in prison with Joseph?", "The chief butler and the chief baker", "Two soldiers", "A priest and a scribe", "Two shepherds", "Genesis 40:1-3"],
+ ["What did the butler see in his dream?", "A vine with three branches", "Three baskets", "Seven ears of corn", "A ladder", "Genesis 40:9-10"],
+ ["What was on the baker's head in his dream?", "Three white baskets", "A crown", "A jar of water", "A sheaf", "Genesis 40:16"],
+ ["How many days did the three branches stand for?", "Three", "Seven", "Thirty", "One", "Genesis 40:12"],
+ ["Did the chief butler remember Joseph once he was restored?", "No, he forgat him", "Yes, the same day", "Yes, after a week", "He sent him a gift", "Genesis 40:23"]
+],
+"pharaoh": [
+ ["What came up out of the river first in Pharaoh's dream?", "Seven well favoured, fatfleshed kine", "Seven lions", "Seven fish", "Seven camels", "Genesis 41:2"],
+ ["What did the seven thin ears of corn mean?", "Seven years of famine", "Seven wars", "Seven kings", "Seven days of rain", "Genesis 41:27"],
+ ["Who did Joseph say would answer Pharaoh?", "God", "The magicians", "Joseph's own wisdom", "The stars", "Genesis 41:16"],
+ ["What did Pharaoh put on Joseph's hand?", "His ring", "A glove", "A sword", "A sceptre", "Genesis 41:42"],
+ ["How old was Joseph when he stood before Pharaoh?", "Thirty", "Seventeen", "Forty", "Fifty", "Genesis 41:46"]
+],
+"famine": [
+ ["Why did Joseph's brothers go to Egypt?", "To buy corn", "To find Joseph", "To sell flocks", "To build houses", "Genesis 42:3"],
+ ["Which son did Jacob keep at home?", "Benjamin", "Judah", "Reuben", "Levi", "Genesis 42:4"],
+ ["What did Joseph accuse his brothers of being?", "Spies", "Thieves", "Murderers", "Beggars", "Genesis 42:9"],
+ ["Which brother was bound and kept in Egypt?", "Simeon", "Judah", "Dan", "Asher", "Genesis 42:24"],
+ ["What did they find in their sacks?", "Their money", "Silver cups", "Sand", "Letters", "Genesis 42:35"]
+],
+"cup": [
+ ["Who pledged to be surety for Benjamin?", "Judah", "Reuben", "Simeon", "Joseph", "Genesis 43:9"],
+ ["What was hidden in Benjamin's sack?", "Joseph's silver cup", "Pharaoh's ring", "A golden idol", "A sword", "Genesis 44:2"],
+ ["How much larger was Benjamin's portion at the meal?", "Five times as much", "Twice as much", "Ten times as much", "The same", "Genesis 43:34"],
+ ["Where did the brothers sit at the meal?", "Before him according to age", "Wherever they liked", "Outside the house", "With the Egyptians", "Genesis 43:33"],
+ ["What did Judah offer when Benjamin was to be kept?", "To stay as a bondman in his place", "All his flocks", "His money", "To fight", "Genesis 44:33"]
+],
+"israel": [
+ ["What did Joseph say when he made himself known?", "I am Joseph; doth my father yet live?", "Depart from me", "Who are ye?", "Bring me your money", "Genesis 45:3"],
+ ["Whom did Joseph say had really sent him to Egypt?", "God", "His brothers", "The Ishmeelites", "Potiphar", "Genesis 45:5-8"],
+ ["In which land did Jacob's family dwell?", "Goshen", "Nod", "Midian", "Shinar", "Genesis 47:6"],
+ ["How old did Jacob say he was before Pharaoh?", "An hundred and thirty years", "Seventy years", "Two hundred years", "Ninety years", "Genesis 47:9"],
+ ["Joseph told his brothers: ye thought evil against me, but God...", "meant it unto good", "will repay you", "hath forgotten it", "was angry", "Genesis 50:20"]
+],
+"bondage": [
+ ["What did the new king of Egypt not know?", "Joseph", "The river", "The law", "Canaan", "Exodus 1:8"],
+ ["Which treasure cities did the Israelites build?", "Pithom and Raamses", "Sodom and Gomorrah", "Ur and Haran", "Babel and Erech", "Exodus 1:11"],
+ ["What was the baby's ark made of?", "Bulrushes", "Gopher wood", "Cedar", "Leather", "Exodus 2:3"],
+ ["Who found the child at the river?", "Pharaoh's daughter", "His sister", "A fisherman", "A priest", "Exodus 2:5-6"],
+ ["To which land did Moses flee?", "Midian", "Moab", "Canaan", "Goshen", "Exodus 2:15"]
+],
+"bush": [
+ ["What was strange about the bush?", "It burned but was not consumed", "It bore gold", "It moved", "It had no leaves", "Exodus 3:2"],
+ ["What did God tell Moses to take off?", "His shoes", "His cloak", "His ring", "His girdle", "Exodus 3:5"],
+ ["What name did God give Moses?", "I AM THAT I AM", "The God of Egypt", "Lord of the river", "The Unknown God", "Exodus 3:14"],
+ ["What did Moses' rod become when he cast it down?", "A serpent", "A tree", "Fire", "A sword", "Exodus 4:3"],
+ ["Who would be Moses' spokesman?", "Aaron", "Joshua", "Hur", "Jethro", "Exodus 4:14-16"]
+],
+"plagues": [
+ ["What was the first plague?", "Water turned to blood", "Frogs", "Darkness", "Hail", "Exodus 7:20"],
+ ["What did Moses ask Pharaoh to do?", "Let my people go", "Give us gold", "Build us a city", "Join us", "Exodus 5:1"],
+ ["What were the Israelites made to gather for their bricks?", "Stubble, instead of straw", "Stones", "Wood", "Sand", "Exodus 5:12"],
+ ["How many days did the thick darkness last?", "Three", "One", "Seven", "Forty", "Exodus 10:22"],
+ ["Which of these was one of the plagues?", "Locusts", "Earthquake", "Famine of seven years", "A great wind of fire", "Exodus 10:13-15"]
+],
+"passover": [
+ ["What was struck on the doorposts?", "The blood of the lamb", "Oil", "Water", "Ashes", "Exodus 12:7"],
+ ["What kind of bread did they eat?", "Unleavened bread", "Barley cakes with honey", "Leavened loaves", "Manna", "Exodus 12:8"],
+ ["When did the Lord smite the firstborn?", "At midnight", "At noon", "At dawn", "At evening", "Exodus 12:29"],
+ ["Whose bones did Moses take with him?", "Joseph's", "Abraham's", "Jacob's", "Isaac's", "Exodus 13:19"],
+ ["What led them by night?", "A pillar of fire", "A star", "The moon", "A torch bearer", "Exodus 13:21"]
+],
+"redsea": [
+ ["What did Moses stretch out over the sea?", "His hand", "A net", "A banner", "His cloak", "Exodus 14:21"],
+ ["What did the Lord use to drive the sea back?", "A strong east wind", "An earthquake", "The sun's heat", "A great fish", "Exodus 14:21"],
+ ["How did the Israelites cross?", "On dry ground", "In boats", "On a bridge", "By swimming", "Exodus 14:22"],
+ ["What happened to the Egyptian host?", "The waters returned and covered them", "They turned back home", "They joined Israel", "They were scattered by locusts", "Exodus 14:28"],
+ ["Who took a timbrel and led the women in song?", "Miriam", "Zipporah", "Rebekah", "Deborah", "Exodus 15:20"]
+],
+"wilderness": [
+ ["What did Moses cast into the bitter waters of Marah?", "A tree", "Salt", "A stone", "His rod", "Exodus 15:25"],
+ ["What food came with the morning?", "Manna", "Figs", "Fish", "Grapes", "Exodus 16:14-15"],
+ ["What birds came up in the evening?", "Quails", "Doves", "Ravens", "Eagles", "Exodus 16:13"],
+ ["How much more manna did they gather on the sixth day?", "Twice as much", "None", "Ten times as much", "Half", "Exodus 16:22"],
+ ["Who held up Moses' hands in the battle with Amalek?", "Aaron and Hur", "Joshua and Caleb", "Nadab and Abihu", "Jethro and Aaron", "Exodus 17:12"]
+],
+"sinai": [
+ ["How many commandments were given on the tables?", "Ten", "Twelve", "Seven", "Forty", "Exodus 34:28"],
+ ["Which commandment speaks of the sabbath?", "Remember it, to keep it holy", "Fast on it", "Travel on it", "Trade on it", "Exodus 20:8"],
+ ["What did the people see and hear at the mount?", "Thunderings, lightnings and a trumpet", "Snow and wind", "A rainbow", "Silence", "Exodus 19:16"],
+ ["Honour thy father and thy mother, that...", "thy days may be long upon the land", "thou mayest be rich", "thou mayest rule", "thy flocks may increase", "Exodus 20:12"],
+ ["How long was Moses in the mount?", "Forty days and forty nights", "Seven days", "Three days", "One year", "Exodus 24:18"]
+],
+"calf": [
+ ["Who made the golden calf?", "Aaron", "Moses", "Joshua", "Hur", "Exodus 32:4"],
+ ["From what was it made?", "Golden earrings", "Coins", "Temple vessels", "Pharaoh's chariot", "Exodus 32:2-4"],
+ ["What did Moses do with the tables when he saw the calf?", "Cast them down and brake them", "Hid them", "Gave them to Aaron", "Took them back up", "Exodus 32:19"],
+ ["What did Moses grind the calf into?", "Powder", "Coins", "Nails", "Rings", "Exodus 32:20"],
+ ["What shone when Moses came down the second time?", "The skin of his face", "His rod", "His garment", "The tent", "Exodus 34:29"]
+],
+"tabernacle": [
+ ["What did the people bring for the sanctuary?", "Willing offerings of gold, silver, linen and more", "A tax of corn", "Only stones", "Nothing", "Exodus 35:21-22"],
+ ["Who was filled with the spirit of God to do the work?", "Bezaleel", "Korah", "Caleb", "Nadab", "Exodus 31:2-3"],
+ ["What was kept in the ark of the covenant?", "The testimony", "Gold coins", "The golden calf", "Moses' shoes", "Exodus 40:20"],
+ ["What was on top of the ark?", "The mercy seat", "A candlestick", "A crown", "An altar", "Exodus 25:21"],
+ ["What filled the tabernacle when it was finished?", "The glory of the Lord", "Smoke of war", "Water", "Darkness", "Exodus 40:34"]
+]
+}

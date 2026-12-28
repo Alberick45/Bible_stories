@@ -1,0 +1,165 @@
+extends CanvasLayer
+## A chapter's trivia quiz, drawn over whatever is on screen. Open it with Quiz.open(parent, id); `closed` fires when the player
+## is done, after which it removes itself. Questions come from data/trivia.json.
+
+signal closed
+
+const Scores := preload("res://scripts/scores.gd")
+const DATA := "res://data/trivia.json"
+const GOLD := Color(0.96, 0.78, 0.36)
+
+var chapter := ""
+var score := 0
+var index := 0
+var questions: Array = []
+var _right := ""
+var _answers: Array[Button] = []
+var _box: VBoxContainer
+var _name_edit: LineEdit
+var _done := false
+
+static func questions_for(id: String) -> Array:
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	if d is Dictionary and (d as Dictionary).get(id) is Array:
+		return (d as Dictionary)[id]
+	return []
+
+## Returns null when the chapter has no questions. `offer` asks first (used between chapters).
+static func open(parent: Node, id: String, offer := false) -> CanvasLayer:
+	var qs := questions_for(id)
+	if qs.is_empty():
+		return null
+	var q: CanvasLayer = (load("res://scripts/quiz.gd") as GDScript).new()
+	q.chapter = id
+	q.questions = qs
+	parent.add_child(q)
+	if offer:
+		q.call("_show_offer")
+	else:
+		q.call("_show_question")
+	return q
+
+func _init() -> void:
+	layer = 20
+
+func _ready() -> void:
+	var shade := ColorRect.new()
+	shade.color = Color(0.03, 0.02, 0.06, 1.0)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
+	_box = VBoxContainer.new()
+	_box.custom_minimum_size = Vector2(760, 0)
+	_box.add_theme_constant_override("separation", 12)
+	center.add_child(_box)
+
+func _clear() -> void:
+	_answers.clear()
+	_name_edit = null
+	for c in _box.get_children():
+		_box.remove_child(c)
+		c.queue_free()
+
+func _label(text: String, size: int, colour: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", colour)
+	_box.add_child(l)
+	return l
+
+func _button(text: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.custom_minimum_size = Vector2(0, 52)
+	b.add_theme_font_size_override("font_size", 21)
+	b.pressed.connect(cb)
+	_box.add_child(b)
+	return b
+
+func _title() -> void:
+	_label(GameState.title_of(chapter), 18, GOLD)
+
+func _show_offer() -> void:
+	_clear()
+	_title()
+	_label("Test what you remember?", 36, Color.WHITE)
+	_label("%d questions on this chapter" % questions.size(), 18, Color(1, 1, 1, 0.7))
+	_button("Take the quiz", _show_question).grab_focus()
+	_button("Skip", close)
+
+func _show_question() -> void:
+	_clear()
+	_title()
+	var q: Array = questions[index]
+	_label("Question %d of %d" % [index + 1, questions.size()], 16, Color(1, 1, 1, 0.6))
+	_label(String(q[0]), 30, Color.WHITE)
+	_right = String(q[1])
+	var options: Array = q.slice(1, 5)
+	options.shuffle()
+	for o in options:
+		var text := String(o)
+		_answers.append(_button(text, _answer.bind(text)))
+	_button("Leave the quiz", close)
+
+func _answer(text: String) -> void:
+	var ok := text == _right
+	if ok:
+		score += 1
+	for b in _answers:
+		b.disabled = true
+		if b.text == _right:
+			b.add_theme_color_override("font_disabled_color", Color(0.5, 0.95, 0.5))
+		elif b.text == text:
+			b.add_theme_color_override("font_disabled_color", Color(1.0, 0.45, 0.4))
+	var leave := _box.get_child(_box.get_child_count() - 1)
+	_box.remove_child(leave)
+	leave.queue_free()
+	_label("%s   %s" % ["Correct!" if ok else "Not quite.", String((questions[index] as Array)[5])], 20,
+		Color(0.5, 0.95, 0.5) if ok else Color(1.0, 0.6, 0.5))
+	_button("Next" if index + 1 < questions.size() else "See my score", _advance).grab_focus()
+
+func _advance() -> void:
+	index += 1
+	if index < questions.size():
+		_show_question()
+	else:
+		_show_result()
+
+func _show_result() -> void:
+	_clear()
+	_title()
+	_label("%d / %d" % [score, questions.size()], 64, GOLD)
+	_label("Well done!" if score == questions.size() else "Keep walking through the story.", 22, Color.WHITE)
+	_done = true
+	if Scores.player_name() == "":
+		_label("Your name for the leaderboard", 16, Color(1, 1, 1, 0.7))
+		_name_edit = LineEdit.new()
+		_name_edit.max_length = 16
+		_name_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_name_edit.add_theme_font_size_override("font_size", 24)
+		_name_edit.text_submitted.connect(func(_t: String) -> void: close())
+		_box.add_child(_name_edit)
+		_name_edit.grab_focus()
+	_button("Continue", close)
+
+## Saves a finished quiz (never a half-answered one) and goes away.
+func close() -> void:
+	if is_queued_for_deletion():
+		return
+	if _done:
+		if _name_edit != null and _name_edit.text.strip_edges() != "":
+			Scores.set_player_name(_name_edit.text)
+		Scores.record(chapter, score)
+	queue_free()
+	closed.emit()

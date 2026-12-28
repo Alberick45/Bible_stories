@@ -50,5 +50,24 @@ func _initialize() -> void:
 			if not FileAccess.file_exists("res://assets/models/" + str((idx as Dictionary)[k])):
 				print("LINT FAIL: model index points at a missing file: ", k)
 				_bad += 1
+	var trivia: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/trivia.json"))
+	if not (trivia is Dictionary):
+		print("LINT FAIL: data/trivia.json is not valid JSON")
+		_bad += 1
+	elif story is Dictionary:
+		for id in (story as Dictionary)["order"]:
+			var qs: Variant = (trivia as Dictionary).get(id)
+			if not (qs is Array) or (qs as Array).is_empty():
+				print("LINT FAIL: no trivia for chapter ", id)
+				_bad += 1
+				continue
+			for q in qs:
+				var seen: Dictionary = {}
+				if q is Array and (q as Array).size() == 6:
+					for a in (q as Array).slice(1, 5):
+						seen[a] = true
+				if seen.size() != 4:
+					print("LINT FAIL: trivia needs a question, four different answers and a reference: ", id, " ", q)
+					_bad += 1
 	print("lint: %d scripts, %d scenes, %d problems" % [scripts.size(), scenes.size(), _bad])
 	quit(1 if _bad > 0 else 0)

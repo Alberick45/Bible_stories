@@ -60,6 +60,10 @@ to the player. Chapters end with a fade. Edit the bridge text in `tools/export_s
 - **Graphics**: procedural sky (clouds, stars, moon), rolling terrain with a custom ground shader, 50k+ wind-swaying grass blades,
   flowers, layered trees, animated water, shadows (4-split), SSAO, glow, ACES tonemapping, fog. Night chapters (Abram, Bethel) are moonlit.
 
+## Bible trivia
+Five questions per chapter in `data/trivia.json`, offered when a chapter ends and listed under **Bible Trivia** on the main menu.
+`scripts/quiz.gd` draws it; `scripts/scores.gd` keeps each player's best scores on this computer (`user://trivia.cfg`). There is no online leaderboard: the game makes no network calls.
+
 ## People
 The people in `assets/characters_real/` are built from MakeHuman (CC0) assets by `tools/make_characters.py` (usage at the top of the file). Code names a person `res://assets/characters/<name>.fbx` and `Rig.resolve` loads the built model of that name.
 

@@ -8,6 +8,22 @@ func _initialize() -> void:
 	var gs: Node = root.get_node("GameState")
 	gs._ready()
 	var failed: Array = []
+	# Play one quiz through, choosing the right answer each time, with a throwaway score file.
+	var Scores: GDScript = load("res://scripts/scores.gd")
+	var Quiz: GDScript = load("res://scripts/quiz.gd")
+	Scores.path = "user://trivia_test.cfg"
+	DirAccess.remove_absolute(Scores.path)
+	var quiz: CanvasLayer = Quiz.open(root, "creation", true)
+	quiz._show_question()
+	while quiz.index < quiz.questions.size():
+		quiz._answer(quiz._right)
+		quiz._advance()
+	var total: int = quiz.questions.size()
+	quiz._name_edit.text = "Tester [x]"
+	quiz.close()
+	if Scores.best("creation") != total or Scores.table().size() != 1 or Scores.player_name() != "Tester x":
+		failed.append("trivia quiz (score not saved)")
+	DirAccess.remove_absolute(Scores.path)
 	var only: Array = Array(OS.get_cmdline_user_args())      # optional: chapter ids after `--` to test just those
 	for id in gs.order:
 		if only.size() > 0 and not only.has(id):

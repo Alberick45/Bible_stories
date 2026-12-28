@@ -870,6 +870,12 @@ func _end_chapter() -> void:
 	hud.show_day("Chapter Complete", GameState.title_of(GameState.current_chapter))
 	await get_tree().create_timer(2.8).timeout
 	await hud.fade_out(1.2).finished
+	for c in get_children():          # the on-screen joystick would steal taps meant for the quiz
+		if c.get_script() == preload("res://scripts/touch_controls.gd"):
+			c.queue_free()
+	var quiz: CanvasLayer = preload("res://scripts/quiz.gd").open(self, GameState.current_chapter, true)
+	if quiz != null:
+		await quiz.closed
 	GameState.finish_chapter()
 
 func _start_goal(b: Dictionary) -> void:
