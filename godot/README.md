@@ -60,6 +60,9 @@ to the player. Chapters end with a fade. Edit the bridge text in `tools/export_s
 - **Graphics**: procedural sky (clouds, stars, moon), rolling terrain with a custom ground shader, 50k+ wind-swaying grass blades,
   flowers, layered trees, animated water, shadows (4-split), SSAO, glow, ACES tonemapping, fog. Night chapters (Abram, Bethel) are moonlit.
 
+## People
+The people in `assets/characters_real/` are built from MakeHuman (CC0) assets by `tools/make_characters.py` (usage at the top of the file). Code names a person `res://assets/characters/<name>.fbx` and `Rig.resolve` loads the built model of that name.
+
 ## How it is built
 - `data/story.json`: narration, quests and KJV text, generated from the web version with `node tools/export_story.mjs` (repo root).
 - `scripts/game_state.gd` (autoload): story data, chapter order, progress.

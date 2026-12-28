@@ -1,9 +1,15 @@
 extends RefCounted
-## Shared helpers for Mixamo characters (player Adam, NPC Eve...): fit to height and build an AnimationPlayer
+## Shared helpers for characters on a Mixamo skeleton (player Adam, NPC Eve...): fit to height and build an AnimationPlayer
 ## from the animation FBX files, retargeted onto the character's skeleton.
 
 const LOOPING := ["idle", "walk", "run", "swim"]
 const ANIM_DIR := "res://assets/animations/%s.fbx"
+const REAL_PATH := "res://assets/characters_real/%s.glb"
+
+## Code names a person "res://assets/characters/<name>.fbx"; this gives the model built for that name by tools/make_characters.py.
+static func resolve(path: String) -> String:
+	var real := REAL_PATH % path.get_file().get_basename()
+	return real if ResourceLoader.exists(real) else path
 
 ## AABB of all meshes under `n`, in n's LOCAL space (independent of world position).
 static func aabb_local(n: Node3D) -> AABB:
@@ -31,6 +37,9 @@ static func fit(model: Node3D, height := 1.8) -> void:
 ## Re-colour clothing so a modern model reads as a period one. `rules` maps a lowercase mesh-name fragment ("shirt", "shorts",
 ## "sneakers") to a Color (flat cloth) or null (hide that mesh).
 static func dress(model: Node3D, rules: Dictionary) -> void:
+	if model.find_child("cloth_robe", true, false) != null:
+		dress_real(model, rules)
+		return
 	if rules.has("tint"):
 		tint(model, rules["tint"])
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
@@ -44,6 +53,27 @@ static func dress(model: Node3D, rules: Dictionary) -> void:
 					m.albedo_color = rules[key]
 					m.roughness = 1.0
 					(mi as MeshInstance3D).material_override = m
+
+## The same rules for the realistic people: "shirt" (or "tint" / "cloth") dyes the robe and "shorts" the outer coat, keeping the
+## weave of the cloth; "shirt": null takes the outer coat off. Skin and hair are never touched.
+static func dress_real(model: Node3D, rules: Dictionary) -> void:
+	var main: Variant = rules.get("shirt", rules.get("tint", rules.get("cloth")))
+	_dye(model, "cloth_robe", main)
+	var mantle := model.find_child("cloth_mantle", true, false) as MeshInstance3D
+	if mantle != null:
+		mantle.visible = not (rules.has("shirt") and rules["shirt"] == null)
+		_dye(model, "cloth_mantle", rules.get("shorts"))
+
+static func _dye(model: Node3D, part: String, colour: Variant) -> void:
+	var mi := model.find_child(part, true, false) as MeshInstance3D
+	if mi == null or not colour is Color:
+		return
+	for sf in mi.mesh.get_surface_count():
+		var base: Material = mi.get_active_material(sf)
+		if base is StandardMaterial3D:
+			var d := (base as StandardMaterial3D).duplicate() as StandardMaterial3D
+			d.albedo_color = colour
+			mi.set_surface_override_material(sf, d)
 
 ## Colour a one-piece character (a woman's dress, a robe) without losing its texture: the tint multiplies the painted colours,
 ## so the same model can be a queen in white and gold or a maid in blue.

@@ -22,7 +22,7 @@ static func spawn(parent: Node3D, path: String, pos: Vector3, clothes := {}) -> 
 	return n
 
 func _load(path: String, clothes := {}) -> void:
-	var packed: Variant = load(path)
+	var packed: Variant = load(Rig.resolve(path))
 	if packed == null:
 		return
 	model = packed.instantiate()

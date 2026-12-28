@@ -13,11 +13,15 @@ const Trees := preload("res://scripts/trees.gd")
 const MapView := preload("res://scripts/mapview.gd")
 
 # Which tree species grow in each chapter, and which animals live there (overrides the theme's fauna list).
-const YOUTH := "res://assets/characters/youth.fbx"
+const YOUTH := "res://assets/characters/youth.fbx"      # names resolve to assets/characters_real (see Rig.resolve)
+const MOSES_MODEL := "res://assets/characters/moses.fbx"
+const JACOB_MODEL := "res://assets/characters/jacob.fbx"
+const JUDAH_MODEL := "res://assets/characters/judah.fbx"
+const ISRAELITE_MODEL := "res://assets/characters/israelite.fbx"
 const ELDER := "res://assets/characters/elder.fbx"
 ## Who you play in each chapter (model + clothing recolour). Chapters not listed (Creation, Eden, Babel) use Adam.
 const PLAYER_ROLE := {
-	"hagar": ["res://assets/characters/eve.fbx", {}],                    # Hagar the Egyptian
+	"hagar": ["res://assets/characters/kate.fbx", {}],                    # Hagar the Egyptian
 	"sodom": [ELDER, {}],                                                 # Lot
 	"rebekah": [ELDER, {}],                                               # Abraham's eldest servant
 	"esau": JACOB, "laban": JACOB, "peniel": [ELDER, {}],                 # Jacob, young and old
@@ -25,18 +29,18 @@ const PLAYER_ROLE := {
 	"potiphar": JOSEPH_LINEN, "cupbearer": JOSEPH_LINEN, "pharaoh": JOSEPH_LINEN, "israel": JOSEPH_ROYAL,   # Joseph in Egypt
 	"bondage": MOSES, "bush": MOSES, "plagues": MOSES, "redsea": MOSES, "wilderness": MOSES, "sinai": MOSES, "calf": MOSES, "passover": ISRAELITE, "tabernacle": ISRAELITE,
 	"famine": JUDAH, "cup": JUDAH,                                      # the brothers' journeys
-	"cainabel": [YOUTH, {"shirt": Color("b79a62"), "shorts": Color("5a4630"), "sneakers": Color("3a2a1a")}],       # Cain: a young tiller in a linen tunic
+	"cainabel": ["res://assets/characters/cain.fbx", {"shirt": Color("b79a62"), "shorts": Color("5a4630"), "sneakers": Color("3a2a1a")}],       # Cain: a young tiller in a linen tunic
 	"noah": [ELDER, {}],
 	"abram": [ELDER, {}],
 	"moriah": [ELDER, {}],
-	"bethel": [YOUTH, {"shirt": Color("6f7a92"), "shorts": Color("3c3a46"), "sneakers": Color("3a2a1a")}],         # Jacob: a young traveller, cooler colours than Cain
+	"bethel": [JACOB_MODEL, {"shirt": Color("6f7a92"), "shorts": Color("3c3a46"), "sneakers": Color("3a2a1a")}],         # Jacob: a young traveller, cooler colours than Cain
 }
 const JOSEPH_LINEN := [YOUTH, {"shirt": Color("eee6d2"), "shorts": Color("eee6d2"), "sneakers": Color("8a6a3a")}]
 const JOSEPH_ROYAL := [YOUTH, {"shirt": Color("f4efe0"), "shorts": Color("d9aa3a"), "sneakers": Color("7a5a2a")}]
-const MOSES := [YOUTH, {"shirt": Color("d8cdb0"), "shorts": Color("8a6a46"), "sneakers": Color("4a3a2a")}]
-const ISRAELITE := [YOUTH, {"shirt": Color("c9b27a"), "shorts": Color("6a4a2a"), "sneakers": Color("3a2a1a")}]
-const JUDAH := [YOUTH, {"shirt": Color("a65a3a"), "shorts": Color("4a3a2a"), "sneakers": Color("3a2a1a")}]
-const JACOB := [YOUTH, {"shirt": Color("6f7a92"), "shorts": Color("3c3a46"), "sneakers": Color("3a2a1a")}]
+const MOSES := [MOSES_MODEL, {"shirt": Color("d8cdb0"), "shorts": Color("8a6a46"), "sneakers": Color("4a3a2a")}]
+const ISRAELITE := [ISRAELITE_MODEL, {"shirt": Color("c9b27a"), "shorts": Color("6a4a2a"), "sneakers": Color("3a2a1a")}]
+const JUDAH := [JUDAH_MODEL, {"shirt": Color("a65a3a"), "shorts": Color("4a3a2a"), "sneakers": Color("3a2a1a")}]
+const JACOB := [JACOB_MODEL, {"shirt": Color("6f7a92"), "shorts": Color("3c3a46"), "sneakers": Color("3a2a1a")}]
 const TREE_MIX := {
 	"hagar": ["acacia", "palm", "acacia"], "sodom": ["palm", "acacia", "olive"], "rebekah": ["olive", "palm", "fig", "acacia"],
 	"esau": ["oak", "olive", "acacia", "fig"], "laban": ["olive", "oak", "fig", "acacia", "palm"], "peniel": ["willow", "acacia", "oak"],

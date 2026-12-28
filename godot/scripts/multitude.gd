@@ -6,11 +6,11 @@ const Terrain := preload("res://scripts/terrain.gd")
 const SHADER := preload("res://shaders/crowd.gdshader")
 const Rig := preload("res://scripts/rig.gd")
 
-## The real Mixamo people who also stand in the crowd (frozen in an idle or mid-stride pose, drawn many at a time).
-const MODELS := ["cain", "eve", "nimrod", "isaac", "abel"]
+## The animated people who also stand in the crowd (frozen in an idle or mid-stride pose, drawn many at a time).
+const MODELS := ["cain", "kate", "nimrod", "isaac", "abel", "jody", "suzie", "eve"]
 const POSES := [["idle", 0.0], ["walk", 0.35]]
 const REAL_SHARE := 0.5
-const ADULTS := ["eve", "cain", "eve", "nimrod", "eve", "abel"]      # half of the real people are women (there is one woman model)
+const ADULTS := ["kate", "cain", "jody", "nimrod", "suzie", "abel"]   # half of the real people are women
 const REAL_RANGE := 120.0
 const PALETTE := [Color("8c3b2a"), Color("2f4f7a"), Color("b07a2a"), Color("5e6b34"), Color("6b4a2e"), Color("3b5d63"), Color("a8552b"), Color("7a2f4a"), Color("c8b88a"), Color("8a8a80"), Color("9a6a3a"), Color("4a4a5e")]
 
@@ -239,7 +239,10 @@ func _add_models() -> void:
 ## Pose each character once (standing, and mid-stride), bake the skinned mesh and keep it for every crowd to share.
 func _bake_all() -> void:
 	for nm in MODELS:
-		var packed: Variant = load("res://assets/characters/%s.fbx" % nm)
+		var path: String = Rig.resolve("res://assets/characters/%s.fbx" % nm)
+		if not ResourceLoader.exists(path):
+			continue
+		var packed: Variant = load(path)
 		if packed == null or not is_inside_tree():
 			continue
 		var root := Node3D.new()
@@ -289,8 +292,24 @@ func _merge(root: Node3D) -> ArrayMesh:
 			clean[Mesh.ARRAY_NORMAL] = nr
 			clean[Mesh.ARRAY_TEX_UV] = arr[Mesh.ARRAY_TEX_UV]
 			clean[Mesh.ARRAY_INDEX] = arr[Mesh.ARRAY_INDEX]
-			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, clean)
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _thin(clean))
 			out.surface_set_material(out.get_surface_count() - 1, mi.get_active_material(sf))
+	return out
+
+## Crowd figures are small on screen: keep about a quarter of a detailed surface's triangles.
+static func _thin(arrays: Array) -> Array:
+	var full: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	if full.size() < 900:
+		return arrays
+	var im := ImporterMesh.new()
+	im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	im.generate_lods(60.0, 60.0, [])
+	var out := arrays.duplicate()
+	for l in im.get_surface_lod_count(0):
+		var idx: PackedInt32Array = im.get_surface_lod_indices(0, l)
+		out[Mesh.ARRAY_INDEX] = idx
+		if idx.size() * 4 <= full.size():
+			break
 	return out
 
 ## Walk the whole crowd, as one body, to `p` at `speed` metres a second.

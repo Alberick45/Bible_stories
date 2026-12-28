@@ -496,7 +496,8 @@ const CREDITS_BB := """[center][font_size=34][color=#ffe08a]CREDITS[/color][/fon
 • [url=https://kenney.nl]Kenney[/url] — Nature Kit and Fantasy Town Kit — [b]CC0[/b]
 
 [b]Characters and animation[/b]
-• Characters and motion clips from [url=https://www.mixamo.com]Mixamo[/url] (Adobe), used under Mixamo's terms for games and projects
+• People built with [url=https://static.makehumancommunity.org]MakeHuman / MPFB[/url] assets — [b]CC0[/b]
+• Motion clips from [url=https://www.mixamo.com]Mixamo[/url] (Adobe), used under Mixamo's terms for games and projects
 
 [b]Engine[/b]
 • Made with [url=https://godotengine.org]Godot Engine[/url] (MIT licence, © Juan Linietsky, Ariel Manzur and Godot Engine contributors)

@@ -5,6 +5,7 @@ extends RefCounted
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
 const Npc := preload("res://scripts/npc.gd")
+const Rig := preload("res://scripts/rig.gd")
 const City := preload("res://scripts/city.gd")
 const Fauna := preload("res://scripts/fauna.gd")
 
@@ -13,32 +14,34 @@ const CH := "res://assets/characters/%s.fbx"
 static func ground(p: Vector3) -> Vector3:
 	return Vector3(p.x, Terrain.height(p.x, p.z), p.z)
 
-## Extra women, downloaded with tools/fetch_characters.mjs (not kept in git). Without them every woman is the one built-in woman.
+## Named women take these in turn, so they do not all look alike (see tools/make_characters.py).
 const WOMEN := ["kate", "louise", "jody", "suzie", "martha"]
-const WOMEN_PATH := "res://assets/characters_online/%s.fbx"
+const WOMEN_PATH := "res://assets/characters/%s.fbx"
 static var _woman_next := 0
 
-## The next downloaded woman, or "" when none are installed.
+## The next woman, or "" when none are built.
 static func _woman_path() -> String:
 	for k in WOMEN.size():
 		var nm: String = WOMEN[(_woman_next + k) % WOMEN.size()]
 		var p: String = WOMEN_PATH % nm
-		if ResourceLoader.exists(p):
+		if ResourceLoader.exists(Rig.resolve(p)):
 			_woman_next = (_woman_next + k + 1) % WOMEN.size()
 			return p
 	return ""
 
-## Modern clothes recoloured as a period dress in the given colour (shoes become sandals, zips and socks vanish).
+## A dress in the given colour (the other keys only matter to models with separate modern garments).
 static func period_dress(c: Color) -> Dictionary:
 	var base := c.darkened(0.2)
 	return {"shirt": base, "pants": base.darkened(0.1), "cloth": base, "suit": base, "coat": base.lightened(0.1),
 		"shoe": Color("5a4630"), "sneakers": Color("5a4630"), "heels": Color("5a4630"), "socks": null, "zipper": null}
 
 static func person(ch, model: String, pos: Vector3, size := 1.0, clothes := {}) -> Node3D:
+	if size < 0.8 and model != "eve":
+		model = "isaac"          # a child: the grown men are bearded
 	var path: String = CH % model
 	var dress: Dictionary = clothes
 	var sz: float = size
-	if model == "eve" and clothes.has("tint"):          # a named woman: use one of the downloaded women when they are installed
+	if model == "eve" and clothes.has("tint"):          # a named woman: take the next of the women
 		var w: String = _woman_path()
 		if w != "":
 			path = w

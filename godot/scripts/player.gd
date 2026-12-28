@@ -77,7 +77,7 @@ func _ready() -> void:
 	last_safe = global_position
 
 func _load_model() -> void:
-	var packed: Variant = load(model_path)
+	var packed: Variant = load(Rig.resolve(model_path))
 	if packed == null:
 		var m := MeshInstance3D.new()
 		m.mesh = CapsuleMesh.new()
