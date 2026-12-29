@@ -5,6 +5,7 @@ extends CanvasLayer
 signal closed
 
 const Scores := preload("res://scripts/scores.gd")
+const Online := preload("res://scripts/online.gd")
 const DATA := "res://data/trivia.json"
 const GOLD := Color(0.96, 0.78, 0.36)
 
@@ -143,7 +144,7 @@ func _show_result() -> void:
 	_label("Well done!" if score == questions.size() else "Keep walking through the story.", 22, Color.WHITE)
 	_done = true
 	if Scores.player_name() == "":
-		_label("Your name for the leaderboard", 16, Color(1, 1, 1, 0.7))
+		_label("Pick a nickname (not your real name). It appears with your score on the worldwide leaderboard.\nLeave it empty to stay off it.", 16, Color(1, 1, 1, 0.7))
 		_name_edit = LineEdit.new()
 		_name_edit.max_length = 16
 		_name_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -161,5 +162,6 @@ func close() -> void:
 		if _name_edit != null and _name_edit.text.strip_edges() != "":
 			Scores.set_player_name(_name_edit.text)
 		Scores.record(chapter, score)
+		Online.sync(get_tree())
 	queue_free()
 	closed.emit()

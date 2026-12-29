@@ -12,6 +12,7 @@ func _initialize() -> void:
 	var Scores: GDScript = load("res://scripts/scores.gd")
 	var Quiz: GDScript = load("res://scripts/quiz.gd")
 	Scores.path = "user://trivia_test.cfg"
+	load("res://scripts/online.gd").url = ""          # tests never touch the real leaderboard
 	DirAccess.remove_absolute(Scores.path)
 	var quiz: CanvasLayer = Quiz.open(root, "creation", true)
 	quiz._show_question()

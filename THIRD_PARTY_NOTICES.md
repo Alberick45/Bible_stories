@@ -23,7 +23,7 @@ Audit date: 2026-12-12. This is a engineering review of what is in the repositor
 2. **Trademark.** Search for existing apps or games named "The Bible Game" before you commit to the name and store listings.
 3. **App store rules.** Religious content is allowed everywhere; none of the stores need special permission. Age ratings must be answered honestly (the game has Cain and Abel, the Flood, Sodom, the death of the firstborn, the plagues: mild fantasy violence).
 4. **Contributors.** Anyone who adds text, art or code should confirm it is their own work or under a licence in this table. The site's request form asks for KJV or own wording only.
-5. **Privacy.** The game has no network code, accounts or analytics (rule in `CLAUDE.md`), so no privacy policy is needed unless that changes. The team site stores nothing: requests go to GitHub issues, which fall under GitHub's own terms.
+5. **Privacy.** The game has no accounts or analytics. Its only network use is the trivia leaderboard: once a player picks a nickname, that nickname, a random id and their trivia scores are stored in a Neon database and the nickname and totals are shown publicly. Players are asked not to use their real names. The server software may see IP addresses; it does not store them. Publish a short privacy notice with this before releasing widely, especially for children. The team site stores nothing: requests go to GitHub issues, which fall under GitHub's own terms.
 6. **Repository size.** The git history is about 1 GB of assets. GitHub warns above 1 GB and blocks single files over 100 MB; consider Git LFS or release-only asset downloads.
 
 ## 3. How to keep this true

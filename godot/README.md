@@ -62,7 +62,9 @@ to the player. Chapters end with a fade. Edit the bridge text in `tools/export_s
 
 ## Bible trivia
 Five questions per chapter in `data/trivia.json`, offered when a chapter ends and listed under **Bible Trivia** on the main menu.
-`scripts/quiz.gd` draws it; `scripts/scores.gd` keeps each player's best scores on this computer (`user://trivia.cfg`). There is no online leaderboard: the game makes no network calls.
+`scripts/quiz.gd` draws it; `scripts/scores.gd` keeps each player's best scores on this computer (`user://trivia.cfg`). 
+`scripts/online.gd` shares them with the worldwide leaderboard once a player picks a nickname: a Neon Function
+(`server/leaderboard.ts`, table in `tools/neon/schema.sql`), deployed with `neon deploy --env .env.local`.
 
 ## People
 The people in `assets/characters_real/` are built from MakeHuman (CC0) assets by `tools/make_characters.py` (usage at the top of the file). Code names a person `res://assets/characters/<name>.fbx` and `Rig.resolve` loads the built model of that name.

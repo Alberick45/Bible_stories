@@ -4,6 +4,7 @@ extends Control
 const UiSfx := preload("res://scripts/ui_sfx.gd")
 const Quiz := preload("res://scripts/quiz.gd")
 const Scores := preload("res://scripts/scores.gd")
+const Online := preload("res://scripts/online.gd")
 const GOLD := Color(0.96, 0.78, 0.36)
 const INK := Color(0.07, 0.05, 0.09)
 
@@ -13,6 +14,7 @@ var _picker: Control
 var _credits: Control
 var _trivia: Control
 var _trivia_box: VBoxContainer
+var _trivia_view := 0          # bumped on every change of view, so a late server reply is dropped
 var _grid: GridContainer
 var _scroll: ScrollContainer
 var _t := 0.0
@@ -508,6 +510,7 @@ func _close_trivia() -> void:
 	_main.visible = not (_picker.visible or _credits.visible)
 
 func _clear_trivia() -> void:
+	_trivia_view += 1
 	for c in _trivia_box.get_children():
 		_trivia_box.remove_child(c)
 		c.queue_free()
@@ -537,6 +540,10 @@ func _start_quiz(id: String) -> void:
 
 func _show_leaderboard() -> void:
 	_clear_trivia()
+	_trivia_line("Best players in the world", 28)
+	var world := VBoxContainer.new()
+	_trivia_box.add_child(world)
+	_fill_world(world, _trivia_view)
 	_trivia_line("Best players on this computer", 28)
 	var rows := Scores.table()
 	if rows.is_empty():
@@ -547,12 +554,35 @@ func _show_leaderboard() -> void:
 	var who := LineEdit.new()
 	who.max_length = 16
 	who.text = Scores.player_name()
-	who.placeholder_text = "Who is playing? Type a name and press Enter"
+	who.placeholder_text = "Who is playing? Type a nickname (not your real name) and press Enter"
 	who.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	who.text_submitted.connect(func(t: String) -> void:
 		Scores.set_player_name(t)
 		_show_leaderboard())
 	_trivia_box.add_child(who)
+
+func _fill_world(world: VBoxContainer, view: int) -> void:
+	var note := Label.new()
+	note.text = "Loading..."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	world.add_child(note)
+	await Online.sync(get_tree())
+	var rows: Variant = await Online.top(get_tree())
+	if view != _trivia_view:
+		return
+	if not (rows is Array):
+		note.text = "Could not reach the worldwide leaderboard. Check your internet connection."
+		return
+	note.text = "No scores yet. Be the first!" if (rows as Array).is_empty() else ""
+	note.visible = note.text != ""
+	for i in (rows as Array).size():
+		var r: Dictionary = rows[i]
+		var l := Label.new()
+		l.text = "%d.   %s   -   %d points" % [i + 1, r["name"], int(r["total"])]
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", 22)
+		l.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
+		world.add_child(l)
 
 ## Shown once after the last playable chapter: the rest of the story is coming soon.
 func _show_banner() -> void:

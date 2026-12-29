@@ -1,6 +1,6 @@
 extends RefCounted
 ## Trivia scores kept on this computer: each player's best score per chapter. The only file the game writes, in its own
-## user:// folder. Nothing is sent anywhere.
+## user:// folder. Only online.gd sends any of it anywhere.
 
 static var path := "user://trivia.cfg"    # the tests point this somewhere else
 
@@ -15,7 +15,10 @@ static func player_name() -> String:
 ## Names become config section names, so strip the characters that would break the file.
 static func set_player_name(given: String) -> void:
 	var c := _load()
-	var clean := given.replace("[", "").replace("]", "").replace("\n", " ").strip_edges().left(16)
+	# Letters, numbers, spaces, _ and - only (the leaderboard server accepts the same), and at least two of them.
+	var clean := RegEx.create_from_string("[^\\p{L}\\p{N} _-]").sub(given, "", true).strip_edges().left(16).strip_edges()
+	if clean.length() == 1:
+		clean = ""
 	# Scores earned before anyone gave a name belong to whoever gives it first.
 	if clean != "" and clean != "Player" and String(c.get_value("player", "name", "")) == "" and c.has_section("score:Player"):
 		for k in c.get_section_keys("score:Player"):
@@ -39,6 +42,25 @@ static func record(chapter: String, score: int) -> void:
 ## This player's best for a chapter, or -1 if never played.
 static func best(chapter: String) -> int:
 	return int(_load().get_value(_section(), chapter, -1))
+
+## A random id for the current nickname, so that two people with the same nickname stay separate online.
+static func player_id() -> String:
+	var c := _load()
+	var id := String(c.get_value("ids", player_name(), ""))
+	if id == "":
+		id = Crypto.new().generate_random_bytes(16).hex_encode()
+		c.set_value("ids", player_name(), id)
+		c.save(path)
+	return id
+
+## This player's best scores, {chapter: score}.
+static func mine() -> Dictionary:
+	var c := _load()
+	var out := {}
+	if c.has_section(_section()):
+		for k in c.get_section_keys(_section()):
+			out[k] = int(c.get_value(_section(), k))
+	return out
 
 ## [{name, total, chapters}] with the highest total first.
 static func table() -> Array:
