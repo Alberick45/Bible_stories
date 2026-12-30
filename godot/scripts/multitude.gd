@@ -22,6 +22,8 @@ static var _baking := false
 var centre := Vector3.ZERO
 var count := 0
 var fixed_y := NAN                # set to walk on a raised road instead of the ground
+var _bowed := 0.0                  # 0 upright, 1 on their faces
+var _bow_want := 0.0
 var _offs := PackedVector2Array()
 var _yaw := PackedFloat32Array()
 var _size := PackedFloat32Array()
@@ -168,7 +170,9 @@ func _y_at(x: float, z: float) -> float:
 func _xf(i: int, k: float) -> Transform3D:
 	var p := Vector3(centre.x + _offs[i].x, 0, centre.z + _offs[i].y)
 	p.y = _y_at(p.x, p.z)
-	return Transform3D(Basis(Vector3.UP, _yaw[i]).scaled(Vector3.ONE * _size[i] * k), p)
+	var lean := Basis(Vector3.RIGHT, _bowed * PI * 0.4)
+	var low := 1.0 - _bowed * 0.3          # down on the knees
+	return Transform3D((Basis(Vector3.UP, _yaw[i]) * lean).scaled(Vector3.ONE * _size[i] * k * low), p)
 
 func _update() -> void:
 	for j in _cone_idx.size():
@@ -312,6 +316,14 @@ static func _thin(arrays: Array) -> Array:
 			break
 	return out
 
+## The whole people fall down toward `toward` (or rise again).
+func bow(toward: Vector3, down := true) -> void:
+	_bow_want = 1.0 if down else 0.0
+	if down:
+		for i in count:
+			_yaw[i] = atan2(toward.x - centre.x - _offs[i].x, toward.z - centre.z - _offs[i].y)
+	set_process(true)
+
 ## Walk the whole crowd, as one body, to `p` at `speed` metres a second.
 func go_to(p: Vector3, speed := 1.6) -> void:
 	_goal = p
@@ -322,13 +334,17 @@ func go_to(p: Vector3, speed := 1.6) -> void:
 	set_process(true)
 
 func _process(delta: float) -> void:
+	if _bowed != _bow_want:
+		_bowed = move_toward(_bowed, _bow_want, delta * 0.8)
+		_update()
 	if not _moving:
+		if _bowed == _bow_want:
+			set_process(false)
 		return
 	var to := _goal - centre
 	to.y = 0
 	if to.length() < 0.5:
 		_moving = false
-		set_process(false)
 		return
 	centre += to.normalized() * minf(_speed * delta, to.length())
 	_frame += 1

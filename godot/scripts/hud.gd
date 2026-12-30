@@ -2,6 +2,8 @@ extends CanvasLayer
 ## HUD mirroring the website: top bar (Timeline Hub, zoom, speed, skip, scripture), narration box with Next,
 ## goal banner, action bar, day label, scripture scroll, timeline hub and a fade veil.
 
+const Gfx := preload("res://scripts/gfx.gd")
+
 signal advance_requested
 signal skip_requested
 signal action_requested(name: String)
@@ -212,9 +214,10 @@ func _ready() -> void:
 	# ---- narration panel
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_panel.offset_left = 110
-	_panel.offset_right = -110
-	_panel.offset_top = -200
+	_panel.offset_left = 196          # clear of the map in the corner, however tall the box grows
+	_panel.offset_right = -50
+	_panel.offset_top = -170
+	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN          # a long verse makes the box taller instead of being cut off
 	_panel.offset_bottom = -22
 	_panel.add_theme_stylebox_override("panel", _style(Color(0.05, 0.045, 0.08, 0.84), Color(0.85, 0.7, 0.35, 0.65), 10, 18))
 	root.add_child(_panel)
@@ -226,6 +229,8 @@ func _ready() -> void:
 	_text = RichTextLabel.new()
 	_text.bbcode_enabled = true
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_text.fit_content = true
+	_text.scroll_active = false
 	_text.add_theme_font_size_override("normal_font_size", 25)
 	_text.add_theme_font_size_override("italics_font_size", 25)
 	v.add_child(_text)
@@ -269,6 +274,16 @@ func _ready() -> void:
 	stack.add_child(_btn("Next day  >>", func(): skipday_pressed.emit(), 150))
 	stack.add_child(_btn("Calendar  [L]", func(): toggle_calendar(), 150))
 	stack.add_child(_auto_btn)
+	var gfx_row := HBoxContainer.new()
+	stack.add_child(gfx_row)
+	var shown := _btn("Graphics %d" % Gfx.level(), func() -> void: pass, 82)
+	var turn := func(by: int) -> void:
+		Gfx.change(by)
+		shown.text = "Graphics %d" % Gfx.level()
+		Gfx.apply(get_parent())
+	gfx_row.add_child(_btn("-", turn.bind(-1), 30))
+	gfx_row.add_child(shown)
+	gfx_row.add_child(_btn("+", turn.bind(1), 30))
 	_info = Label.new()
 	_info.add_theme_font_size_override("font_size", 15)
 	_info.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))

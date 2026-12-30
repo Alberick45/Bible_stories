@@ -45,10 +45,13 @@ var show_coming_soon: bool = false
 var chapters: Dictionary = {}
 var scripture: Dictionary = {}
 var interludes: Dictionary = {}
+var titles: Dictionary = {}           # titles of the chapters whose titles come with the story data
+var looks: Dictionary = {}            # how those chapters look: {theme, player, shirt, hour, trees, fauna, relief}
 var current_chapter: String = ""
 var completed: Dictionary = {}  # chapter_id -> true
 var tts_enabled: bool = false
 var came_from_intro := false
+var profile_asked := false     # "Who is playing?" is asked once each time the game is started
 
 # ---- the calendar (see biblecal.gd): the current date in the story, carried from one chapter to the next
 const BibleCal := preload("res://scripts/biblecal.gd")
@@ -71,6 +74,8 @@ func _ready() -> void:
 	chapters = data["chapters"]
 	scripture = data.get("scripture", {})
 	interludes = data.get("interludes", {})
+	titles = data.get("titles", {})
+	looks = data.get("looks", {})
 	_load_release()
 
 ## data/release.json says which chapters players can open and what is "coming soon". No file means everything is released.
@@ -96,14 +101,16 @@ func next_released_after(id: String) -> String:
 	return ""
 
 func title_of(id: String) -> String:
-	return CHAPTER_TITLES.get(id, id.capitalize())
+	return CHAPTER_TITLES.get(id, titles.get(id, id.capitalize()))
 
 func cal_abs() -> int:
 	return BibleCal.to_abs(cal_y, cal_m, cal_d)
 
 ## Called when a chapter begins: moves the date to the chapter's own date and returns how many days passed since the last chapter (0 if none).
 func cal_enter(id: String) -> int:
-	var a := BibleCal.anchor(id)
+	var a: Array = BibleCal.anchor(id)
+	if a.is_empty():
+		a = looks.get(id, {}).get("date", [])          # later books bring their own (approximate) dates
 	if a.is_empty():
 		return 0
 	var gap := 0
@@ -130,6 +137,7 @@ func start_chapter(id: String) -> void:
 
 func finish_chapter() -> void:
 	completed[current_chapter] = true
+	preload("res://scripts/scores.gd").mark_completed(current_chapter)
 	var nxt := next_released_after(current_chapter)
 	if nxt != "":
 		cal_flow = true

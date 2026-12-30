@@ -28,6 +28,8 @@ static func _mat(c: Color, rough := 0.9, glow := 0.0) -> StandardMaterial3D:
 		m.emission_enabled = true
 		m.emission = c
 		m.emission_energy_multiplier = glow
+	elif rough >= 0.85:
+		preload("res://scripts/scenery.gd").detail(m)
 	return m
 
 static func _limb(parent: Node3D, a: Vector3, b: Vector3, r0: float, r1: float, mat: Material) -> void:

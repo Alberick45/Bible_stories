@@ -49,7 +49,9 @@ func on_marker(ch, _idx: int) -> void:
 			(r as Node3D).hold("pray")
 	elif _done.has("up") and not _done.has("climbed"):
 		_done["climbed"] = true
-		_to_summit(ch)
+		Exodus.pillar(ch, peak, false)
+		tablets.global_position = Kit.ground(peak + Vector3(2.0, 0, 3.0))
+		tablets.rotation.z = 0.0
 
 func on_beat(ch, _i: int, b: Dictionary) -> void:
 	if b["type"] == "interactive":
@@ -58,7 +60,7 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 			_done["calf"] = true
 		elif ins.contains("Hew"):
 			_done["up"] = true
-			ch.goal_override = {"pos": Kit.ground(camp + Vector3(30.0, 0, -30.0)), "kind": "none"}
+			ch.goal_override = {"pos": Kit.ground(peak + Vector3(-6.0, 0, 5.0)), "kind": "none"}     # walk up: the goal is on the summit
 			ch.sky.hour = 6.0
 		return
 	var t: String = b["text"]
@@ -89,18 +91,6 @@ func _down(ch) -> void:
 		if is_instance_valid(tablets):
 			tablets.rotation.z = 1.2           # the tables are cast down and broken
 			tablets.position.y -= 0.35)
-
-func _to_summit(ch) -> void:
-	await ch.hud.fade_out(1.0).finished
-	if not is_instance_valid(ch):
-		return
-	ch.player.global_position = Kit.ground(peak + Vector3(-3.0, 0, 3.0)) + Vector3(0, 0.4, 0)
-	ch.player.velocity = Vector3.ZERO
-	ch.player.yaw = Kit.yaw_to(peak, peak + Vector3(5.0, 0, 0))
-	ch.hud.fade_in(1.2)
-	Exodus.pillar(ch, peak, false)
-	tablets.global_position = Kit.ground(peak + Vector3(2.0, 0, 3.0))
-	tablets.rotation.z = 0.0
 
 ## The multitude: far more people than the few who step forward to speak.
 func _crowds(ch) -> void:

@@ -2,7 +2,10 @@
 // Run from repo root after export_story.mjs:  node tools/generate_voices.mjs
 // First run downloads the model (~90 MB) from Hugging Face; later runs reuse the cache and skip finished files.
 import { KokoroTTS } from 'kokoro-js';
-import { readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const story = JSON.parse(readFileSync('godot/data/story.json', 'utf8'));
 const outDir = 'godot/assets/voice';
@@ -25,7 +28,14 @@ for (const j of jobs) {
     const text = j.text.replace(/\.\.\.$/, '.').replace(/^\.\.\./, '');
     try {
       const audio = await tts.generate(text, { voice: j.voice, speed: j.speed });
-      await audio.save(path);
+      if (path.endsWith('.ogg')) {            // needs ffmpeg on the PATH
+        const wav = join(tmpdir(), `kokoro-${process.pid}.wav`);
+        await audio.save(wav);
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-c:a', 'libvorbis', '-q:a', '3', path]);
+        rmSync(wav);
+      } else {
+        await audio.save(path);
+      }
     } catch (e) {
       // e.g. the Babel "confused tongues" lines in Greek/Latin: the game falls back to the system voice for these.
       console.warn(`skipped "${text.slice(0, 40)}": ${e.message}`);

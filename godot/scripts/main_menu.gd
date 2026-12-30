@@ -3,6 +3,9 @@ extends Control
 
 const UiSfx := preload("res://scripts/ui_sfx.gd")
 const Quiz := preload("res://scripts/quiz.gd")
+const Ages := preload("res://scripts/ages.gd")
+const Gfx := preload("res://scripts/gfx.gd")
+const Profiles := preload("res://scripts/profiles.gd")
 const Scores := preload("res://scripts/scores.gd")
 const Online := preload("res://scripts/online.gd")
 const GOLD := Color(0.96, 0.78, 0.36)
@@ -22,6 +25,8 @@ var _par := Vector2.ZERO
 var _stars: Array = []
 var _dust: CPUParticles2D
 var _resume_btn: Button
+var _age_btn: Button
+var _corner: Button = null          # the current player's picture, top right
 var _voice_btn: Button
 var _resume_id := ""
 
@@ -62,6 +67,12 @@ func _ready() -> void:
 	if GameState.show_coming_soon:
 		GameState.show_coming_soon = false
 		_show_banner()
+	if GameState.profile_asked:          # back from a chapter: the same player, their progress and picture
+		_load_progress()
+		_add_corner()
+	if not GameState.profile_asked:          # each time the game starts: who is playing?
+		GameState.profile_asked = true
+		_show_players()
 	if GameState.came_from_intro:      # the light of the opening melts into the title
 		GameState.came_from_intro = false
 		var veil := ColorRect.new()
@@ -231,7 +242,7 @@ func _build_main() -> void:
 	title.add_theme_constant_override("shadow_offset_y", 5)
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "WALK THROUGH GENESIS AND EXODUS"
+	sub.text = "THE OLD TESTAMENT  ·  AND THE FOUR GOSPELS"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 16)
 	sub.add_theme_color_override("font_color", Color(0.95, 0.85, 0.7, 0.85))
@@ -244,10 +255,27 @@ func _build_main() -> void:
 	_resume_btn = _button("BEGIN THE JOURNEY", _on_resume, true)
 	box.add_child(_resume_btn)
 	box.add_child(_button("CHAPTERS", _open_picker))
+	_age_btn = _button(_player_text(), _show_players)
+	box.add_child(_age_btn)
 	box.add_child(_button("BIBLE TRIVIA", _open_trivia))
 	_voice_btn = _button("", _toggle_voice)
 	box.add_child(_voice_btn)
 	_refresh_voice()
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	box.add_child(row)
+	var shown := _button(Gfx.label(), func() -> void: pass)
+	shown.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var lower := _button("−", func() -> void:
+		Gfx.change(-1)
+		shown.text = Gfx.label())
+	var higher := _button("+", func() -> void:
+		Gfx.change(1)
+		shown.text = Gfx.label())
+	for b: Button in [lower, shown, higher]:
+		row.add_child(b)
+	lower.custom_minimum_size.x = 56.0
+	higher.custom_minimum_size.x = 56.0
 	box.add_child(_button("CREDITS", _open_credits))
 	box.add_child(_button("REPLAY INTRO", func(): get_tree().change_scene_to_file("res://scenes/intro.tscn")))
 	if not OS.has_feature("web"):
@@ -315,7 +343,7 @@ func _build_picker() -> void:
 	back.custom_minimum_size = Vector2(150, 50)
 	head.add_child(back)
 	var h := Label.new()
-	h.text = "CHOOSE A CHAPTER"
+	h.text = "THE BIBLE  ·  CHOOSE A CHAPTER"
 	h.add_theme_font_size_override("font_size", 38)
 	h.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
 	h.add_theme_color_override("font_outline_color", Color(0.25, 0.1, 0.02))
@@ -326,6 +354,8 @@ func _build_picker() -> void:
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(150, 0)
 	head.add_child(spacer)
+	var books := HFlowContainer.new()
+	col.add_child(books)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -344,6 +374,27 @@ func _build_picker() -> void:
 		var bk: Dictionary = book
 		n += 1
 		_grid.add_child(_soon_card(String(bk.get("title", "")), String(bk.get("ref", "")), String(bk.get("note", "Planned")), n))
+	var first := _book_starts(GameState.order)
+	for book: String in first:
+		var at: int = first[book]
+		books.add_child(_book_button(book, func() -> void: _scroll.scroll_vertical = int((_grid.get_child(at) as Control).position.y)))
+
+## The book each chapter belongs to (from its reference), with the index of the first chapter of each.
+func _book_starts(ids: Array) -> Dictionary:
+	var re := RegEx.create_from_string("^([1-3] )?[A-Za-z]+( of [A-Z][a-z]+)?")
+	var out := {}
+	for i in ids.size():
+		var found := re.search(String(_split_title(String(ids[i]))[1]))
+		if found != null and not out.has(found.get_string()):
+			out[found.get_string()] = i
+	return out
+
+func _book_button(text: String, jump: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.add_theme_font_size_override("font_size", 16)
+	b.pressed.connect(jump)
+	return b
 
 ## A greyed-out card for something that is not playable yet.
 func _soon_card(title: String, ref: String, note: String, n: int) -> Control:
@@ -525,12 +576,25 @@ func _trivia_line(text: String, size: int) -> void:
 
 func _show_quiz_list() -> void:
 	_clear_trivia()
+	var books := HFlowContainer.new()
+	_trivia_box.add_child(books)
+	var starts := _book_starts(GameState.released)
+	var rows := {}               # chapter index -> its button, for the book jumps
+	var scroll := _trivia_box.get_parent() as ScrollContainer
+	var index := -1
 	for id in GameState.released:
+		index += 1
 		var total := Quiz.questions_for(id).size()
 		if total == 0:
 			continue
 		var best := Scores.best(id)
-		_trivia_box.add_child(_button("%s      %s" % [GameState.title_of(id), "best %d / %d" % [best, total] if best >= 0 else "not played"], _start_quiz.bind(String(id))))
+		var row := _button("%s      %s" % [GameState.title_of(id), "best %d / %d" % [best, total] if best >= 0 else "not played"], _start_quiz.bind(String(id)))
+		rows[index] = row
+		_trivia_box.add_child(row)
+	for book: String in starts:
+		if rows.has(starts[book]):
+			var row: Control = rows[starts[book]]
+			books.add_child(_book_button(book, func() -> void: scroll.scroll_vertical = int(row.position.y)))
 
 func _start_quiz(id: String) -> void:
 	var q: CanvasLayer = Quiz.open(self, id)
@@ -543,7 +607,13 @@ func _show_leaderboard() -> void:
 	_trivia_line("Best players in the world", 28)
 	var world := VBoxContainer.new()
 	_trivia_box.add_child(world)
-	_fill_world(world, _trivia_view)
+	if Ages.online_allowed():
+		_fill_world(world, _trivia_view)
+	else:
+		var note := Label.new()
+		note.text = "The worldwide board is for ages 13 and up."
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		world.add_child(note)
 	_trivia_line("Best players on this computer", 28)
 	var rows := Scores.table()
 	if rows.is_empty():
@@ -583,6 +653,42 @@ func _fill_world(world: VBoxContainer, view: int) -> void:
 		l.add_theme_font_size_override("font_size", 22)
 		l.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
 		world.add_child(l)
+
+# ---------------------------------------------------------------- who is playing
+
+func _player_text() -> String:
+	var p := Scores.profile(Scores.active())
+	return "WHO IS PLAYING?" if p.is_empty() else "PLAYER: %s" % Profiles.describe(p).to_upper()
+
+func _show_players() -> void:
+	var before := Scores.active()
+	var chooser := Profiles.open(self)
+	await chooser.closed
+	_age_btn.text = _player_text()
+	_load_progress()
+	_add_corner()
+
+func _add_corner() -> void:
+	if _corner != null:
+		_corner.queue_free()
+	var me := Scores.profile(Scores.active())
+	if me.is_empty():
+		return
+	_corner = Button.new()
+	_corner.flat = true
+	_corner.tooltip_text = "Switch player"
+	_corner.custom_minimum_size = Vector2(84, 84)
+	_corner.add_child(Profiles.circle(String(me["avatar"]), 84))
+	_corner.pressed.connect(_show_players)
+	add_child(_corner)
+	_corner.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 20)
+
+## Each player has their own finished chapters, kept between visits.
+func _load_progress() -> void:
+	if Scores.active() > 0:
+		GameState.completed = Scores.completed()
+	_resume_id = _find_resume()
+	_refresh_resume()
 
 ## Shown once after the last playable chapter: the rest of the story is coming soon.
 func _show_banner() -> void:

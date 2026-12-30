@@ -2,6 +2,7 @@ extends RefCounted
 ## The only network code in the game: the worldwide trivia leaderboard (see CLAUDE.md). It talks to one address, ours,
 ## and sends only a player's nickname, a random id and trivia scores. Nothing is sent until a nickname has been chosen.
 
+const Ages := preload("res://scripts/ages.gd")
 const Scores := preload("res://scripts/scores.gd")
 
 static var url := "https://br-winter-flower-bh8d6y22-leaderboard.compute.c-10.eu-central-1.aws.neon.tech"    # "" = offline (tests)
@@ -26,10 +27,12 @@ static func _send(tree: SceneTree, path: String, method: HTTPClient.Method, body
 static func sync(tree: SceneTree) -> void:
 	var name := Scores.player_name()
 	var mine := Scores.mine()
-	if url == "" or name == "" or mine.is_empty():
+	if url == "" or name == "" or mine.is_empty() or not Ages.online_allowed():
 		return
 	await _send(tree, "/scores", HTTPClient.METHOD_POST, JSON.stringify({"id": Scores.player_id(), "name": name, "scores": mine}))
 
 ## [{name, total, chapters}] from the whole world, or null when offline.
 static func top(tree: SceneTree) -> Variant:
+	if not Ages.online_allowed():          # under-13s neither send nor fetch (see ages.gd)
+		return null
 	return await _send(tree, "/top", HTTPClient.METHOD_GET, "")

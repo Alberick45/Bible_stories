@@ -8,6 +8,7 @@ const Kit := preload("res://scripts/kit.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 const Sfx := preload("res://scripts/sfx.gd")
 const Waters := preload("res://scripts/waters.gd")
+const ActionPlay := preload("res://scripts/action.gd")
 
 var camp: Vector3
 var rock: Vector3
@@ -79,10 +80,10 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 		elif ins.contains("rock"):
 			_done["rock"] = true
 			_gather(ch)
-			ch.goal_override = {"pos": rock + Vector3(6.0, 0, 3.0), "kind": "none"}
+			ActionPlay.take_over(ch, "smite", Kit.ground(rock) + Vector3(0.4, 0.0, 3.4), 1.6)
 		elif ins.contains("hill"):
 			_done["hill"] = true
-			ch.goal_override = {"pos": Kit.ground(peak + Vector3(-8.0, 0, 0)), "kind": "none"}
+			ActionPlay.take_over(ch, "raise", Kit.ground(peak + Vector3(-30.0, 0, 20.0)))
 		return
 	var t: String = b["text"]
 	if t.contains("Then came Amalek") and not _done.has("amalek"):

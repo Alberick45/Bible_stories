@@ -17,8 +17,25 @@ float noise(vec2 p) {
 	return mix(mix(hash2(i), hash2(i + vec2(1, 0)), f.x), mix(hash2(i + vec2(0, 1)), hash2(i + vec2(1, 1)), f.x), f.y);
 }
 
+// one Gerstner wave: adds its push to the point and its slope to the two tangents
+vec3 wave(vec2 dir, float length_m, float steep, vec2 p, inout vec3 tangent, inout vec3 binormal) {
+	float k = 6.28318 / length_m;
+	vec2 d = normalize(dir);
+	float f = k * dot(d, p) - sqrt(9.8 * k) * 0.6 * TIME;
+	float a = steep / k;
+	tangent += vec3(-d.x * d.x * steep * sin(f), d.x * steep * cos(f), -d.x * d.y * steep * sin(f));
+	binormal += vec3(-d.x * d.y * steep * sin(f), d.y * steep * cos(f), -d.y * d.y * steep * sin(f));
+	return vec3(d.x * a * cos(f), a * sin(f), d.y * a * cos(f));
+}
+
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 tangent = vec3(1.0, 0.0, 0.0);
+	vec3 binormal = vec3(0.0, 0.0, 1.0);
+	vec3 push = wave(vec2(1.0, 0.3), 23.0, 0.03, wpos.xz, tangent, binormal);
+	push += wave(vec2(-0.4, 1.0), 15.0, 0.025, wpos.xz, tangent, binormal);
+	VERTEX += push;
+	NORMAL = normalize(cross(binormal, tangent));
 }
 
 void fragment() {

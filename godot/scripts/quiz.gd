@@ -6,6 +6,9 @@ signal closed
 
 const Scores := preload("res://scripts/scores.gd")
 const Online := preload("res://scripts/online.gd")
+const UiSfx := preload("res://scripts/ui_sfx.gd")
+const Ages := preload("res://scripts/ages.gd")
+const Feedback := preload("res://scripts/feedback.gd")
 const DATA := "res://data/trivia.json"
 const GOLD := Color(0.96, 0.78, 0.36)
 
@@ -117,7 +120,10 @@ func _answer(text: String) -> void:
 	var ok := text == _right
 	if ok:
 		score += 1
+	Feedback.mark(self, ok)
 	for b in _answers:
+		if b.text == text:
+			Feedback.react(b, ok)
 		b.disabled = true
 		if b.text == _right:
 			b.add_theme_color_override("font_disabled_color", Color(0.5, 0.95, 0.5))
@@ -143,7 +149,9 @@ func _show_result() -> void:
 	_label("%d / %d" % [score, questions.size()], 64, GOLD)
 	_label("Well done!" if score == questions.size() else "Keep walking through the story.", 22, Color.WHITE)
 	_done = true
-	if Scores.player_name() == "":
+	if score * 5 >= questions.size() * 4:          # four out of five or better
+		UiSfx.play(self, "cheer", -5.0)
+	if Scores.player_name() == "" and Ages.online_allowed():
 		_label("Pick a nickname (not your real name). It appears with your score on the worldwide leaderboard.\nLeave it empty to stay off it.", 16, Color(1, 1, 1, 0.7))
 		_name_edit = LineEdit.new()
 		_name_edit.max_length = 16

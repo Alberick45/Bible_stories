@@ -44,7 +44,7 @@ func build(ch) -> void:
 		brothers.append(b)
 	dothan = Props.flat(_taken, 105.0, -90.0, 40.0, 26.0)
 	pit_pos = Kit.ground(dothan + Vector3(14, 0, 7))
-	Kit.pit(ch, pit_pos)
+	preload("res://scripts/walls.gd").line_pit(ch, Kit.Terrain.pits[0])          # a real pit (data/pits.json)
 	for i in 10:
 		var s: Node3D = Fauna.create("sheep" if i % 4 else "goat")
 		var p := Kit.ground(dothan + Vector3(rng.randf_range(-14, 14), 0, rng.randf_range(-14, 8)))
@@ -214,8 +214,9 @@ func _strip(ch) -> void:
 	await ch.hud.fade_out(0.5).finished
 	if not is_instance_valid(ch):
 		return
-	var p := Kit.ground(pit_pos + Vector3(-4, 0, 0))
-	ch.player.global_position = p + Vector3(0, 0.4, 0)
+	var hole: Dictionary = Kit.Terrain.pits[0]
+	var p := Vector3(float(hole["x"]) - float(hole["r"]) - 4.6, float(hole["rim"]) + 0.2, float(hole["z"]))
+	ch.player.global_position = p
 	ch.player.velocity = Vector3.ZERO
 	ch.player.yaw = Kit.yaw_to(p, pit_pos)
 	ch.player.pitch = 0.5
@@ -226,7 +227,20 @@ func _strip(ch) -> void:
 		(brothers[i] as Node3D).gesture("angry")
 	_coat = _make_coat(ch, brothers[0])
 	ch.hud.fade_in(0.7)
-	Kit.act(ch, "sleep", 14.0)
+	for i in brothers.size():          # the brothers stand round the brink
+		var a := i * TAU / brothers.size()
+		(brothers[i] as Node3D).global_position = Vector3(float(hole["x"]) + cos(a) * (float(hole["r"]) + 2.2), float(hole["rim"]), float(hole["z"]) + sin(a) * (float(hole["r"]) + 2.2))
+	await ch.get_tree().create_timer(1.6).timeout          # "and cast him into a pit"
+	if not is_instance_valid(ch):
+		return
+	Props.bubble(brothers[1], "Cast him in!", 2.5, 2.4)
+	ch.player.pitch = 1.05
+	ch.player.cam_distance = 9.0
+	var bottom := Vector3(float(hole["x"]), float(hole["floor"]) + 0.1, float(hole["z"]))
+	var fall: Tween = ch.create_tween()
+	fall.tween_property(ch.player, "global_position", bottom + Vector3(-1.0, float(hole["depth"]) + 1.5, 0), 0.5)
+	fall.tween_property(ch.player, "global_position", bottom, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	Kit.act(ch, "sleep", 12.0)
 
 func _make_coat(ch, holder: Node3D) -> Node3D:
 	var c := Node3D.new()
@@ -274,6 +288,10 @@ func _caravan(ch) -> void:
 	tw.tween_callback(func(): Sfx.play_chime(ch))
 	tw.tween_interval(3.0)
 	# Joseph is lifted out of the pit and led away behind the camels
+	tw.tween_callback(func() -> void:          # drawn up out of the pit
+		ch.player.pitch = 0.35
+		ch.player.cam_distance = 6.5)
+	tw.tween_property(ch.player, "global_position", ch.player.global_position + Vector3(-2.0, 6.5, 0), 1.2)
 	tw.tween_property(ch.player, "global_position", Kit.ground(stop + Vector3(-2.5, 0, -0.5)) + Vector3(0, 0.4, 0), 2.0)
 	tw.tween_interval(1.5)
 	for m in merchants:

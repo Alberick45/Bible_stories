@@ -6,6 +6,8 @@ const CELLS := 200
 const WATER_LEVEL := -2.6
 
 static var relief := 1.0
+static var mountain := {}          # a climbable mountain for the current chapter (data/mountains.json): {x, z, r, h}
+static var pits: Array = []          # deep pits dug for the chapter (data/pits.json): {x, z, r, depth, raise, floor, rim}
 static var platforms: Array = []     # solid ground raised on purpose (the dry path through the Red Sea): {x0, z0, x1, z1, y}
 static var features: Array = []      # rivers, lakes and seas cut into the ground for the current chapter (data/waters.json)
 
@@ -17,6 +19,12 @@ static var features: Array = []      # rivers, lakes and seas cut into the groun
 static func load_waters(id: String) -> void:
 	features = []
 	platforms = []
+	var m: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/mountains.json"))
+	mountain = (m as Dictionary).get(id, {}) if m is Dictionary else {}
+	pits = []
+	load("res://scripts/roads.gd").segments = []
+	var holes: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/pits.json"))
+	var dug: Array = (holes as Dictionary).get(id, []) if holes is Dictionary else []
 	var f := FileAccess.open("res://data/waters.json", FileAccess.READ)
 	if f == null:
 		return
@@ -24,6 +32,11 @@ static func load_waters(id: String) -> void:
 	if v is Dictionary:
 		var d: Dictionary = v
 		features = d.get(id, [])
+	for hole: Dictionary in dug:          # measured from the ground as it was before digging
+		var level := height(float(hole["x"]), float(hole["z"]))
+		hole["floor"] = maxf(level - float(hole["depth"]), WATER_LEVEL + 0.5)
+		hole["rim"] = level + float(hole["raise"])
+		pits.append(hole)
 
 static func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
 	var ab := b - a
@@ -69,14 +82,49 @@ static func _carve(h: float, x: float, z: float) -> float:
 				h = lerpf(h, target, w)
 	return h
 
+## Is this spot in (or on the rim of) a dug pit? Nothing grows there.
+static func in_pit(x: float, z: float) -> bool:
+	for hole: Dictionary in pits:
+		if Vector2(x - float(hole["x"]), z - float(hole["z"])).length() < float(hole["r"]) + 4.8:
+			return true
+	return false
+
+## The flat top of the chapter's mountain (the middle of it).
+static func peak() -> Vector3:
+	return Vector3(float(mountain["x"]), height(float(mountain["x"]), float(mountain["z"])), float(mountain["z"]))
+
+## Raise the ground into the mountain: a flat top (so altars and people stand level) and slopes a player can walk up.
+static func _raise(h: float, x: float, z: float) -> float:
+	var r := float(mountain["r"])
+	var d := Vector2(x - float(mountain["x"]), z - float(mountain["z"])).length()
+	if d >= r:
+		return h
+	var top := r * 0.22
+	var s := 1.0 - smoothstep(top, r, d)
+	# gullies and ridges running down from the top, plus broken ground; both fade out at the foot and on the summit
+	var a := atan2(z - float(mountain["z"]), x - float(mountain["x"]))
+	var rough := (absf(sin(a * 5.0 + sin(d * 0.11) * 1.3)) * 3.2 - 1.8 + sin(x * 0.31) * cos(z * 0.27) * 0.9) * s * (1.0 - s) * 2.0
+	return lerpf(h, float(mountain["h"]), s) + rough
+
 static func height(x: float, z: float) -> float:
 	var h := sin(x * 0.015) * cos(z * 0.015) * 6.5 \
 		+ sin(x * 0.05 + z * 0.03) * 1.8 \
 		+ cos(x * 0.1) * sin(z * 0.08) * 0.5
 	var flat := smoothstep(6.0, 34.0, Vector2(x, z).length())
 	h = h * relief * flat
+	if not mountain.is_empty():
+		h = _raise(h, x, z)
 	if not features.is_empty():
 		h = _carve(h, x, z)
+	for hole: Dictionary in pits:          # a flat-floored pit inside a low mound: a walkable slope up, a sheer drop in
+		var d := Vector2(x - float(hole["x"]), z - float(hole["z"])).length()
+		var r := float(hole["r"])
+		if d < r + 1.3:
+			h = float(hole["floor"])
+		elif d < r + 3.9:
+			h = lerpf(float(hole["floor"]), float(hole["rim"]), (d - r - 1.3) / 2.6)
+		elif d < r + 16.0:
+			h = lerpf(float(hole["rim"]), h, smoothstep(r + 6.0, r + 16.0, d))
 	for pl in platforms:
 		if x >= float(pl["x0"]) and x <= float(pl["x1"]) and z >= float(pl["z0"]) and z <= float(pl["z1"]):
 			h = maxf(h, float(pl["y"]))

@@ -56,9 +56,10 @@ void sky() {
 			col += vec3(0.9, 0.95, 1.0) * s * star_strength * tw * smoothstep(0.0, 0.15, h) * 2.0;
 		}
 		// Clouds on a projected plane.
-		if (cloud_amount > 0.0 && h > 0.015) {
+		float cover = max(cloud_amount, 0.24);   // a few fair-weather clouds even on a clear day
+		if (h > 0.015) {
 			vec2 uv = d.xz / (h + 0.22) * 1.3 + vec2(TIME * 0.006, TIME * 0.002);
-			float c = smoothstep(1.0 - cloud_amount, 1.0 - cloud_amount * 0.3 + 0.05, fbm(uv));
+			float c = smoothstep(1.0 - cover, 1.0 - cover * 0.3 + 0.05, fbm(uv + fbm(uv * 2.7) * 0.25));
 			vec3 cc = mix(vec3(0.62, 0.66, 0.74), vec3(1.0), smoothstep(0.0, 0.5, h + 0.3));
 			col = mix(col, cc * brightness, c * smoothstep(0.015, 0.2, h) * 0.9);
 		}

@@ -9,6 +9,8 @@ const Kit := preload("res://scripts/kit.gd")
 const Fauna := preload("res://scripts/fauna.gd")
 const Sfx := preload("res://scripts/sfx.gd")
 const World := preload("res://scripts/world.gd")
+const ActionPlay := preload("res://scripts/action.gd")
+const HOLD := "Hold on to him! Do not let him go."
 
 const MEN := ["nimrod", "builder", "cain", "abel", "nimrod", "builder"]
 
@@ -32,6 +34,11 @@ func build(ch) -> void:
 	far_bank = Kit.ground(ford + Vector3(0, 0, 16.0))
 	esau_pos = Kit.ground(ford + Vector3(0, 0, 120.0))
 	_river(ch)
+	ch.beats = ch.beats.duplicate()          # the wrestle is the player's own: a task of its own in the middle of the story
+	for i in ch.beats.size():
+		if String(ch.beats[i].get("text", "")).contains("wrestled a man"):
+			ch.beats.insert(i + 1, {"type": "interactive", "action": "", "target": "marker", "count": 1, "instruction": HOLD})
+			break
 	# the household: two wives, children, servants, flocks, camels
 	var cast := ["eve", "eve", "isaac", "abel", "isaac", "abel", "cain", "builder"]
 	for i in cast.size():
@@ -92,6 +99,10 @@ func map_pins(_ch) -> Array:
 
 func on_beat(ch, _i: int, b: Dictionary) -> void:
 	if b["type"] != "narrative":
+		if String(b.get("instruction", "")) == HOLD:
+			_wrestling = false          # the player takes over
+			ch.goal_override = {"points": [Vector3(far_bank.x, -80.0, far_bank.z)], "kind": "none"}
+			_take_hold(ch)
 		return
 	var t: String = b["text"]
 	if t.contains("angels of God met him") and not _done.has("angels"):
@@ -196,6 +207,16 @@ func _alone(ch) -> void:
 	_aura.position = Vector3(0, 2.2, 0)
 	wrestler.add_child(_aura)
 	ch.hud.fade_in(1.0)
+
+func _take_hold(ch: Node) -> void:
+	for i in 6:
+		await ch.get_tree().process_frame
+		if not is_instance_valid(ch):
+			return
+		if not ch.goal_markers.is_empty():
+			wrestler.visible = true
+			ActionPlay.open(ch, "wrestle", wrestler, ch.goal_markers[0])
+			return
 
 ## The two grapple face to face until the day breaks: a blow, a pause, another.
 func _grapple(ch) -> void:

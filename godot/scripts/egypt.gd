@@ -13,6 +13,9 @@ const GOLD := Color("e0b43a")
 const BLUE := Color("2f6fa8")
 const RED := Color("a8402e")
 
+const Walls := preload("res://scripts/walls.gd")
+const Bake := preload("res://scripts/bake.gd")
+
 static func _ground(p: Vector3) -> Vector3:
 	return Vector3(p.x, Terrain.height(p.x, p.z), p.z)
 
@@ -116,6 +119,25 @@ static func palace(parent: Node3D, pos: Vector3, face: float = 0.0) -> Dictionar
 		lamp.position = Vector3(6.5 * s, 3.0, -6.0)
 		n.add_child(lamp)
 		Props.box(n, Vector3(0.7, 1.4, 0.7), Vector3(6.5 * s, 1.6, -6.0), GOLD.darkened(0.2))
+	# the outer courtyard wall: battlements, corner towers, and a wide gate before the door
+	var court := Node3D.new()
+	n.add_child(court)
+	var stone := Color("c3a873")
+	for x in [-18.0, 18.0]:
+		for i in 11:
+			var z := -14.0 + i * 3.4
+			Walls.block(court, Vector3(1.2, 6.0, 3.5), Vector3(x, 1.8, z), 0.0, stone)
+			Walls.block(court, Vector3(1.3, 0.7, 1.4), Vector3(x, 5.1, z), 0.0, stone, false)
+	for i in 11:
+		var x := -17.0 + i * 3.4
+		Walls.block(court, Vector3(3.5, 6.0, 1.2), Vector3(x, 1.8, -15.5), 0.0, stone)
+		if absf(x) > 5.0:
+			Walls.block(court, Vector3(3.5, 6.0, 1.2), Vector3(x, 1.8, 21.0), 0.0, stone)
+			Walls.block(court, Vector3(1.4, 0.7, 1.3), Vector3(x, 5.1, 21.0), 0.0, stone, false)
+	for x in [-18.0, -6.0, 6.0, 18.0]:
+		Walls.block(court, Vector3(3.0, 9.0, 3.0), Vector3(x, 3.0, 21.0), 0.0, stone.darkened(0.06))
+	Walls.block(court, Vector3(10.0, 1.2, 1.6), Vector3(0, 6.6, 21.0), 0.0, stone.darkened(0.12), false)
+	Bake.merge(court, 280.0)
 	Props.solid(n, Vector3(26.0, 1.2, 20.0), Vector3(0, -0.55, 0))
 	Props.solid(n, Vector3(24.0, 7.0, 1.0), Vector3(0, 4.0, -9.0))
 	for s in [-1, 1]:

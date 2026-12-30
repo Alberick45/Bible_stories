@@ -13,6 +13,7 @@ const ROAD_X0 := 34.0
 const ROAD_X1 := 122.0
 const ROAD_HALF := 6.0
 const ROAD_TOP := -2.2
+const ActionPlay := preload("res://scripts/action.gd")
 
 var shore: Vector3
 var far: Vector3
@@ -82,6 +83,9 @@ func map_pins(_ch) -> Array:
 func on_beat(ch, _i: int, b: Dictionary) -> void:
 	if b["type"] == "interactive":
 		var ins := String(b["instruction"])
+		if ins.contains("rod over the sea"):
+			var seaward := Vector3(far.x - shore.x, 0, far.z - shore.z).normalized()
+			ActionPlay.take_over(ch, "raise", shore + seaward * 16.0, 12.0)          # out in front of the people
 		if ins.contains("Cross"):
 			ch.goal_override = {"pos": far, "kind": "none"}
 		return

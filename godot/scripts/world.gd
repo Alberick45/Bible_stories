@@ -5,6 +5,9 @@ extends RefCounted
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
 const City := preload("res://scripts/city.gd")
+const Walls := preload("res://scripts/walls.gd")
+const Bake := preload("res://scripts/bake.gd")
+const Roads := preload("res://scripts/roads.gd")
 const Npc := preload("res://scripts/npc.gd")
 const Multitude := preload("res://scripts/multitude.gd")
 
@@ -49,19 +52,28 @@ static func villages(ch, count: int, seed_i: int, avoid: Array, names: Array, pe
 		taken.append(site)
 		var idx := out.size()
 		village(ch, site, rng, idx, idx < people_in)
+		var wall := Node3D.new()
+		wall.position = Vector3(site.x, 0, site.z)
+		ch.add_child(wall)          # a town wall with a gate on every side, one facing the middle of the land
+		Walls.ring(wall, Vector3.ZERO, 22.5, 2.8, Color("b7a077"), 4, true, [], atan2(-site.z, -site.x))
+		var inward := Vector3(-site.x, 0, -site.z).normalized()          # a road from the gate toward the middle of the land
+		Roads.lay(ch, site + inward * 23.0, Vector3.ZERO, 3.2, avoid + [site], 31 + idx)
 		out.append({"pos": site, "col": Color("c9985a"), "kind": "place", "label": names[idx % names.size()]})
 	return out
 
 ## One village: houses facing a central fire, a well or two haystacks, and (optionally) a few villagers going about their day.
 static func village(ch, site: Vector3, rng: RandomNumberGenerator, idx: int, with_people: bool) -> void:
 	var n := 8 + rng.randi() % 5
+	var streets := Node3D.new()          # all the houses together, so they can be drawn as one
+	ch.add_child(streets)
 	for k in n:
 		var a := k * TAU / n + rng.randf_range(-0.2, 0.2)
 		var r := (rng.randf_range(8.0, 11.0) if k % 2 == 0 else rng.randf_range(15.0, 19.0))      # an inner and an outer ring of houses
 		var p := site + Vector3(cos(a) * r, 0, sin(a) * r)
 		if Terrain.height(p.x, p.z) < Terrain.WATER_LEVEL + 0.9:
 			continue
-		City.house(ch, p, atan2(-cos(a), -sin(a)), idx * 7 + k)
+		City.house(streets, p, atan2(-cos(a), -sin(a)), idx * 7 + k)
+	Bake.merge(streets, 190.0)
 	Props.fire(ch, Vector3(site.x, Terrain.height(site.x, site.z), site.z), 0.9, 1.7)
 	for k in 2:
 		var hp := site + Vector3(rng.randf_range(-4, 4), 0, rng.randf_range(-4, 4)) + Vector3(5.0, 0, 5.0)

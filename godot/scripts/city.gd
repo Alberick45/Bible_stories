@@ -5,13 +5,16 @@ extends RefCounted
 const Terrain := preload("res://scripts/terrain.gd")
 const Props := preload("res://scripts/props.gd")
 const Models := preload("res://scripts/models.gd")
+const Walls := preload("res://scripts/walls.gd")
+const Bake := preload("res://scripts/bake.gd")
 
 static func _ground(p: Vector3) -> Vector3:
 	return Vector3(p.x, Terrain.height(p.x, p.z), p.z)
 
 static func _piece(parent: Node3D, pos: Vector3, rot_y := 0.0) -> Node3D:
 	var n := Node3D.new()
-	n.position = _ground(pos)
+	var base := parent.global_position          # `pos` is local to the parent: measure the ground where it really stands
+	n.position = Vector3(pos.x, Terrain.height(base.x + pos.x, base.z + pos.z) - base.y, pos.z)
 	n.rotation.y = rot_y
 	parent.add_child(n)
 	return n
@@ -27,6 +30,23 @@ static func _disc(parent: Node3D, r: float, h: float, y: float, col: Color) -> v
 	m.position.y = y
 	m.material_override = Props.mat(col, 1.0)
 	parent.add_child(m)
+
+const TALL := 1.5          # storeys stretched so that a grown person stands well under the eaves
+
+## Stands a house on the highest ground it covers, on a stone footing that reaches the lowest, so it never sinks into a slope.
+static func _seat(h: Node3D, half: float) -> void:
+	var at := h.global_position
+	var high := -1e9
+	var low := 1e9
+	for dx: float in [-half, 0.0, half]:
+		for dz: float in [-half, 0.0, half]:
+			var y := Terrain.height(at.x + dx, at.z + dz)
+			high = maxf(high, y)
+			low = minf(low, y)
+	h.global_position.y = high
+	if high - low > 0.15:
+		var deep := high - low + 0.6
+		Walls.block(h, Vector3(half * 2.0, deep, half * 2.0), Vector3(0, -deep * 0.5 + 0.05, 0), 0.0, Color("8d7d62"))
 
 ## A house assembled from Kenney Fantasy Town wall and roof pieces. Door and windows face +z like the box house. Returns false if the
 ## models are missing.
@@ -44,40 +64,43 @@ static func _house_models(h: Node3D, seed_i: int) -> bool:
 		var f := Models.spawn(h, front, Vector3(x, 0.0, d * 0.5), 0.0, PI * 0.5, Models.house_fix)
 		var b := Models.spawn(h, "wall", Vector3(x, 0.0, -d * 0.5), 0.0, PI * 0.5, Models.house_fix)
 		for m in [f, b]:
-			(m as Node3D).scale = Vector3(cell, cell, cell)
+			(m as Node3D).scale = Vector3(cell, cell * TALL, cell)
 	for s in [-1.0, 1.0]:                              # the two sides
 		for k in nz:
 			var z := -d * 0.5 + cell * (k + 0.5)
 			var nm := "wall-window-small" if k == 0 and seed_i % 2 == 0 else "wall"
 			var sd := Models.spawn(h, nm, Vector3(s * w * 0.5, 0.0, z), 0.0, 0.0 if s > 0 else PI, Models.house_fix)
-			sd.scale = Vector3(cell, cell, cell)
-	var roof := Models.spawn(h, "roof-gable", Vector3(0, cell * 0.98, 0), 0.0, PI * 0.5, Models.house_fix)
+			sd.scale = Vector3(cell, cell * TALL, cell)
+	var roof := Models.spawn(h, "roof-gable", Vector3(0, cell * 0.98 * TALL, 0), 0.0, PI * 0.5, Models.house_fix)
 	roof.scale = Vector3((d + 1.0) / 1.1, 1.0 * 2.3, (w + 1.0) / 1.07)
-	Props.solid(h, Vector3(w, 3.2, d), Vector3(0, 1.0, 0))
+	Props.solid(h, Vector3(w, 4.6, d), Vector3(0, 1.7, 0))
 	return true
 
 static func house(parent: Node3D, pos: Vector3, rot_y: float, seed_i: int) -> Node3D:
 	var h := _piece(parent, pos, rot_y)
+	_seat(h, 2.6 if seed_i % 3 != 0 else 3.3)
 	if _house_models(h, seed_i):
+		Bake.merge(h, 190.0)
 		return h
 	var walls := [Color("c8a878"), Color("b89868"), Color("d2b48a"), Color("a88a60")]
 	var thatch := [Color("8a6a3a"), Color("9a7a44"), Color("7a5c32")]
 	var w: float = 4.2 + (seed_i % 3) * 0.5
 	var d: float = 4.0 + (seed_i % 2) * 0.8
-	Props.box(h, Vector3(w, 3.2, d), Vector3(0, 1.0, 0), walls[seed_i % walls.size()])     # sunk a little into the slope
+	Props.box(h, Vector3(w, 4.2, d), Vector3(0, 1.9, 0), walls[seed_i % walls.size()])     # sunk a little into the slope
 	var roof := MeshInstance3D.new()
 	var pm := PrismMesh.new()
 	pm.size = Vector3(w + 0.9, 1.7, d + 0.9)
 	roof.mesh = pm
-	roof.position.y = 3.6 + 0.05
+	roof.position.y = 4.85
 	roof.material_override = Props.mat(thatch[seed_i % thatch.size()], 1.0)
 	h.add_child(roof)
-	Props.box(h, Vector3(1.0, 2.0, 0.12), Vector3(0, 1.0, d * 0.5 + 0.02), Color("3a2616"))            # door (faces +z)
+	Props.box(h, Vector3(1.2, 2.6, 0.12), Vector3(0, 1.3, d * 0.5 + 0.02), Color("3a2616"))            # door (faces +z)
 	for s in [-1, 1]:
-		Props.box(h, Vector3(0.7, 0.6, 0.1), Vector3(s * w * 0.3, 1.9, d * 0.5 + 0.02), Color("2a1a0c"))
+		Props.box(h, Vector3(0.7, 0.6, 0.1), Vector3(s * w * 0.3, 2.7, d * 0.5 + 0.02), Color("2a1a0c"))
 	if seed_i % 2 == 0:
-		Props.box(h, Vector3(0.6, 1.4, 0.6), Vector3(w * 0.3, 4.3, -d * 0.2), Color("7f776a"))          # chimney
-	Props.solid(h, Vector3(w, 3.2, d), Vector3(0, 1.0, 0))
+		Props.box(h, Vector3(0.6, 1.4, 0.6), Vector3(w * 0.3, 5.5, -d * 0.2), Color("7f776a"))          # chimney
+	Props.solid(h, Vector3(w, 4.2, d), Vector3(0, 1.9, 0))
+	Bake.merge(h, 190.0)
 	return h
 
 static func tower(parent: Node3D, pos: Vector3, tall: float) -> Node3D:
@@ -104,6 +127,7 @@ static func tower(parent: Node3D, pos: Vector3, tall: float) -> Node3D:
 	t.add_child(roof)
 	Props.box(t, Vector3(0.7, 1.4, 0.12), Vector3(0, 1.2, 2.6), Color("2a1a0c"))
 	Props.solid(t, Vector3(4.8, tall, 4.8), Vector3(0, tall * 0.5, 0))
+	Bake.merge(t, 190.0)
 	return t
 
 static func stall(parent: Node3D, pos: Vector3, rot_y: float, awning: Color) -> Node3D:
@@ -127,6 +151,7 @@ static func stall(parent: Node3D, pos: Vector3, rot_y: float, awning: Color) -> 
 		m.material_override = Props.mat(goods[i % goods.size()], 0.5)
 		s.add_child(m)
 	Props.solid(s, Vector3(3.2, 1.0, 1.0), Vector3(0, 0.5, 0.4))
+	Bake.merge(s, 190.0)
 	return s
 
 static func well(parent: Node3D, pos: Vector3) -> Node3D:
@@ -146,6 +171,7 @@ static func well(parent: Node3D, pos: Vector3) -> Node3D:
 		Props.box(w, Vector3(0.14, 2.6, 0.14), Vector3(1.2 * s, 1.5, 0), Color("5a3f26"))
 	Props.box(w, Vector3(3.0, 0.14, 0.14), Vector3(0, 2.7, 0), Color("5a3f26"))
 	Props.solid(w, Vector3(2.8, 1.0, 2.8), Vector3(0, 0.5, 0))
+	Bake.merge(w, 190.0)
 	return w
 
 ## A long feasting table with stools, food, and cups (the revelry before the fall).
@@ -178,6 +204,7 @@ static func feast(parent: Node3D, pos: Vector3, rot_y: float) -> Node3D:
 		m.position = Vector3(-2.0 + i * 0.36, 1.12, (i % 3 - 1) * 0.35)
 		m.material_override = Props.mat(food[i % food.size()], 0.5)
 		f.add_child(m)
+	Bake.merge(f, 190.0)
 	return f
 
 ## Returns {"pieces": [Node3D...] in rising order, "houses": [Node3D...], "plaza": Vector3}.
@@ -253,11 +280,12 @@ static func build(parent: Node3D, c: Vector3, face: float, clear_pos := Vector3(
 		l.omni_range = 9.0
 		lp.add_child(l)
 		pieces.append(lp)
-	# stone towers at the edge
-	for i in 3:
-		var a4 := face + 0.2 + i * 2.1
-		if Vector2(base.x + cos(a4) * 35.0 - clear_pos.x, base.z + sin(a4) * 35.0 - clear_pos.z).length() < 10.0:
-			continue
-		pieces.append(tower(parent, base + Vector3(cos(a4), 0, sin(a4)) * 35.0, 6.5 + i * 1.8))
+	# the city wall, with a gate at the end of each street, rising last
+	var wall := Node3D.new()
+	wall.position = Vector3(base.x, 0, base.z)
+	parent.add_child(wall)
+	Walls.ring(wall, Vector3.ZERO, 35.0, 6.0, Color("a8946e"), 4, true, [[clear_pos, 8.0]], face + 0.4)
+	Walls.ring(wall, Vector3.ZERO, 44.0, 3.8, Color("96825f"), 4, true, [[clear_pos, 8.0]], face + 0.4)          # the outer wall
+	pieces.append(wall)
 	root.queue_free()
 	return {"pieces": pieces, "houses": houses, "plaza": base}

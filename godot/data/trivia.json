@@ -1,213 +1,6363 @@
 {
-"_format": "chapter id -> list of [question, right answer, wrong, wrong, wrong, KJV reference]. Answers are shuffled when shown.",
-"creation": [
- ["What did God create on the first day?", "Light", "The sun and moon", "The animals", "Dry land", "Genesis 1:3-5"],
- ["What did God call the firmament?", "Heaven", "Earth", "Seas", "Eden", "Genesis 1:8"],
- ["On which day were the sun, moon and stars made?", "The fourth", "The first", "The second", "The sixth", "Genesis 1:14-19"],
- ["In whose image was man made?", "God's", "The angels'", "The beasts'", "No one's", "Genesis 1:27"],
- ["What did God do on the seventh day?", "Rested", "Made the fish", "Made the woman", "Sent rain", "Genesis 2:2"]
-],
-"eden": [
- ["From what did God form the man?", "The dust of the ground", "Water", "Stone", "A rib", "Genesis 2:7"],
- ["Who gave names to the living creatures?", "Adam", "Eve", "Noah", "The serpent", "Genesis 2:19-20"],
- ["What was the woman made from?", "One of Adam's ribs", "Clay", "A tree", "The dust of Eden", "Genesis 2:21-22"],
- ["Which tree were they told not to eat from?", "The tree of the knowledge of good and evil", "The fig tree", "The olive tree", "The cedar", "Genesis 2:17"],
- ["What did they sew together to cover themselves?", "Fig leaves", "Palm branches", "Linen", "Wool", "Genesis 3:7"]
-],
-"cainabel": [
- ["What was Abel's work?", "Keeper of sheep", "Tiller of the ground", "Builder", "Hunter", "Genesis 4:2"],
- ["What did Cain bring as an offering?", "Fruit of the ground", "A lamb", "Gold", "A ram", "Genesis 4:3"],
- ["Whose offering did the Lord respect?", "Abel's", "Cain's", "Both", "Neither", "Genesis 4:4-5"],
- ["What did Cain answer when asked where Abel was?", "Am I my brother's keeper?", "He is in the field", "He is asleep", "He went to Eden", "Genesis 4:9"],
- ["In which land did Cain dwell afterwards?", "Nod", "Ur", "Goshen", "Canaan", "Genesis 4:16"]
-],
-"noah": [
- ["Of what wood was the ark made?", "Gopher wood", "Cedar", "Shittim wood", "Oak", "Genesis 6:14"],
- ["How long did it rain upon the earth?", "Forty days and forty nights", "Seven days", "A hundred days", "Twelve days", "Genesis 7:12"],
- ["Where did the ark come to rest?", "The mountains of Ararat", "Mount Sinai", "Mount Moriah", "Mount Horeb", "Genesis 8:4"],
- ["What did the dove bring back?", "An olive leaf", "A fig", "A palm branch", "A stone", "Genesis 8:11"],
- ["What was the sign of God's covenant?", "A rainbow", "A star", "A pillar of fire", "An altar", "Genesis 9:13"]
-],
-"babel": [
- ["At first, how many languages did the whole earth have?", "One", "Three", "Seven", "Twelve", "Genesis 11:1"],
- ["In which plain did the people settle to build?", "Shinar", "Jordan", "Mamre", "Dothan", "Genesis 11:2"],
- ["What did they use instead of stone?", "Brick", "Wood", "Marble", "Iron", "Genesis 11:3"],
- ["How high did they want the tower to reach?", "Unto heaven", "Above the trees", "Higher than Ararat", "Forty cubits", "Genesis 11:4"],
- ["What did the Lord do to stop them?", "Confounded their language", "Sent a flood", "Sent fire", "Sent locusts", "Genesis 11:7-8"]
-],
-"abram": [
- ["What did the Lord first tell Abram to leave?", "His country, kindred and father's house", "His flocks", "His tent", "His wife", "Genesis 12:1"],
- ["What did God promise to make of Abram?", "A great nation", "A great city", "A mighty army", "A high priest", "Genesis 12:2"],
- ["Who was Abram's nephew that went with him?", "Lot", "Laban", "Eliezer", "Ishmael", "Genesis 12:4-5"],
- ["What did God compare the number of Abram's seed to in Genesis 15?", "The stars", "The trees", "The waves", "The mountains", "Genesis 15:5"],
- ["What was counted to Abram for righteousness?", "That he believed in the Lord", "His offering", "His wealth", "His journey", "Genesis 15:6"]
-],
-"hagar": [
- ["What country was Hagar from?", "Egypt", "Moab", "Canaan", "Midian", "Genesis 16:1"],
- ["What was the name of Hagar's son?", "Ishmael", "Isaac", "Esau", "Lot", "Genesis 16:15"],
- ["Who found Hagar by a fountain in the wilderness?", "The angel of the Lord", "Abraham", "Sarah", "A shepherd", "Genesis 16:7"],
- ["What did Hagar call the Lord who spoke to her?", "Thou God seest me", "The God of heaven", "My shield", "The God of battles", "Genesis 16:13"],
- ["In the second wilderness journey, what did God open her eyes to see?", "A well of water", "A city", "A tree of figs", "A caravan", "Genesis 21:19"]
-],
-"sodom": [
- ["How many angels came to Sodom at even?", "Two", "One", "Three", "Seven", "Genesis 19:1"],
- ["Where was Lot sitting when they arrived?", "In the gate of Sodom", "In his field", "By a well", "In a cave", "Genesis 19:1"],
- ["What rained upon Sodom and Gomorrah?", "Brimstone and fire", "Hail only", "Water", "Sand", "Genesis 19:24"],
- ["What happened to Lot's wife when she looked back?", "She became a pillar of salt", "She became blind", "She turned to stone", "She fell asleep", "Genesis 19:26"],
- ["Abraham asked God to spare the city for as few as how many righteous?", "Ten", "Fifty", "One", "A hundred", "Genesis 18:32"]
-],
-"moriah": [
- ["Whom was Abraham told to offer?", "Isaac", "Ishmael", "Lot", "Jacob", "Genesis 22:2"],
- ["Who carried the wood for the burnt offering?", "Isaac", "Abraham", "A servant", "A donkey", "Genesis 22:6"],
- ["What did Abraham say God would provide?", "A lamb", "An ox", "Rain", "A son", "Genesis 22:8"],
- ["What was caught in a thicket by its horns?", "A ram", "A goat", "A stag", "A bullock", "Genesis 22:13"],
- ["What did Abraham call that place?", "Jehovahjireh", "Bethel", "Peniel", "Beersheba", "Genesis 22:14"]
-],
-"rebekah": [
- ["Whom did Abraham send to find a wife for Isaac?", "His eldest servant", "Lot", "Ishmael", "Isaac himself", "Genesis 24:2-4"],
- ["Where did the servant meet Rebekah?", "At a well", "In a market", "In a field of wheat", "At a city feast", "Genesis 24:11-15"],
- ["Besides giving him a drink, what did Rebekah offer to do?", "Water his camels", "Carry his bags", "Feed his sheep", "Wash his clothes", "Genesis 24:19"],
- ["Who was Rebekah's brother?", "Laban", "Lot", "Esau", "Nahor", "Genesis 24:29"],
- ["What was Isaac doing in the field when he saw the camels coming?", "Meditating", "Sowing", "Hunting", "Sleeping", "Genesis 24:63"]
-],
-"esau": [
- ["Which of the twins was born first?", "Esau", "Jacob", "Joseph", "Reuben", "Genesis 25:25-26"],
- ["What kind of man was Esau?", "A cunning hunter", "A plain man dwelling in tents", "A carpenter", "A scribe", "Genesis 25:27"],
- ["For what did Esau sell his birthright?", "Bread and pottage of lentiles", "Silver", "A bow", "A flock", "Genesis 25:34"],
- ["Who helped Jacob obtain his father's blessing?", "Rebekah", "Laban", "Rachel", "Esau", "Genesis 27:6-10"],
- ["What did Isaac say when he felt Jacob's hands?", "The voice is Jacob's voice, but the hands are the hands of Esau", "Thou art not my son", "Who art thou?", "Bring me more venison", "Genesis 27:22"]
-],
-"bethel": [
- ["What did Jacob use for a pillow?", "A stone", "A sheepskin", "His cloak", "A sheaf", "Genesis 28:11"],
- ["What did he see in his dream?", "A ladder reaching to heaven", "Seven cows", "A burning bush", "A great fish", "Genesis 28:12"],
- ["Who was ascending and descending on it?", "The angels of God", "Shepherds", "Priests", "Birds", "Genesis 28:12"],
- ["What did Jacob name the place?", "Bethel", "Peniel", "Mahanaim", "Salem", "Genesis 28:19"],
- ["What did Jacob pour on the stone he set up?", "Oil", "Water", "Milk", "Wine", "Genesis 28:18"]
-],
-"laban": [
- ["How long did Jacob agree to serve for Rachel?", "Seven years", "Three years", "One year", "Twelve years", "Genesis 29:18"],
- ["Whom did Laban give him first?", "Leah", "Rachel", "Bilhah", "Zilpah", "Genesis 29:23-25"],
- ["What was Leah's first son called?", "Reuben", "Judah", "Joseph", "Dan", "Genesis 29:32"],
- ["What did Jacob roll from the well's mouth?", "A stone", "A log", "A wheel", "A door", "Genesis 29:10"],
- ["What was the name of Rachel's first son?", "Joseph", "Benjamin", "Levi", "Simeon", "Genesis 30:24"]
-],
-"peniel": [
- ["Whom was Jacob afraid to meet on the way home?", "Esau", "Laban", "Pharaoh", "Ishmael", "Genesis 32:6-7"],
- ["With whom did Jacob wrestle?", "A man, until the breaking of the day", "His brother", "A lion", "His servant", "Genesis 32:24"],
- ["What new name was Jacob given?", "Israel", "Judah", "Abraham", "Peniel", "Genesis 32:28"],
- ["What part of Jacob was put out of joint?", "The hollow of his thigh", "His shoulder", "His hand", "His ankle", "Genesis 32:25"],
- ["How did Esau greet Jacob?", "He ran, embraced him and kissed him", "He fought him", "He turned away", "He sent him back", "Genesis 33:4"]
-],
-"joseph": [
- ["What did Jacob make for Joseph?", "A coat of many colours", "A golden ring", "A bow", "A tent", "Genesis 37:3"],
- ["In Joseph's first dream, what bowed to his sheaf?", "His brothers' sheaves", "The trees", "Seven cows", "The camels", "Genesis 37:7"],
- ["Which brother first sought to save him from being killed?", "Reuben", "Simeon", "Dan", "Levi", "Genesis 37:21"],
- ["For how much was Joseph sold?", "Twenty pieces of silver", "Thirty pieces of silver", "Ten shekels of gold", "A bag of corn", "Genesis 37:28"],
- ["To whom did his brothers sell him?", "Ishmeelites", "Egyptian soldiers", "Philistines", "Moabites", "Genesis 37:28"]
-],
-"potiphar": [
- ["What was Potiphar?", "An officer of Pharaoh and captain of the guard", "A priest", "A baker", "A shepherd", "Genesis 39:1"],
- ["Why did everything Joseph did prosper?", "The Lord was with him", "He was rich", "He was Pharaoh's son", "He worked at night", "Genesis 39:2-3"],
- ["What did Potiphar put into Joseph's hand?", "All that he had", "Only the garden", "His army", "His chariot", "Genesis 39:4"],
- ["What did Joseph leave in the hand of Potiphar's wife?", "His garment", "His ring", "His staff", "His sandal", "Genesis 39:12"],
- ["Where was Joseph put after she accused him?", "In prison", "In a pit", "In the desert", "In the brickfields", "Genesis 39:20"]
-],
-"cupbearer": [
- ["Which two officers were put in prison with Joseph?", "The chief butler and the chief baker", "Two soldiers", "A priest and a scribe", "Two shepherds", "Genesis 40:1-3"],
- ["What did the butler see in his dream?", "A vine with three branches", "Three baskets", "Seven ears of corn", "A ladder", "Genesis 40:9-10"],
- ["What was on the baker's head in his dream?", "Three white baskets", "A crown", "A jar of water", "A sheaf", "Genesis 40:16"],
- ["How many days did the three branches stand for?", "Three", "Seven", "Thirty", "One", "Genesis 40:12"],
- ["Did the chief butler remember Joseph once he was restored?", "No, he forgat him", "Yes, the same day", "Yes, after a week", "He sent him a gift", "Genesis 40:23"]
-],
-"pharaoh": [
- ["What came up out of the river first in Pharaoh's dream?", "Seven well favoured, fatfleshed kine", "Seven lions", "Seven fish", "Seven camels", "Genesis 41:2"],
- ["What did the seven thin ears of corn mean?", "Seven years of famine", "Seven wars", "Seven kings", "Seven days of rain", "Genesis 41:27"],
- ["Who did Joseph say would answer Pharaoh?", "God", "The magicians", "Joseph's own wisdom", "The stars", "Genesis 41:16"],
- ["What did Pharaoh put on Joseph's hand?", "His ring", "A glove", "A sword", "A sceptre", "Genesis 41:42"],
- ["How old was Joseph when he stood before Pharaoh?", "Thirty", "Seventeen", "Forty", "Fifty", "Genesis 41:46"]
-],
-"famine": [
- ["Why did Joseph's brothers go to Egypt?", "To buy corn", "To find Joseph", "To sell flocks", "To build houses", "Genesis 42:3"],
- ["Which son did Jacob keep at home?", "Benjamin", "Judah", "Reuben", "Levi", "Genesis 42:4"],
- ["What did Joseph accuse his brothers of being?", "Spies", "Thieves", "Murderers", "Beggars", "Genesis 42:9"],
- ["Which brother was bound and kept in Egypt?", "Simeon", "Judah", "Dan", "Asher", "Genesis 42:24"],
- ["What did they find in their sacks?", "Their money", "Silver cups", "Sand", "Letters", "Genesis 42:35"]
-],
-"cup": [
- ["Who pledged to be surety for Benjamin?", "Judah", "Reuben", "Simeon", "Joseph", "Genesis 43:9"],
- ["What was hidden in Benjamin's sack?", "Joseph's silver cup", "Pharaoh's ring", "A golden idol", "A sword", "Genesis 44:2"],
- ["How much larger was Benjamin's portion at the meal?", "Five times as much", "Twice as much", "Ten times as much", "The same", "Genesis 43:34"],
- ["Where did the brothers sit at the meal?", "Before him according to age", "Wherever they liked", "Outside the house", "With the Egyptians", "Genesis 43:33"],
- ["What did Judah offer when Benjamin was to be kept?", "To stay as a bondman in his place", "All his flocks", "His money", "To fight", "Genesis 44:33"]
-],
-"israel": [
- ["What did Joseph say when he made himself known?", "I am Joseph; doth my father yet live?", "Depart from me", "Who are ye?", "Bring me your money", "Genesis 45:3"],
- ["Whom did Joseph say had really sent him to Egypt?", "God", "His brothers", "The Ishmeelites", "Potiphar", "Genesis 45:5-8"],
- ["In which land did Jacob's family dwell?", "Goshen", "Nod", "Midian", "Shinar", "Genesis 47:6"],
- ["How old did Jacob say he was before Pharaoh?", "An hundred and thirty years", "Seventy years", "Two hundred years", "Ninety years", "Genesis 47:9"],
- ["Joseph told his brothers: ye thought evil against me, but God...", "meant it unto good", "will repay you", "hath forgotten it", "was angry", "Genesis 50:20"]
-],
-"bondage": [
- ["What did the new king of Egypt not know?", "Joseph", "The river", "The law", "Canaan", "Exodus 1:8"],
- ["Which treasure cities did the Israelites build?", "Pithom and Raamses", "Sodom and Gomorrah", "Ur and Haran", "Babel and Erech", "Exodus 1:11"],
- ["What was the baby's ark made of?", "Bulrushes", "Gopher wood", "Cedar", "Leather", "Exodus 2:3"],
- ["Who found the child at the river?", "Pharaoh's daughter", "His sister", "A fisherman", "A priest", "Exodus 2:5-6"],
- ["To which land did Moses flee?", "Midian", "Moab", "Canaan", "Goshen", "Exodus 2:15"]
-],
-"bush": [
- ["What was strange about the bush?", "It burned but was not consumed", "It bore gold", "It moved", "It had no leaves", "Exodus 3:2"],
- ["What did God tell Moses to take off?", "His shoes", "His cloak", "His ring", "His girdle", "Exodus 3:5"],
- ["What name did God give Moses?", "I AM THAT I AM", "The God of Egypt", "Lord of the river", "The Unknown God", "Exodus 3:14"],
- ["What did Moses' rod become when he cast it down?", "A serpent", "A tree", "Fire", "A sword", "Exodus 4:3"],
- ["Who would be Moses' spokesman?", "Aaron", "Joshua", "Hur", "Jethro", "Exodus 4:14-16"]
-],
-"plagues": [
- ["What was the first plague?", "Water turned to blood", "Frogs", "Darkness", "Hail", "Exodus 7:20"],
- ["What did Moses ask Pharaoh to do?", "Let my people go", "Give us gold", "Build us a city", "Join us", "Exodus 5:1"],
- ["What were the Israelites made to gather for their bricks?", "Stubble, instead of straw", "Stones", "Wood", "Sand", "Exodus 5:12"],
- ["How many days did the thick darkness last?", "Three", "One", "Seven", "Forty", "Exodus 10:22"],
- ["Which of these was one of the plagues?", "Locusts", "Earthquake", "Famine of seven years", "A great wind of fire", "Exodus 10:13-15"]
-],
-"passover": [
- ["What was struck on the doorposts?", "The blood of the lamb", "Oil", "Water", "Ashes", "Exodus 12:7"],
- ["What kind of bread did they eat?", "Unleavened bread", "Barley cakes with honey", "Leavened loaves", "Manna", "Exodus 12:8"],
- ["When did the Lord smite the firstborn?", "At midnight", "At noon", "At dawn", "At evening", "Exodus 12:29"],
- ["Whose bones did Moses take with him?", "Joseph's", "Abraham's", "Jacob's", "Isaac's", "Exodus 13:19"],
- ["What led them by night?", "A pillar of fire", "A star", "The moon", "A torch bearer", "Exodus 13:21"]
-],
-"redsea": [
- ["What did Moses stretch out over the sea?", "His hand", "A net", "A banner", "His cloak", "Exodus 14:21"],
- ["What did the Lord use to drive the sea back?", "A strong east wind", "An earthquake", "The sun's heat", "A great fish", "Exodus 14:21"],
- ["How did the Israelites cross?", "On dry ground", "In boats", "On a bridge", "By swimming", "Exodus 14:22"],
- ["What happened to the Egyptian host?", "The waters returned and covered them", "They turned back home", "They joined Israel", "They were scattered by locusts", "Exodus 14:28"],
- ["Who took a timbrel and led the women in song?", "Miriam", "Zipporah", "Rebekah", "Deborah", "Exodus 15:20"]
-],
-"wilderness": [
- ["What did Moses cast into the bitter waters of Marah?", "A tree", "Salt", "A stone", "His rod", "Exodus 15:25"],
- ["What food came with the morning?", "Manna", "Figs", "Fish", "Grapes", "Exodus 16:14-15"],
- ["What birds came up in the evening?", "Quails", "Doves", "Ravens", "Eagles", "Exodus 16:13"],
- ["How much more manna did they gather on the sixth day?", "Twice as much", "None", "Ten times as much", "Half", "Exodus 16:22"],
- ["Who held up Moses' hands in the battle with Amalek?", "Aaron and Hur", "Joshua and Caleb", "Nadab and Abihu", "Jethro and Aaron", "Exodus 17:12"]
-],
-"sinai": [
- ["How many commandments were given on the tables?", "Ten", "Twelve", "Seven", "Forty", "Exodus 34:28"],
- ["Which commandment speaks of the sabbath?", "Remember it, to keep it holy", "Fast on it", "Travel on it", "Trade on it", "Exodus 20:8"],
- ["What did the people see and hear at the mount?", "Thunderings, lightnings and a trumpet", "Snow and wind", "A rainbow", "Silence", "Exodus 19:16"],
- ["Honour thy father and thy mother, that...", "thy days may be long upon the land", "thou mayest be rich", "thou mayest rule", "thy flocks may increase", "Exodus 20:12"],
- ["How long was Moses in the mount?", "Forty days and forty nights", "Seven days", "Three days", "One year", "Exodus 24:18"]
-],
-"calf": [
- ["Who made the golden calf?", "Aaron", "Moses", "Joshua", "Hur", "Exodus 32:4"],
- ["From what was it made?", "Golden earrings", "Coins", "Temple vessels", "Pharaoh's chariot", "Exodus 32:2-4"],
- ["What did Moses do with the tables when he saw the calf?", "Cast them down and brake them", "Hid them", "Gave them to Aaron", "Took them back up", "Exodus 32:19"],
- ["What did Moses grind the calf into?", "Powder", "Coins", "Nails", "Rings", "Exodus 32:20"],
- ["What shone when Moses came down the second time?", "The skin of his face", "His rod", "His garment", "The tent", "Exodus 34:29"]
-],
-"tabernacle": [
- ["What did the people bring for the sanctuary?", "Willing offerings of gold, silver, linen and more", "A tax of corn", "Only stones", "Nothing", "Exodus 35:21-22"],
- ["Who was filled with the spirit of God to do the work?", "Bezaleel", "Korah", "Caleb", "Nadab", "Exodus 31:2-3"],
- ["What was kept in the ark of the covenant?", "The testimony", "Gold coins", "The golden calf", "Moses' shoes", "Exodus 40:20"],
- ["What was on top of the ark?", "The mercy seat", "A candlestick", "A crown", "An altar", "Exodus 25:21"],
- ["What filled the tabernacle when it was finished?", "The glory of the Lord", "Smoke of war", "Water", "Darkness", "Exodus 40:34"]
-]
+ "_format": "chapter id -> list of [question, right answer, wrong, wrong, wrong, KJV reference]. Answers are shuffled when shown.",
+ "creation": [
+  [
+   "What did God create on the first day?",
+   "Light",
+   "The sun and moon",
+   "The animals",
+   "Dry land",
+   "Genesis 1:3-5"
+  ],
+  [
+   "What did God call the firmament?",
+   "Heaven",
+   "Earth",
+   "Seas",
+   "Eden",
+   "Genesis 1:8"
+  ],
+  [
+   "On which day were the sun, moon and stars made?",
+   "The fourth",
+   "The first",
+   "The second",
+   "The sixth",
+   "Genesis 1:14-19"
+  ],
+  [
+   "In whose image was man made?",
+   "God's",
+   "The angels'",
+   "The beasts'",
+   "No one's",
+   "Genesis 1:27"
+  ],
+  [
+   "What did God do on the seventh day?",
+   "Rested",
+   "Made the fish",
+   "Made the woman",
+   "Sent rain",
+   "Genesis 2:2"
+  ]
+ ],
+ "eden": [
+  [
+   "From what did God form the man?",
+   "The dust of the ground",
+   "Water",
+   "Stone",
+   "A rib",
+   "Genesis 2:7"
+  ],
+  [
+   "Who gave names to the living creatures?",
+   "Adam",
+   "Eve",
+   "Noah",
+   "The serpent",
+   "Genesis 2:19-20"
+  ],
+  [
+   "What was the woman made from?",
+   "One of Adam's ribs",
+   "Clay",
+   "A tree",
+   "The dust of Eden",
+   "Genesis 2:21-22"
+  ],
+  [
+   "Which tree were they told not to eat from?",
+   "The tree of the knowledge of good and evil",
+   "The fig tree",
+   "The olive tree",
+   "The cedar",
+   "Genesis 2:17"
+  ],
+  [
+   "What did they sew together to cover themselves?",
+   "Fig leaves",
+   "Palm branches",
+   "Linen",
+   "Wool",
+   "Genesis 3:7"
+  ]
+ ],
+ "cainabel": [
+  [
+   "What was Abel's work?",
+   "Keeper of sheep",
+   "Tiller of the ground",
+   "Builder",
+   "Hunter",
+   "Genesis 4:2"
+  ],
+  [
+   "What did Cain bring as an offering?",
+   "Fruit of the ground",
+   "A lamb",
+   "Gold",
+   "A ram",
+   "Genesis 4:3"
+  ],
+  [
+   "Whose offering did the Lord respect?",
+   "Abel's",
+   "Cain's",
+   "Both",
+   "Neither",
+   "Genesis 4:4-5"
+  ],
+  [
+   "What did Cain answer when asked where Abel was?",
+   "Am I my brother's keeper?",
+   "He is in the field",
+   "He is asleep",
+   "He went to Eden",
+   "Genesis 4:9"
+  ],
+  [
+   "In which land did Cain dwell afterwards?",
+   "Nod",
+   "Ur",
+   "Goshen",
+   "Canaan",
+   "Genesis 4:16"
+  ]
+ ],
+ "noah": [
+  [
+   "Of what wood was the ark made?",
+   "Gopher wood",
+   "Cedar",
+   "Shittim wood",
+   "Oak",
+   "Genesis 6:14"
+  ],
+  [
+   "How long did it rain upon the earth?",
+   "Forty days and forty nights",
+   "Seven days",
+   "A hundred days",
+   "Twelve days",
+   "Genesis 7:12"
+  ],
+  [
+   "Where did the ark come to rest?",
+   "The mountains of Ararat",
+   "Mount Sinai",
+   "Mount Moriah",
+   "Mount Horeb",
+   "Genesis 8:4"
+  ],
+  [
+   "What did the dove bring back?",
+   "An olive leaf",
+   "A fig",
+   "A palm branch",
+   "A stone",
+   "Genesis 8:11"
+  ],
+  [
+   "What was the sign of God's covenant?",
+   "A rainbow",
+   "A star",
+   "A pillar of fire",
+   "An altar",
+   "Genesis 9:13"
+  ]
+ ],
+ "babel": [
+  [
+   "At first, how many languages did the whole earth have?",
+   "One",
+   "Three",
+   "Seven",
+   "Twelve",
+   "Genesis 11:1"
+  ],
+  [
+   "In which plain did the people settle to build?",
+   "Shinar",
+   "Jordan",
+   "Mamre",
+   "Dothan",
+   "Genesis 11:2"
+  ],
+  [
+   "What did they use instead of stone?",
+   "Brick",
+   "Wood",
+   "Marble",
+   "Iron",
+   "Genesis 11:3"
+  ],
+  [
+   "How high did they want the tower to reach?",
+   "Unto heaven",
+   "Above the trees",
+   "Higher than Ararat",
+   "Forty cubits",
+   "Genesis 11:4"
+  ],
+  [
+   "What did the Lord do to stop them?",
+   "Confounded their language",
+   "Sent a flood",
+   "Sent fire",
+   "Sent locusts",
+   "Genesis 11:7-8"
+  ]
+ ],
+ "abram": [
+  [
+   "What did the Lord first tell Abram to leave?",
+   "His country, kindred and father's house",
+   "His flocks",
+   "His tent",
+   "His wife",
+   "Genesis 12:1"
+  ],
+  [
+   "What did God promise to make of Abram?",
+   "A great nation",
+   "A great city",
+   "A mighty army",
+   "A high priest",
+   "Genesis 12:2"
+  ],
+  [
+   "Who was Abram's nephew that went with him?",
+   "Lot",
+   "Laban",
+   "Eliezer",
+   "Ishmael",
+   "Genesis 12:4-5"
+  ],
+  [
+   "What did God compare the number of Abram's seed to in Genesis 15?",
+   "The stars",
+   "The trees",
+   "The waves",
+   "The mountains",
+   "Genesis 15:5"
+  ],
+  [
+   "What was counted to Abram for righteousness?",
+   "That he believed in the Lord",
+   "His offering",
+   "His wealth",
+   "His journey",
+   "Genesis 15:6"
+  ]
+ ],
+ "hagar": [
+  [
+   "What country was Hagar from?",
+   "Egypt",
+   "Moab",
+   "Canaan",
+   "Midian",
+   "Genesis 16:1"
+  ],
+  [
+   "What was the name of Hagar's son?",
+   "Ishmael",
+   "Isaac",
+   "Esau",
+   "Lot",
+   "Genesis 16:15"
+  ],
+  [
+   "Who found Hagar by a fountain in the wilderness?",
+   "The angel of the Lord",
+   "Abraham",
+   "Sarah",
+   "A shepherd",
+   "Genesis 16:7"
+  ],
+  [
+   "What did Hagar call the Lord who spoke to her?",
+   "Thou God seest me",
+   "The God of heaven",
+   "My shield",
+   "The God of battles",
+   "Genesis 16:13"
+  ],
+  [
+   "In the second wilderness journey, what did God open her eyes to see?",
+   "A well of water",
+   "A city",
+   "A tree of figs",
+   "A caravan",
+   "Genesis 21:19"
+  ]
+ ],
+ "sodom": [
+  [
+   "How many angels came to Sodom at even?",
+   "Two",
+   "One",
+   "Three",
+   "Seven",
+   "Genesis 19:1"
+  ],
+  [
+   "Where was Lot sitting when they arrived?",
+   "In the gate of Sodom",
+   "In his field",
+   "By a well",
+   "In a cave",
+   "Genesis 19:1"
+  ],
+  [
+   "What rained upon Sodom and Gomorrah?",
+   "Brimstone and fire",
+   "Hail only",
+   "Water",
+   "Sand",
+   "Genesis 19:24"
+  ],
+  [
+   "What happened to Lot's wife when she looked back?",
+   "She became a pillar of salt",
+   "She became blind",
+   "She turned to stone",
+   "She fell asleep",
+   "Genesis 19:26"
+  ],
+  [
+   "Abraham asked God to spare the city for as few as how many righteous?",
+   "Ten",
+   "Fifty",
+   "One",
+   "A hundred",
+   "Genesis 18:32"
+  ]
+ ],
+ "moriah": [
+  [
+   "Whom was Abraham told to offer?",
+   "Isaac",
+   "Ishmael",
+   "Lot",
+   "Jacob",
+   "Genesis 22:2"
+  ],
+  [
+   "Who carried the wood for the burnt offering?",
+   "Isaac",
+   "Abraham",
+   "A servant",
+   "A donkey",
+   "Genesis 22:6"
+  ],
+  [
+   "What did Abraham say God would provide?",
+   "A lamb",
+   "An ox",
+   "Rain",
+   "A son",
+   "Genesis 22:8"
+  ],
+  [
+   "What was caught in a thicket by its horns?",
+   "A ram",
+   "A goat",
+   "A stag",
+   "A bullock",
+   "Genesis 22:13"
+  ],
+  [
+   "What did Abraham call that place?",
+   "Jehovahjireh",
+   "Bethel",
+   "Peniel",
+   "Beersheba",
+   "Genesis 22:14"
+  ]
+ ],
+ "rebekah": [
+  [
+   "Whom did Abraham send to find a wife for Isaac?",
+   "His eldest servant",
+   "Lot",
+   "Ishmael",
+   "Isaac himself",
+   "Genesis 24:2-4"
+  ],
+  [
+   "Where did the servant meet Rebekah?",
+   "At a well",
+   "In a market",
+   "In a field of wheat",
+   "At a city feast",
+   "Genesis 24:11-15"
+  ],
+  [
+   "Besides giving him a drink, what did Rebekah offer to do?",
+   "Water his camels",
+   "Carry his bags",
+   "Feed his sheep",
+   "Wash his clothes",
+   "Genesis 24:19"
+  ],
+  [
+   "Who was Rebekah's brother?",
+   "Laban",
+   "Lot",
+   "Esau",
+   "Nahor",
+   "Genesis 24:29"
+  ],
+  [
+   "What was Isaac doing in the field when he saw the camels coming?",
+   "Meditating",
+   "Sowing",
+   "Hunting",
+   "Sleeping",
+   "Genesis 24:63"
+  ]
+ ],
+ "esau": [
+  [
+   "Which of the twins was born first?",
+   "Esau",
+   "Jacob",
+   "Joseph",
+   "Reuben",
+   "Genesis 25:25-26"
+  ],
+  [
+   "What kind of man was Esau?",
+   "A cunning hunter",
+   "A plain man dwelling in tents",
+   "A carpenter",
+   "A scribe",
+   "Genesis 25:27"
+  ],
+  [
+   "For what did Esau sell his birthright?",
+   "Bread and pottage of lentiles",
+   "Silver",
+   "A bow",
+   "A flock",
+   "Genesis 25:34"
+  ],
+  [
+   "Who helped Jacob obtain his father's blessing?",
+   "Rebekah",
+   "Laban",
+   "Rachel",
+   "Esau",
+   "Genesis 27:6-10"
+  ],
+  [
+   "What did Isaac say when he felt Jacob's hands?",
+   "The voice is Jacob's voice, but the hands are the hands of Esau",
+   "Thou art not my son",
+   "Who art thou?",
+   "Bring me more venison",
+   "Genesis 27:22"
+  ]
+ ],
+ "bethel": [
+  [
+   "What did Jacob use for a pillow?",
+   "A stone",
+   "A sheepskin",
+   "His cloak",
+   "A sheaf",
+   "Genesis 28:11"
+  ],
+  [
+   "What did he see in his dream?",
+   "A ladder reaching to heaven",
+   "Seven cows",
+   "A burning bush",
+   "A great fish",
+   "Genesis 28:12"
+  ],
+  [
+   "Who was ascending and descending on it?",
+   "The angels of God",
+   "Shepherds",
+   "Priests",
+   "Birds",
+   "Genesis 28:12"
+  ],
+  [
+   "What did Jacob name the place?",
+   "Bethel",
+   "Peniel",
+   "Mahanaim",
+   "Salem",
+   "Genesis 28:19"
+  ],
+  [
+   "What did Jacob pour on the stone he set up?",
+   "Oil",
+   "Water",
+   "Milk",
+   "Wine",
+   "Genesis 28:18"
+  ]
+ ],
+ "laban": [
+  [
+   "How long did Jacob agree to serve for Rachel?",
+   "Seven years",
+   "Three years",
+   "One year",
+   "Twelve years",
+   "Genesis 29:18"
+  ],
+  [
+   "Whom did Laban give him first?",
+   "Leah",
+   "Rachel",
+   "Bilhah",
+   "Zilpah",
+   "Genesis 29:23-25"
+  ],
+  [
+   "What was Leah's first son called?",
+   "Reuben",
+   "Judah",
+   "Joseph",
+   "Dan",
+   "Genesis 29:32"
+  ],
+  [
+   "What did Jacob roll from the well's mouth?",
+   "A stone",
+   "A log",
+   "A wheel",
+   "A door",
+   "Genesis 29:10"
+  ],
+  [
+   "What was the name of Rachel's first son?",
+   "Joseph",
+   "Benjamin",
+   "Levi",
+   "Simeon",
+   "Genesis 30:24"
+  ]
+ ],
+ "peniel": [
+  [
+   "Whom was Jacob afraid to meet on the way home?",
+   "Esau",
+   "Laban",
+   "Pharaoh",
+   "Ishmael",
+   "Genesis 32:6-7"
+  ],
+  [
+   "With whom did Jacob wrestle?",
+   "A man, until the breaking of the day",
+   "His brother",
+   "A lion",
+   "His servant",
+   "Genesis 32:24"
+  ],
+  [
+   "What new name was Jacob given?",
+   "Israel",
+   "Judah",
+   "Abraham",
+   "Peniel",
+   "Genesis 32:28"
+  ],
+  [
+   "What part of Jacob was put out of joint?",
+   "The hollow of his thigh",
+   "His shoulder",
+   "His hand",
+   "His ankle",
+   "Genesis 32:25"
+  ],
+  [
+   "How did Esau greet Jacob?",
+   "He ran, embraced him and kissed him",
+   "He fought him",
+   "He turned away",
+   "He sent him back",
+   "Genesis 33:4"
+  ]
+ ],
+ "joseph": [
+  [
+   "What did Jacob make for Joseph?",
+   "A coat of many colours",
+   "A golden ring",
+   "A bow",
+   "A tent",
+   "Genesis 37:3"
+  ],
+  [
+   "In Joseph's first dream, what bowed to his sheaf?",
+   "His brothers' sheaves",
+   "The trees",
+   "Seven cows",
+   "The camels",
+   "Genesis 37:7"
+  ],
+  [
+   "Which brother first sought to save him from being killed?",
+   "Reuben",
+   "Simeon",
+   "Dan",
+   "Levi",
+   "Genesis 37:21"
+  ],
+  [
+   "For how much was Joseph sold?",
+   "Twenty pieces of silver",
+   "Thirty pieces of silver",
+   "Ten shekels of gold",
+   "A bag of corn",
+   "Genesis 37:28"
+  ],
+  [
+   "To whom did his brothers sell him?",
+   "Ishmeelites",
+   "Egyptian soldiers",
+   "Philistines",
+   "Moabites",
+   "Genesis 37:28"
+  ]
+ ],
+ "potiphar": [
+  [
+   "What was Potiphar?",
+   "An officer of Pharaoh and captain of the guard",
+   "A priest",
+   "A baker",
+   "A shepherd",
+   "Genesis 39:1"
+  ],
+  [
+   "Why did everything Joseph did prosper?",
+   "The Lord was with him",
+   "He was rich",
+   "He was Pharaoh's son",
+   "He worked at night",
+   "Genesis 39:2-3"
+  ],
+  [
+   "What did Potiphar put into Joseph's hand?",
+   "All that he had",
+   "Only the garden",
+   "His army",
+   "His chariot",
+   "Genesis 39:4"
+  ],
+  [
+   "What did Joseph leave in the hand of Potiphar's wife?",
+   "His garment",
+   "His ring",
+   "His staff",
+   "His sandal",
+   "Genesis 39:12"
+  ],
+  [
+   "Where was Joseph put after she accused him?",
+   "In prison",
+   "In a pit",
+   "In the desert",
+   "In the brickfields",
+   "Genesis 39:20"
+  ]
+ ],
+ "cupbearer": [
+  [
+   "Which two officers were put in prison with Joseph?",
+   "The chief butler and the chief baker",
+   "Two soldiers",
+   "A priest and a scribe",
+   "Two shepherds",
+   "Genesis 40:1-3"
+  ],
+  [
+   "What did the butler see in his dream?",
+   "A vine with three branches",
+   "Three baskets",
+   "Seven ears of corn",
+   "A ladder",
+   "Genesis 40:9-10"
+  ],
+  [
+   "What was on the baker's head in his dream?",
+   "Three white baskets",
+   "A crown",
+   "A jar of water",
+   "A sheaf",
+   "Genesis 40:16"
+  ],
+  [
+   "How many days did the three branches stand for?",
+   "Three",
+   "Seven",
+   "Thirty",
+   "One",
+   "Genesis 40:12"
+  ],
+  [
+   "Did the chief butler remember Joseph once he was restored?",
+   "No, he forgat him",
+   "Yes, the same day",
+   "Yes, after a week",
+   "He sent him a gift",
+   "Genesis 40:23"
+  ]
+ ],
+ "pharaoh": [
+  [
+   "What came up out of the river first in Pharaoh's dream?",
+   "Seven well favoured, fatfleshed kine",
+   "Seven lions",
+   "Seven fish",
+   "Seven camels",
+   "Genesis 41:2"
+  ],
+  [
+   "What did the seven thin ears of corn mean?",
+   "Seven years of famine",
+   "Seven wars",
+   "Seven kings",
+   "Seven days of rain",
+   "Genesis 41:27"
+  ],
+  [
+   "Who did Joseph say would answer Pharaoh?",
+   "God",
+   "The magicians",
+   "Joseph's own wisdom",
+   "The stars",
+   "Genesis 41:16"
+  ],
+  [
+   "What did Pharaoh put on Joseph's hand?",
+   "His ring",
+   "A glove",
+   "A sword",
+   "A sceptre",
+   "Genesis 41:42"
+  ],
+  [
+   "How old was Joseph when he stood before Pharaoh?",
+   "Thirty",
+   "Seventeen",
+   "Forty",
+   "Fifty",
+   "Genesis 41:46"
+  ]
+ ],
+ "famine": [
+  [
+   "Why did Joseph's brothers go to Egypt?",
+   "To buy corn",
+   "To find Joseph",
+   "To sell flocks",
+   "To build houses",
+   "Genesis 42:3"
+  ],
+  [
+   "Which son did Jacob keep at home?",
+   "Benjamin",
+   "Judah",
+   "Reuben",
+   "Levi",
+   "Genesis 42:4"
+  ],
+  [
+   "What did Joseph accuse his brothers of being?",
+   "Spies",
+   "Thieves",
+   "Murderers",
+   "Beggars",
+   "Genesis 42:9"
+  ],
+  [
+   "Which brother was bound and kept in Egypt?",
+   "Simeon",
+   "Judah",
+   "Dan",
+   "Asher",
+   "Genesis 42:24"
+  ],
+  [
+   "What did they find in their sacks?",
+   "Their money",
+   "Silver cups",
+   "Sand",
+   "Letters",
+   "Genesis 42:35"
+  ]
+ ],
+ "cup": [
+  [
+   "Who pledged to be surety for Benjamin?",
+   "Judah",
+   "Reuben",
+   "Simeon",
+   "Joseph",
+   "Genesis 43:9"
+  ],
+  [
+   "What was hidden in Benjamin's sack?",
+   "Joseph's silver cup",
+   "Pharaoh's ring",
+   "A golden idol",
+   "A sword",
+   "Genesis 44:2"
+  ],
+  [
+   "How much larger was Benjamin's portion at the meal?",
+   "Five times as much",
+   "Twice as much",
+   "Ten times as much",
+   "The same",
+   "Genesis 43:34"
+  ],
+  [
+   "Where did the brothers sit at the meal?",
+   "Before him according to age",
+   "Wherever they liked",
+   "Outside the house",
+   "With the Egyptians",
+   "Genesis 43:33"
+  ],
+  [
+   "What did Judah offer when Benjamin was to be kept?",
+   "To stay as a bondman in his place",
+   "All his flocks",
+   "His money",
+   "To fight",
+   "Genesis 44:33"
+  ]
+ ],
+ "israel": [
+  [
+   "What did Joseph say when he made himself known?",
+   "I am Joseph; doth my father yet live?",
+   "Depart from me",
+   "Who are ye?",
+   "Bring me your money",
+   "Genesis 45:3"
+  ],
+  [
+   "Whom did Joseph say had really sent him to Egypt?",
+   "God",
+   "His brothers",
+   "The Ishmeelites",
+   "Potiphar",
+   "Genesis 45:5-8"
+  ],
+  [
+   "In which land did Jacob's family dwell?",
+   "Goshen",
+   "Nod",
+   "Midian",
+   "Shinar",
+   "Genesis 47:6"
+  ],
+  [
+   "How old did Jacob say he was before Pharaoh?",
+   "An hundred and thirty years",
+   "Seventy years",
+   "Two hundred years",
+   "Ninety years",
+   "Genesis 47:9"
+  ],
+  [
+   "Joseph told his brothers: ye thought evil against me, but God...",
+   "meant it unto good",
+   "will repay you",
+   "hath forgotten it",
+   "was angry",
+   "Genesis 50:20"
+  ]
+ ],
+ "bondage": [
+  [
+   "What did the new king of Egypt not know?",
+   "Joseph",
+   "The river",
+   "The law",
+   "Canaan",
+   "Exodus 1:8"
+  ],
+  [
+   "Which treasure cities did the Israelites build?",
+   "Pithom and Raamses",
+   "Sodom and Gomorrah",
+   "Ur and Haran",
+   "Babel and Erech",
+   "Exodus 1:11"
+  ],
+  [
+   "What was the baby's ark made of?",
+   "Bulrushes",
+   "Gopher wood",
+   "Cedar",
+   "Leather",
+   "Exodus 2:3"
+  ],
+  [
+   "Who found the child at the river?",
+   "Pharaoh's daughter",
+   "His sister",
+   "A fisherman",
+   "A priest",
+   "Exodus 2:5-6"
+  ],
+  [
+   "To which land did Moses flee?",
+   "Midian",
+   "Moab",
+   "Canaan",
+   "Goshen",
+   "Exodus 2:15"
+  ]
+ ],
+ "bush": [
+  [
+   "What was strange about the bush?",
+   "It burned but was not consumed",
+   "It bore gold",
+   "It moved",
+   "It had no leaves",
+   "Exodus 3:2"
+  ],
+  [
+   "What did God tell Moses to take off?",
+   "His shoes",
+   "His cloak",
+   "His ring",
+   "His girdle",
+   "Exodus 3:5"
+  ],
+  [
+   "What name did God give Moses?",
+   "I AM THAT I AM",
+   "The God of Egypt",
+   "Lord of the river",
+   "The Unknown God",
+   "Exodus 3:14"
+  ],
+  [
+   "What did Moses' rod become when he cast it down?",
+   "A serpent",
+   "A tree",
+   "Fire",
+   "A sword",
+   "Exodus 4:3"
+  ],
+  [
+   "Who would be Moses' spokesman?",
+   "Aaron",
+   "Joshua",
+   "Hur",
+   "Jethro",
+   "Exodus 4:14-16"
+  ]
+ ],
+ "plagues": [
+  [
+   "What was the first plague?",
+   "Water turned to blood",
+   "Frogs",
+   "Darkness",
+   "Hail",
+   "Exodus 7:20"
+  ],
+  [
+   "What did Moses ask Pharaoh to do?",
+   "Let my people go",
+   "Give us gold",
+   "Build us a city",
+   "Join us",
+   "Exodus 5:1"
+  ],
+  [
+   "What were the Israelites made to gather for their bricks?",
+   "Stubble, instead of straw",
+   "Stones",
+   "Wood",
+   "Sand",
+   "Exodus 5:12"
+  ],
+  [
+   "How many days did the thick darkness last?",
+   "Three",
+   "One",
+   "Seven",
+   "Forty",
+   "Exodus 10:22"
+  ],
+  [
+   "Which of these was one of the plagues?",
+   "Locusts",
+   "Earthquake",
+   "Famine of seven years",
+   "A great wind of fire",
+   "Exodus 10:13-15"
+  ]
+ ],
+ "passover": [
+  [
+   "What was struck on the doorposts?",
+   "The blood of the lamb",
+   "Oil",
+   "Water",
+   "Ashes",
+   "Exodus 12:7"
+  ],
+  [
+   "What kind of bread did they eat?",
+   "Unleavened bread",
+   "Barley cakes with honey",
+   "Leavened loaves",
+   "Manna",
+   "Exodus 12:8"
+  ],
+  [
+   "When did the Lord smite the firstborn?",
+   "At midnight",
+   "At noon",
+   "At dawn",
+   "At evening",
+   "Exodus 12:29"
+  ],
+  [
+   "Whose bones did Moses take with him?",
+   "Joseph's",
+   "Abraham's",
+   "Jacob's",
+   "Isaac's",
+   "Exodus 13:19"
+  ],
+  [
+   "What led them by night?",
+   "A pillar of fire",
+   "A star",
+   "The moon",
+   "A torch bearer",
+   "Exodus 13:21"
+  ]
+ ],
+ "redsea": [
+  [
+   "What did Moses stretch out over the sea?",
+   "His hand",
+   "A net",
+   "A banner",
+   "His cloak",
+   "Exodus 14:21"
+  ],
+  [
+   "What did the Lord use to drive the sea back?",
+   "A strong east wind",
+   "An earthquake",
+   "The sun's heat",
+   "A great fish",
+   "Exodus 14:21"
+  ],
+  [
+   "How did the Israelites cross?",
+   "On dry ground",
+   "In boats",
+   "On a bridge",
+   "By swimming",
+   "Exodus 14:22"
+  ],
+  [
+   "What happened to the Egyptian host?",
+   "The waters returned and covered them",
+   "They turned back home",
+   "They joined Israel",
+   "They were scattered by locusts",
+   "Exodus 14:28"
+  ],
+  [
+   "Who took a timbrel and led the women in song?",
+   "Miriam",
+   "Zipporah",
+   "Rebekah",
+   "Deborah",
+   "Exodus 15:20"
+  ]
+ ],
+ "wilderness": [
+  [
+   "What did Moses cast into the bitter waters of Marah?",
+   "A tree",
+   "Salt",
+   "A stone",
+   "His rod",
+   "Exodus 15:25"
+  ],
+  [
+   "What food came with the morning?",
+   "Manna",
+   "Figs",
+   "Fish",
+   "Grapes",
+   "Exodus 16:14-15"
+  ],
+  [
+   "What birds came up in the evening?",
+   "Quails",
+   "Doves",
+   "Ravens",
+   "Eagles",
+   "Exodus 16:13"
+  ],
+  [
+   "How much more manna did they gather on the sixth day?",
+   "Twice as much",
+   "None",
+   "Ten times as much",
+   "Half",
+   "Exodus 16:22"
+  ],
+  [
+   "Who held up Moses' hands in the battle with Amalek?",
+   "Aaron and Hur",
+   "Joshua and Caleb",
+   "Nadab and Abihu",
+   "Jethro and Aaron",
+   "Exodus 17:12"
+  ]
+ ],
+ "sinai": [
+  [
+   "How many commandments were given on the tables?",
+   "Ten",
+   "Twelve",
+   "Seven",
+   "Forty",
+   "Exodus 34:28"
+  ],
+  [
+   "Which commandment speaks of the sabbath?",
+   "Remember it, to keep it holy",
+   "Fast on it",
+   "Travel on it",
+   "Trade on it",
+   "Exodus 20:8"
+  ],
+  [
+   "What did the people see and hear at the mount?",
+   "Thunderings, lightnings and a trumpet",
+   "Snow and wind",
+   "A rainbow",
+   "Silence",
+   "Exodus 19:16"
+  ],
+  [
+   "Honour thy father and thy mother, that...",
+   "thy days may be long upon the land",
+   "thou mayest be rich",
+   "thou mayest rule",
+   "thy flocks may increase",
+   "Exodus 20:12"
+  ],
+  [
+   "How long was Moses in the mount?",
+   "Forty days and forty nights",
+   "Seven days",
+   "Three days",
+   "One year",
+   "Exodus 24:18"
+  ]
+ ],
+ "calf": [
+  [
+   "Who made the golden calf?",
+   "Aaron",
+   "Moses",
+   "Joshua",
+   "Hur",
+   "Exodus 32:4"
+  ],
+  [
+   "From what was it made?",
+   "Golden earrings",
+   "Coins",
+   "Temple vessels",
+   "Pharaoh's chariot",
+   "Exodus 32:2-4"
+  ],
+  [
+   "What did Moses do with the tables when he saw the calf?",
+   "Cast them down and brake them",
+   "Hid them",
+   "Gave them to Aaron",
+   "Took them back up",
+   "Exodus 32:19"
+  ],
+  [
+   "What did Moses grind the calf into?",
+   "Powder",
+   "Coins",
+   "Nails",
+   "Rings",
+   "Exodus 32:20"
+  ],
+  [
+   "What shone when Moses came down the second time?",
+   "The skin of his face",
+   "His rod",
+   "His garment",
+   "The tent",
+   "Exodus 34:29"
+  ]
+ ],
+ "tabernacle": [
+  [
+   "What did the people bring for the sanctuary?",
+   "Willing offerings of gold, silver, linen and more",
+   "A tax of corn",
+   "Only stones",
+   "Nothing",
+   "Exodus 35:21-22"
+  ],
+  [
+   "Who was filled with the spirit of God to do the work?",
+   "Bezaleel",
+   "Korah",
+   "Caleb",
+   "Nadab",
+   "Exodus 31:2-3"
+  ],
+  [
+   "What was kept in the ark of the covenant?",
+   "The testimony",
+   "Gold coins",
+   "The golden calf",
+   "Moses' shoes",
+   "Exodus 40:20"
+  ],
+  [
+   "What was on top of the ark?",
+   "The mercy seat",
+   "A candlestick",
+   "A crown",
+   "An altar",
+   "Exodus 25:21"
+  ],
+  [
+   "What filled the tabernacle when it was finished?",
+   "The glory of the Lord",
+   "Smoke of war",
+   "Water",
+   "Darkness",
+   "Exodus 40:34"
+  ]
+ ],
+ "priests": [
+  [
+   "Who were set apart as the first priests?",
+   "Aaron and his sons",
+   "Joshua and Caleb",
+   "The elders",
+   "The Egyptians",
+   "Leviticus 8:1-13"
+  ],
+  [
+   "What came out from before the Lord and consumed the offering?",
+   "Fire",
+   "Water",
+   "Wind",
+   "Smoke only",
+   "Leviticus 9:24"
+  ],
+  [
+   "What did the people do when they saw it?",
+   "They shouted and fell on their faces",
+   "They ran home",
+   "They laughed",
+   "They fell asleep",
+   "Leviticus 9:24"
+  ],
+  [
+   "What did Nadab and Abihu offer?",
+   "Strange fire",
+   "A lamb",
+   "Fine flour",
+   "Gold",
+   "Leviticus 10:1"
+  ]
+ ],
+ "atonement": [
+  [
+   "How many goats were brought on the day of atonement?",
+   "Two",
+   "One",
+   "Seven",
+   "Twelve",
+   "Leviticus 16:7"
+  ],
+  [
+   "Where was the scapegoat sent?",
+   "Into the wilderness",
+   "Into the river",
+   "Back to Egypt",
+   "Into the city",
+   "Leviticus 16:21-22"
+  ],
+  [
+   "Whom did God say to love as thyself?",
+   "Thy neighbour",
+   "Only thy family",
+   "The king",
+   "The rich",
+   "Leviticus 19:18"
+  ],
+  [
+   "What was the fiftieth year called?",
+   "A jubile",
+   "A sabbath",
+   "A passover",
+   "A harvest",
+   "Leviticus 25:10"
+  ]
+ ],
+ "spies": [
+  [
+   "How many men were sent to search the land?",
+   "Twelve",
+   "Two",
+   "Seven",
+   "Seventy",
+   "Numbers 13:2-16"
+  ],
+  [
+   "How was the great cluster of grapes carried?",
+   "Between two men on a staff",
+   "In a cart",
+   "On a camel",
+   "In a sack",
+   "Numbers 13:23"
+  ],
+  [
+   "Who said, Let us go up at once, for we are well able?",
+   "Caleb",
+   "Aaron",
+   "Korah",
+   "Balak",
+   "Numbers 13:30"
+  ],
+  [
+   "What did ten spies say they looked like beside the giants?",
+   "Grasshoppers",
+   "Ants",
+   "Sheep",
+   "Children",
+   "Numbers 13:33"
+  ]
+ ],
+ "quail": [
+  [
+   "How many elders did God tell Moses to gather?",
+   "Seventy",
+   "Twelve",
+   "Three hundred",
+   "Forty",
+   "Numbers 11:16"
+  ],
+  [
+   "What did the wind bring from the sea?",
+   "Quails",
+   "Doves",
+   "Fish",
+   "Locusts",
+   "Numbers 11:31"
+  ],
+  [
+   "Who were Moses brother and sister who spoke against him?",
+   "Aaron and Miriam",
+   "Caleb and Joshua",
+   "Korah and Dathan",
+   "Nadab and Abihu",
+   "Numbers 12:1"
+  ],
+  [
+   "What did Moses cry to the Lord for Miriam?",
+   "Heal her now, O God",
+   "Send her away",
+   "Let her sleep",
+   "Give her manna",
+   "Numbers 12:13"
+  ]
+ ],
+ "rod": [
+  [
+   "Who led the rebellion against Moses?",
+   "Korah",
+   "Caleb",
+   "Balaam",
+   "Aaron",
+   "Numbers 16:1-3"
+  ],
+  [
+   "What happened to the ground under the rebels?",
+   "It opened",
+   "It froze",
+   "It bloomed",
+   "It turned to water",
+   "Numbers 16:31-32"
+  ],
+  [
+   "Whose rod budded?",
+   "Aaron's",
+   "Moses'",
+   "Korah's",
+   "Joshua's",
+   "Numbers 17:8"
+  ],
+  [
+   "What fruit did the rod bear?",
+   "Almonds",
+   "Figs",
+   "Grapes",
+   "Olives",
+   "Numbers 17:8"
+  ]
+ ],
+ "brass": [
+  [
+   "What did God tell Moses to do to the rock?",
+   "Speak to it",
+   "Strike it twice",
+   "Pour oil on it",
+   "Climb it",
+   "Numbers 20:8"
+  ],
+  [
+   "What did Moses do instead?",
+   "He smote the rock twice",
+   "He walked away",
+   "He sang",
+   "He dug a well",
+   "Numbers 20:11"
+  ],
+  [
+   "What did Moses make and put upon a pole?",
+   "A serpent of brass",
+   "A golden calf",
+   "A lamp",
+   "A banner",
+   "Numbers 21:9"
+  ],
+  [
+   "What happened when a bitten man looked at it?",
+   "He lived",
+   "He slept",
+   "He ran",
+   "He forgot",
+   "Numbers 21:9"
+  ]
+ ],
+ "balaam": [
+  [
+   "Who wanted Balaam to curse Israel?",
+   "Balak king of Moab",
+   "Pharaoh",
+   "Og",
+   "Moses",
+   "Numbers 22:5-6"
+  ],
+  [
+   "Who saw the angel first?",
+   "The donkey",
+   "Balaam",
+   "Balak",
+   "A shepherd",
+   "Numbers 22:23"
+  ],
+  [
+   "Who opened the mouth of the donkey?",
+   "The Lord",
+   "Balaam",
+   "A magician",
+   "Balak",
+   "Numbers 22:28"
+  ],
+  [
+   "Instead of cursing Israel, what did Balaam do?",
+   "He blessed them",
+   "He fought them",
+   "He hid",
+   "He went to Egypt",
+   "Numbers 23:11"
+  ]
+ ],
+ "nebo": [
+  [
+   "How shalt thou love the Lord thy God?",
+   "With all thine heart, soul and might",
+   "Only on the sabbath",
+   "When it is easy",
+   "With gold",
+   "Deuteronomy 6:5"
+  ],
+  [
+   "Who led Israel after Moses?",
+   "Joshua",
+   "Caleb",
+   "Aaron",
+   "Eleazar",
+   "Deuteronomy 31:7"
+  ],
+  [
+   "From which mountain did Moses see the land?",
+   "Nebo",
+   "Sinai",
+   "Ararat",
+   "Carmel",
+   "Deuteronomy 34:1"
+  ],
+  [
+   "How old was Moses when he died?",
+   "An hundred and twenty",
+   "Eighty",
+   "Forty",
+   "Two hundred",
+   "Deuteronomy 34:7"
+  ]
+ ],
+ "rahab": [
+  [
+   "What did God tell Joshua to be?",
+   "Strong and of a good courage",
+   "Rich and wise",
+   "Quiet and slow",
+   "A king",
+   "Joshua 1:9"
+  ],
+  [
+   "Who hid the two spies?",
+   "Rahab",
+   "Miriam",
+   "Deborah",
+   "Hannah",
+   "Joshua 2:4"
+  ],
+  [
+   "Where did she hide them?",
+   "On the roof under stalks of flax",
+   "In a well",
+   "In a cave",
+   "In a basket",
+   "Joshua 2:6"
+  ],
+  [
+   "What was she to bind in the window?",
+   "A line of scarlet thread",
+   "A palm branch",
+   "A lamp",
+   "A white robe",
+   "Joshua 2:18"
+  ]
+ ],
+ "jordan": [
+  [
+   "What did the priests carry into the river?",
+   "The ark",
+   "A golden calf",
+   "A tent",
+   "A throne",
+   "Joshua 3:13-15"
+  ],
+  [
+   "What happened when their feet touched the water?",
+   "The waters stood and rose up on a heap",
+   "The river froze",
+   "A bridge appeared",
+   "Boats came",
+   "Joshua 3:15-16"
+  ],
+  [
+   "How many stones were taken from the Jordan?",
+   "Twelve",
+   "Seven",
+   "Forty",
+   "Three",
+   "Joshua 4:3"
+  ],
+  [
+   "Why were the stones set up?",
+   "As a memorial for the children",
+   "To build a wall",
+   "To sit upon",
+   "To mark a well",
+   "Joshua 4:6-7"
+  ]
+ ],
+ "jericho": [
+  [
+   "How many days did they go round the city?",
+   "Seven",
+   "Three",
+   "Forty",
+   "One",
+   "Joshua 6:3-4"
+  ],
+  [
+   "How many times did they go round on the seventh day?",
+   "Seven",
+   "Once",
+   "Twelve",
+   "Three",
+   "Joshua 6:15"
+  ],
+  [
+   "What did the priests blow?",
+   "Trumpets of rams' horns",
+   "Silver flutes",
+   "Harps",
+   "Drums",
+   "Joshua 6:4"
+  ],
+  [
+   "What happened when the people shouted?",
+   "The wall fell down flat",
+   "The gate opened",
+   "It rained",
+   "The king came out",
+   "Joshua 6:20"
+  ]
+ ],
+ "ai": [
+  [
+   "Who took of the accursed thing?",
+   "Achan",
+   "Caleb",
+   "Joshua",
+   "Rahab",
+   "Joshua 7:1"
+  ],
+  [
+   "Where had he hidden it?",
+   "In the earth inside his tent",
+   "In a well",
+   "In a tree",
+   "In the river",
+   "Joshua 7:21"
+  ],
+  [
+   "What was the name of the city they could not take at first?",
+   "Ai",
+   "Jericho",
+   "Hazor",
+   "Gaza",
+   "Joshua 7:4-5"
+  ],
+  [
+   "What did Joshua build on mount Ebal?",
+   "An altar",
+   "A tower",
+   "A palace",
+   "A wall",
+   "Joshua 8:30"
+  ]
+ ],
+ "sunstill": [
+  [
+   "How did the Gibeonites trick Israel?",
+   "With old sacks, worn shoes and mouldy bread",
+   "With gold",
+   "With a letter",
+   "At night",
+   "Joshua 9:4-5"
+  ],
+  [
+   "What did Israel forget to do before making peace?",
+   "Ask counsel of the Lord",
+   "Count the men",
+   "Cross the river",
+   "Build a wall",
+   "Joshua 9:14"
+  ],
+  [
+   "What fell from heaven upon the enemy?",
+   "Great stones",
+   "Snow",
+   "Frogs",
+   "Sand",
+   "Joshua 10:11"
+  ],
+  [
+   "What stood still at Joshua’s word?",
+   "The sun and the moon",
+   "The river",
+   "The wind",
+   "The stars only",
+   "Joshua 10:12-13"
+  ]
+ ],
+ "caleb": [
+  [
+   "How old was Caleb when he asked for his mountain?",
+   "Fourscore and five",
+   "Forty",
+   "One hundred and twenty",
+   "Sixty",
+   "Joshua 14:10"
+  ],
+  [
+   "What was Caleb given?",
+   "Hebron",
+   "Jericho",
+   "Egypt",
+   "Gaza",
+   "Joshua 14:13"
+  ],
+  [
+   "Whom did Joshua say he and his house would serve?",
+   "The Lord",
+   "Pharaoh",
+   "The gods of Egypt",
+   "Himself",
+   "Joshua 24:15"
+  ],
+  [
+   "Did any good thing God had spoken fail?",
+   "No, all came to pass",
+   "Yes, many",
+   "Only one",
+   "Nobody knows",
+   "Joshua 21:45"
+  ]
+ ],
+ "ehud": [
+  [
+   "Whom did God raise up to deliver Israel?",
+   "Judges",
+   "Pharaohs",
+   "Angels only",
+   "Merchants",
+   "Judges 2:16"
+  ],
+  [
+   "What was special about Ehud?",
+   "He was lefthanded",
+   "He was a giant",
+   "He was blind",
+   "He was a king",
+   "Judges 3:15"
+  ],
+  [
+   "What did Ehud blow on mount Ephraim?",
+   "A trumpet",
+   "A flute",
+   "A shell",
+   "A whistle",
+   "Judges 3:27"
+  ],
+  [
+   "What did Shamgar use against the Philistines?",
+   "An ox goad",
+   "A sling",
+   "A sword of gold",
+   "A net",
+   "Judges 3:31"
+  ]
+ ],
+ "deborah": [
+  [
+   "Where did Deborah sit to judge Israel?",
+   "Under a palm tree",
+   "In a palace",
+   "By the sea",
+   "In a cave",
+   "Judges 4:5"
+  ],
+  [
+   "Whom did Deborah call to lead the army?",
+   "Barak",
+   "Gideon",
+   "Samson",
+   "Ehud",
+   "Judges 4:6"
+  ],
+  [
+   "What did Sisera have nine hundred of?",
+   "Chariots of iron",
+   "Camels",
+   "Ships",
+   "Towers",
+   "Judges 4:3"
+  ],
+  [
+   "What did Jael give Sisera to drink?",
+   "Milk",
+   "Water from a well",
+   "Wine",
+   "Oil",
+   "Judges 4:19"
+  ]
+ ],
+ "gideon": [
+  [
+   "What did Gideon lay on the floor to ask for a sign?",
+   "A fleece of wool",
+   "A cloak",
+   "A stone",
+   "A basket",
+   "Judges 6:37"
+  ],
+  [
+   "How many men were left to fight?",
+   "Three hundred",
+   "Ten thousand",
+   "Twelve",
+   "Forty",
+   "Judges 7:6-7"
+  ],
+  [
+   "What did each man carry?",
+   "A trumpet, and a lamp inside an empty pitcher",
+   "A sling and stones",
+   "A spear and shield",
+   "A bow",
+   "Judges 7:16"
+  ],
+  [
+   "Who did Gideon say should rule over the people?",
+   "The Lord",
+   "Himself",
+   "His son",
+   "The Midianites",
+   "Judges 8:23"
+  ]
+ ],
+ "jotham": [
+  [
+   "Who told the story of the trees?",
+   "Jotham",
+   "Gideon",
+   "Abimelech",
+   "Samson",
+   "Judges 9:7"
+  ],
+  [
+   "What did the trees want?",
+   "A king over them",
+   "More rain",
+   "To move away",
+   "A wall",
+   "Judges 9:8"
+  ],
+  [
+   "Which tree would not leave its fatness to be king?",
+   "The olive tree",
+   "The oak",
+   "The cedar",
+   "The palm",
+   "Judges 9:9"
+  ],
+  [
+   "Which one finally said yes?",
+   "The bramble",
+   "The fig",
+   "The vine",
+   "The olive",
+   "Judges 9:14-15"
+  ]
+ ],
+ "samson1": [
+  [
+   "What was never to come on Samson’s head?",
+   "A razor",
+   "A crown",
+   "Water",
+   "Oil",
+   "Judges 13:5"
+  ],
+  [
+   "What animal did Samson overcome with his bare hands?",
+   "A young lion",
+   "A bear",
+   "A wolf",
+   "A bull",
+   "Judges 14:5-6"
+  ],
+  [
+   "What did he later find inside it?",
+   "A swarm of bees and honey",
+   "Gold",
+   "A scroll",
+   "Water",
+   "Judges 14:8"
+  ],
+  [
+   "Finish the riddle: Out of the strong came forth...",
+   "sweetness",
+   "silver",
+   "sorrow",
+   "a song",
+   "Judges 14:14"
+  ]
+ ],
+ "samson2": [
+  [
+   "What did Samson carry to the top of a hill?",
+   "The gates of the city",
+   "A millstone",
+   "A tower",
+   "A well",
+   "Judges 16:3"
+  ],
+  [
+   "Who coaxed his secret from him?",
+   "Delilah",
+   "Jael",
+   "Deborah",
+   "Ruth",
+   "Judges 16:4-17"
+  ],
+  [
+   "What happened to his hair in prison?",
+   "It began to grow again",
+   "It turned white",
+   "It fell out",
+   "Nothing",
+   "Judges 16:22"
+  ],
+  [
+   "What did Samson take hold of at the end?",
+   "The two middle pillars",
+   "A sword",
+   "The king",
+   "The gates",
+   "Judges 16:29"
+  ]
+ ],
+ "ruth": [
+  [
+   "Who said, Whither thou goest, I will go?",
+   "Ruth",
+   "Naomi",
+   "Orpah",
+   "Rahab",
+   "Ruth 1:16"
+  ],
+  [
+   "To which town did Ruth and Naomi go?",
+   "Bethlehem",
+   "Jericho",
+   "Shechem",
+   "Hebron",
+   "Ruth 1:19"
+  ],
+  [
+   "What was Ruth gathering in the fields?",
+   "Ears of barley",
+   "Grapes",
+   "Olives",
+   "Figs",
+   "Ruth 1:22"
+  ],
+  [
+   "Whose field did she come to?",
+   "Boaz's",
+   "Elimelech's",
+   "Jesse's",
+   "Saul's",
+   "Ruth 2:3"
+  ]
+ ],
+ "boaz": [
+  [
+   "What relation was Boaz to the family?",
+   "A near kinsman",
+   "A brother",
+   "A stranger",
+   "A servant",
+   "Ruth 3:2"
+  ],
+  [
+   "How many measures of barley did Boaz give Ruth?",
+   "Six",
+   "Two",
+   "Ten",
+   "Twelve",
+   "Ruth 3:15"
+  ],
+  [
+   "What was Ruth’s son called?",
+   "Obed",
+   "Jesse",
+   "David",
+   "Samuel",
+   "Ruth 4:17"
+  ],
+  [
+   "Obed was the grandfather of which king?",
+   "David",
+   "Saul",
+   "Solomon",
+   "Ahab",
+   "Ruth 4:17"
+  ]
+ ],
+ "hannah": [
+  [
+   "What did Hannah ask the Lord for?",
+   "A son",
+   "A house",
+   "Gold",
+   "Rain",
+   "1 Samuel 1:11"
+  ],
+  [
+   "Who saw her praying and thought she was drunken?",
+   "Eli the priest",
+   "Elkanah",
+   "Saul",
+   "Jesse",
+   "1 Samuel 1:13-14"
+  ],
+  [
+   "What was her son called?",
+   "Samuel",
+   "Samson",
+   "Saul",
+   "Solomon",
+   "1 Samuel 1:20"
+  ],
+  [
+   "What did his mother bring him year by year?",
+   "A little coat",
+   "A sling",
+   "A harp",
+   "A lamb",
+   "1 Samuel 2:19"
+  ]
+ ],
+ "samuelcall": [
+  [
+   "Whom did Samuel think was calling him?",
+   "Eli",
+   "His mother",
+   "A soldier",
+   "The king",
+   "1 Samuel 3:5"
+  ],
+  [
+   "How many times did the Lord call before Eli understood?",
+   "Three",
+   "One",
+   "Seven",
+   "Ten",
+   "1 Samuel 3:8"
+  ],
+  [
+   "What was Samuel told to answer?",
+   "Speak, Lord; for thy servant heareth",
+   "Who is there?",
+   "Go away",
+   "I am sleeping",
+   "1 Samuel 3:9"
+  ],
+  [
+   "What did all Israel come to know Samuel was?",
+   "A prophet of the Lord",
+   "A king",
+   "A soldier",
+   "A shepherd",
+   "1 Samuel 3:20"
+  ]
+ ],
+ "arkdagon": [
+  [
+   "What was the name of the Philistine idol?",
+   "Dagon",
+   "Baal",
+   "Molech",
+   "Chemosh",
+   "1 Samuel 5:2"
+  ],
+  [
+   "What happened to the idol before the ark?",
+   "It fell on its face",
+   "It grew taller",
+   "It spoke",
+   "It turned to gold",
+   "1 Samuel 5:3-4"
+  ],
+  [
+   "What pulled the cart that carried the ark home?",
+   "Two milking cows",
+   "Two horses",
+   "Camels",
+   "Donkeys",
+   "1 Samuel 6:7"
+  ],
+  [
+   "What did Samuel call the memorial stone?",
+   "Ebenezer",
+   "Bethel",
+   "Gilgal",
+   "Peniel",
+   "1 Samuel 7:12"
+  ]
+ ],
+ "saul": [
+  [
+   "What was Saul looking for when he met Samuel?",
+   "His father's asses",
+   "A lost sheep",
+   "His brother",
+   "A well",
+   "1 Samuel 9:3"
+  ],
+  [
+   "How tall was Saul?",
+   "Higher than any of the people from the shoulders upward",
+   "The shortest of all",
+   "As tall as a cedar",
+   "Small like a child",
+   "1 Samuel 9:2"
+  ],
+  [
+   "What did Samuel pour upon his head?",
+   "Oil",
+   "Water",
+   "Milk",
+   "Honey",
+   "1 Samuel 10:1"
+  ],
+  [
+   "Where was Saul when they looked for him?",
+   "Hiding among the stuff",
+   "Up a tree",
+   "In a cave",
+   "Asleep at home",
+   "1 Samuel 10:22"
+  ]
+ ],
+ "jonathan": [
+  [
+   "Who went with Jonathan to the Philistine garrison?",
+   "His armourbearer",
+   "His father",
+   "The whole army",
+   "David",
+   "1 Samuel 14:6"
+  ],
+  [
+   "By how many can the Lord save?",
+   "By many or by few",
+   "Only by many",
+   "Only by kings",
+   "Only by angels",
+   "1 Samuel 14:6"
+  ],
+  [
+   "What did Jonathan taste in the wood?",
+   "Honey",
+   "Figs",
+   "Bread",
+   "Grapes",
+   "1 Samuel 14:27"
+  ],
+  [
+   "Samuel said to obey is better than what?",
+   "Sacrifice",
+   "Gold",
+   "Sleep",
+   "Songs",
+   "1 Samuel 15:22"
+  ]
+ ],
+ "anointed": [
+  [
+   "Who was David’s father?",
+   "Jesse",
+   "Saul",
+   "Samuel",
+   "Boaz",
+   "1 Samuel 16:1"
+  ],
+  [
+   "Man looks on the outward appearance, but the Lord looks on the...",
+   "heart",
+   "clothes",
+   "height",
+   "house",
+   "1 Samuel 16:7"
+  ],
+  [
+   "What was David doing when Samuel came?",
+   "Keeping the sheep",
+   "Fighting",
+   "Sleeping",
+   "Building",
+   "1 Samuel 16:11"
+  ],
+  [
+   "What did David play to refresh Saul?",
+   "A harp",
+   "A trumpet",
+   "A drum",
+   "A flute",
+   "1 Samuel 16:23"
+  ]
+ ],
+ "goliath": [
+  [
+   "How many smooth stones did David choose?",
+   "Five",
+   "One",
+   "Twelve",
+   "Three",
+   "1 Samuel 17:40"
+  ],
+  [
+   "What animals had David already overcome?",
+   "A lion and a bear",
+   "A wolf and a snake",
+   "Two bulls",
+   "A crocodile",
+   "1 Samuel 17:34-36"
+  ],
+  [
+   "In whose name did David come?",
+   "The name of the Lord of hosts",
+   "King Saul's",
+   "His own",
+   "Jesse's",
+   "1 Samuel 17:45"
+  ],
+  [
+   "What did David use?",
+   "A sling and a stone",
+   "A sword",
+   "A bow",
+   "A spear",
+   "1 Samuel 17:50"
+  ]
+ ],
+ "friends": [
+  [
+   "Who loved David as his own soul?",
+   "Jonathan",
+   "Saul",
+   "Joab",
+   "Absalom",
+   "1 Samuel 18:1"
+  ],
+  [
+   "What did Jonathan shoot as a secret sign?",
+   "Arrows",
+   "Stones",
+   "Fire",
+   "Doves",
+   "1 Samuel 20:20-22"
+  ],
+  [
+   "What bread did the priest give David?",
+   "Hallowed bread, the shewbread",
+   "Manna",
+   "Barley cakes",
+   "Leavened loaves",
+   "1 Samuel 21:6"
+  ],
+  [
+   "To which cave did David escape?",
+   "Adullam",
+   "Machpelah",
+   "En-rogel",
+   "Carmel",
+   "1 Samuel 22:1"
+  ]
+ ],
+ "spared": [
+  [
+   "What did David cut off in the cave?",
+   "The skirt of Saul's robe",
+   "Saul's beard",
+   "A tent rope",
+   "A branch",
+   "1 Samuel 24:4"
+  ],
+  [
+   "Why would David not harm Saul?",
+   "He was the Lord's anointed",
+   "He was too strong",
+   "David had no sword",
+   "It was night",
+   "1 Samuel 24:6"
+  ],
+  [
+   "What did David take from beside the sleeping king?",
+   "His spear and his cruse of water",
+   "His crown",
+   "His shoes",
+   "His ring",
+   "1 Samuel 26:12"
+  ],
+  [
+   "What did Saul admit?",
+   "I have sinned",
+   "I did nothing wrong",
+   "You are my enemy",
+   "I will fight you",
+   "1 Samuel 26:21"
+  ]
+ ],
+ "abigail": [
+  [
+   "Who was Abigail’s husband?",
+   "Nabal",
+   "David",
+   "Uriah",
+   "Boaz",
+   "1 Samuel 25:3"
+  ],
+  [
+   "What did she take to David’s men?",
+   "Bread, wine, sheep, raisins and figs",
+   "Swords",
+   "Gold crowns",
+   "Nothing",
+   "1 Samuel 25:18"
+  ],
+  [
+   "What did Abigail help David not to do?",
+   "Shed blood and avenge himself",
+   "Sing",
+   "Eat",
+   "Travel",
+   "1 Samuel 25:33"
+  ],
+  [
+   "David blessed her for her...",
+   "advice",
+   "money",
+   "house",
+   "songs",
+   "1 Samuel 25:33"
+  ]
+ ],
+ "gilboa": [
+  [
+   "How did David help himself when greatly distressed?",
+   "He encouraged himself in the Lord his God",
+   "He slept",
+   "He fled to Egypt",
+   "He gave up",
+   "1 Samuel 30:6"
+  ],
+  [
+   "How much did David recover?",
+   "All",
+   "Half",
+   "Nothing",
+   "Only the sheep",
+   "1 Samuel 30:19"
+  ],
+  [
+   "Who were lovely and pleasant in their lives?",
+   "Saul and Jonathan",
+   "Cain and Abel",
+   "Moses and Aaron",
+   "Ruth and Naomi",
+   "2 Samuel 1:23"
+  ],
+  [
+   "Where did the men of Judah anoint David king?",
+   "Hebron",
+   "Jericho",
+   "Bethel",
+   "Gilgal",
+   "2 Samuel 2:1-4"
+  ]
+ ],
+ "jerusalem": [
+  [
+   "What did David call the stronghold of Zion?",
+   "The city of David",
+   "New Egypt",
+   "Bethel",
+   "Salem of Saul",
+   "2 Samuel 5:7"
+  ],
+  [
+   "What did David do before the Lord with all his might?",
+   "Danced",
+   "Slept",
+   "Wept",
+   "Ran away",
+   "2 Samuel 6:14"
+  ],
+  [
+   "What did David want to build for the Lord?",
+   "A house",
+   "A tower",
+   "A boat",
+   "A wall",
+   "2 Samuel 7:2-5"
+  ],
+  [
+   "Who did God say would build the house?",
+   "David's son after him",
+   "Saul's son",
+   "Nathan",
+   "The priests",
+   "2 Samuel 7:12-13"
+  ]
+ ],
+ "mephibosheth": [
+  [
+   "For whose sake did David show kindness?",
+   "Jonathan's",
+   "Goliath's",
+   "Nabal's",
+   "Eli's",
+   "2 Samuel 9:1"
+  ],
+  [
+   "What was wrong with Mephibosheth?",
+   "He was lame on his feet",
+   "He was blind",
+   "He could not speak",
+   "Nothing",
+   "2 Samuel 9:3"
+  ],
+  [
+   "What did David give back to him?",
+   "All the land of Saul his grandfather",
+   "A sword",
+   "A horse",
+   "A boat",
+   "2 Samuel 9:7"
+  ],
+  [
+   "Where did Mephibosheth eat?",
+   "At the king's table",
+   "In the field",
+   "Alone at home",
+   "In the temple",
+   "2 Samuel 9:13"
+  ]
+ ],
+ "nathan": [
+  [
+   "Which prophet told David the story?",
+   "Nathan",
+   "Samuel",
+   "Elijah",
+   "Gad",
+   "2 Samuel 12:1"
+  ],
+  [
+   "What did the poor man have?",
+   "One little ewe lamb",
+   "Many flocks",
+   "A vineyard",
+   "A golden cup",
+   "2 Samuel 12:3"
+  ],
+  [
+   "What did Nathan say to David?",
+   "Thou art the man",
+   "Well done",
+   "Long live the king",
+   "Go and fight",
+   "2 Samuel 12:7"
+  ],
+  [
+   "What did David answer?",
+   "I have sinned against the Lord",
+   "It was not me",
+   "Who are you?",
+   "Leave me",
+   "2 Samuel 12:13"
+  ]
+ ],
+ "absalom": [
+  [
+   "What was Absalom famous for?",
+   "His beauty and his hair",
+   "His great height",
+   "His singing",
+   "His riches",
+   "2 Samuel 14:25-26"
+  ],
+  [
+   "What caught Absalom as he rode?",
+   "The boughs of a great oak",
+   "A net",
+   "A river",
+   "A wall",
+   "2 Samuel 18:9"
+  ],
+  [
+   "What did David cry for his son?",
+   "O my son Absalom!",
+   "Well done!",
+   "Long live Absalom!",
+   "He is no son of mine",
+   "2 Samuel 18:33"
+  ],
+  [
+   "David called the Lord his rock and his...",
+   "fortress",
+   "harp",
+   "throne",
+   "field",
+   "2 Samuel 22:2"
+  ]
+ ],
+ "solomon": [
+  [
+   "What did Solomon ask God for?",
+   "An understanding heart",
+   "Riches",
+   "A long life",
+   "Victory",
+   "1 Kings 3:9"
+  ],
+  [
+   "How did Solomon find the true mother?",
+   "She would not let the child be harmed",
+   "She shouted loudest",
+   "She had a letter",
+   "She was older",
+   "1 Kings 3:25-27"
+  ],
+  [
+   "What animal did Solomon ride to be anointed?",
+   "King David's mule",
+   "A white horse",
+   "A camel",
+   "An elephant",
+   "1 Kings 1:33"
+  ],
+  [
+   "What did Solomon speak of?",
+   "Trees, beasts, birds and fishes",
+   "Only war",
+   "Only gold",
+   "Ships",
+   "1 Kings 4:33"
+  ]
+ ],
+ "temple": [
+  [
+   "Who built the house of the Lord?",
+   "Solomon",
+   "David",
+   "Saul",
+   "Moses",
+   "1 Kings 6:14"
+  ],
+  [
+   "What was not heard in the house while it was building?",
+   "Hammer, axe or any tool of iron",
+   "Singing",
+   "Talking",
+   "Trumpets",
+   "1 Kings 6:7"
+  ],
+  [
+   "What filled the house of the Lord?",
+   "The cloud",
+   "Water",
+   "Smoke from war",
+   "Birds",
+   "1 Kings 8:10"
+  ],
+  [
+   "How many of God’s good promises failed?",
+   "Not one word",
+   "A few",
+   "Half",
+   "All",
+   "1 Kings 8:56"
+  ]
+ ],
+ "sheba": [
+  [
+   "Why did the queen of Sheba come?",
+   "To prove Solomon with hard questions",
+   "To make war",
+   "To buy land",
+   "To hide",
+   "1 Kings 10:1"
+  ],
+  [
+   "What did she say was not told her?",
+   "The half",
+   "The truth",
+   "The way",
+   "The end",
+   "1 Kings 10:7"
+  ],
+  [
+   "What carried her spices and gold?",
+   "Camels",
+   "Ships only",
+   "Elephants",
+   "Carts",
+   "1 Kings 10:2"
+  ],
+  [
+   "What did Solomon’s navy bring?",
+   "Gold, silver, ivory, apes and peacocks",
+   "Fish only",
+   "Wool",
+   "Snow",
+   "1 Kings 10:22"
+  ]
+ ],
+ "divided": [
+  [
+   "Into how many pieces did Ahijah tear the garment?",
+   "Twelve",
+   "Two",
+   "Seven",
+   "Forty",
+   "1 Kings 11:30"
+  ],
+  [
+   "How many pieces did Jeroboam receive?",
+   "Ten",
+   "Two",
+   "Twelve",
+   "One",
+   "1 Kings 11:31"
+  ],
+  [
+   "Whose advice did King Rehoboam follow?",
+   "The young men's",
+   "The old men's",
+   "The prophet's",
+   "His mother's",
+   "1 Kings 12:8-14"
+  ],
+  [
+   "What did Jeroboam set up at Bethel and Dan?",
+   "Calves of gold",
+   "Altars of stone to the Lord",
+   "Towers",
+   "Wells",
+   "1 Kings 12:28-29"
+  ]
+ ],
+ "elijah": [
+  [
+   "What birds fed Elijah?",
+   "Ravens",
+   "Doves",
+   "Eagles",
+   "Sparrows",
+   "1 Kings 17:6"
+  ],
+  [
+   "What did the widow have only a little of?",
+   "Meal and oil",
+   "Gold",
+   "Honey",
+   "Fish",
+   "1 Kings 17:12"
+  ],
+  [
+   "What happened to the barrel of meal?",
+   "It did not waste away",
+   "It was stolen",
+   "It broke",
+   "It turned to sand",
+   "1 Kings 17:16"
+  ],
+  [
+   "What did God do when Elijah prayed for the child?",
+   "The child lived again",
+   "It rained",
+   "The house fell",
+   "Nothing",
+   "1 Kings 17:22"
+  ]
+ ],
+ "carmel": [
+  [
+   "Where did Elijah meet the prophets of Baal?",
+   "Mount Carmel",
+   "Mount Sinai",
+   "Mount Nebo",
+   "Mount Zion",
+   "1 Kings 18:19-20"
+  ],
+  [
+   "What was poured over the altar?",
+   "Water, three times",
+   "Oil",
+   "Sand",
+   "Milk",
+   "1 Kings 18:33-34"
+  ],
+  [
+   "What fell from the Lord?",
+   "Fire",
+   "Snow",
+   "Manna",
+   "Stones",
+   "1 Kings 18:38"
+  ],
+  [
+   "How big was the first cloud?",
+   "Like a man's hand",
+   "Like a mountain",
+   "Like a house",
+   "Like a camel",
+   "1 Kings 18:44"
+  ]
+ ],
+ "horeb": [
+  [
+   "Who woke Elijah and gave him food?",
+   "An angel",
+   "A shepherd",
+   "A raven",
+   "His servant",
+   "1 Kings 19:5"
+  ],
+  [
+   "Was the Lord in the wind, earthquake or fire?",
+   "No",
+   "In the wind",
+   "In the earthquake",
+   "In the fire",
+   "1 Kings 19:11-12"
+  ],
+  [
+   "What came after the fire?",
+   "A still small voice",
+   "A trumpet",
+   "A flood",
+   "Darkness",
+   "1 Kings 19:12"
+  ],
+  [
+   "What was Elisha doing when Elijah found him?",
+   "Plowing with oxen",
+   "Fishing",
+   "Sleeping",
+   "Building",
+   "1 Kings 19:19"
+  ]
+ ],
+ "naboth": [
+  [
+   "Who owned the vineyard?",
+   "Naboth",
+   "Ahab",
+   "Elijah",
+   "Obadiah",
+   "1 Kings 21:1"
+  ],
+  [
+   "Why would Naboth not sell it?",
+   "It was the inheritance of his fathers",
+   "The price was low",
+   "He was afraid",
+   "It was not his",
+   "1 Kings 21:3"
+  ],
+  [
+   "Which prophet met Ahab there?",
+   "Elijah",
+   "Nathan",
+   "Jonah",
+   "Samuel",
+   "1 Kings 21:17-18"
+  ],
+  [
+   "What did Ahab do when he heard the words?",
+   "He humbled himself",
+   "He laughed",
+   "He built a wall",
+   "He went to Egypt",
+   "1 Kings 21:27"
+  ]
+ ],
+ "chariot": [
+  [
+   "How did Elijah go up into heaven?",
+   "By a whirlwind, with a chariot of fire",
+   "In a boat",
+   "On an eagle",
+   "Up a ladder",
+   "2 Kings 2:11"
+  ],
+  [
+   "What did Elisha ask for?",
+   "A double portion of Elijah's spirit",
+   "His house",
+   "A new cloak",
+   "Gold",
+   "2 Kings 2:9"
+  ],
+  [
+   "What fell from Elijah?",
+   "His mantle",
+   "His staff",
+   "His ring",
+   "His shoes",
+   "2 Kings 2:13"
+  ],
+  [
+   "What did Elisha cast into the spring?",
+   "Salt",
+   "Honey",
+   "A stone",
+   "Oil",
+   "2 Kings 2:21"
+  ]
+ ],
+ "elisha": [
+  [
+   "What did the widow have in her house?",
+   "A pot of oil",
+   "A bag of gold",
+   "Ten loaves",
+   "Nothing at all",
+   "2 Kings 4:2"
+  ],
+  [
+   "When did the oil stop?",
+   "When there was not a vessel more",
+   "At night",
+   "After one jar",
+   "It never stopped",
+   "2 Kings 4:6"
+  ],
+  [
+   "How many times did the child sneeze?",
+   "Seven",
+   "Once",
+   "Three",
+   "Twelve",
+   "2 Kings 4:35"
+  ],
+  [
+   "What did the woman build for the man of God?",
+   "A little chamber on the wall",
+   "A palace",
+   "A tent",
+   "A well",
+   "2 Kings 4:10"
+  ]
+ ],
+ "naaman": [
+  [
+   "Who told Naaman’s wife about the prophet?",
+   "A little maid",
+   "A soldier",
+   "The king",
+   "A merchant",
+   "2 Kings 5:2-3"
+  ],
+  [
+   "How many times was Naaman to wash in Jordan?",
+   "Seven",
+   "Three",
+   "Once",
+   "Twelve",
+   "2 Kings 5:10"
+  ],
+  [
+   "How did Naaman first feel about it?",
+   "Angry",
+   "Glad",
+   "Sleepy",
+   "Proud of Jordan",
+   "2 Kings 5:11-12"
+  ],
+  [
+   "What was his flesh like afterwards?",
+   "Like the flesh of a little child",
+   "Like gold",
+   "Like before",
+   "White as snow",
+   "2 Kings 5:14"
+  ]
+ ],
+ "dothan": [
+  [
+   "What did Elisha make float?",
+   "An iron axe head",
+   "A stone",
+   "A boat",
+   "A basket",
+   "2 Kings 6:6"
+  ],
+  [
+   "What was the mountain full of?",
+   "Horses and chariots of fire",
+   "Sheep",
+   "Snow",
+   "Trees",
+   "2 Kings 6:17"
+  ],
+  [
+   "What did Elisha say to do for the captured army?",
+   "Set bread and water before them",
+   "Put them in prison",
+   "Send them to Egypt",
+   "Take their shoes",
+   "2 Kings 6:22"
+  ],
+  [
+   "Who first found the enemy camp empty?",
+   "Four leprous men",
+   "The king",
+   "Elisha",
+   "Two spies",
+   "2 Kings 7:3-8"
+  ]
+ ],
+ "joash": [
+  [
+   "How long was Joash hidden in the house of the Lord?",
+   "Six years",
+   "One year",
+   "Forty days",
+   "Twelve years",
+   "2 Kings 11:3"
+  ],
+  [
+   "Who was the priest that protected him?",
+   "Jehoiada",
+   "Eli",
+   "Aaron",
+   "Abiathar",
+   "2 Kings 11:4"
+  ],
+  [
+   "How old was he when he began to reign?",
+   "Seven",
+   "Twenty",
+   "Thirty",
+   "Two",
+   "2 Kings 11:21"
+  ],
+  [
+   "What was the chest with a hole in the lid for?",
+   "Money to repair the house of the Lord",
+   "Keeping bread",
+   "The ark",
+   "Toys",
+   "2 Kings 12:9"
+  ]
+ ],
+ "hezekiah": [
+  [
+   "What did Hezekiah do with the letter?",
+   "Spread it before the Lord",
+   "Tore it up",
+   "Burned it",
+   "Sent it to Egypt",
+   "2 Kings 19:14"
+  ],
+  [
+   "Who was the prophet in those days?",
+   "Isaiah",
+   "Elijah",
+   "Jonah",
+   "Nathan",
+   "2 Kings 19:20"
+  ],
+  [
+   "Who smote the camp of the Assyrians?",
+   "The angel of the Lord",
+   "Hezekiah's army",
+   "Egypt",
+   "A flood",
+   "2 Kings 19:35"
+  ],
+  [
+   "What went back ten degrees as a sign?",
+   "The shadow",
+   "The river",
+   "The moon",
+   "The army",
+   "2 Kings 20:11"
+  ]
+ ],
+ "josiah": [
+  [
+   "How old was Josiah when he began to reign?",
+   "Eight",
+   "Twenty",
+   "Forty",
+   "Fifteen",
+   "2 Kings 22:1"
+  ],
+  [
+   "What was found in the house of the Lord?",
+   "The book of the law",
+   "A golden calf",
+   "A sword",
+   "A map",
+   "2 Kings 22:8"
+  ],
+  [
+   "Who found it?",
+   "Hilkiah the high priest",
+   "Josiah",
+   "Isaiah",
+   "A soldier",
+   "2 Kings 22:8"
+  ],
+  [
+   "What feast did the king command them to keep?",
+   "The passover",
+   "Tabernacles",
+   "A wedding",
+   "Purim",
+   "2 Kings 23:21"
+  ]
+ ],
+ "exile": [
+  [
+   "Which king came against Jerusalem?",
+   "Nebuchadnezzar of Babylon",
+   "Pharaoh",
+   "Balak",
+   "Goliath",
+   "2 Kings 24:10-11"
+  ],
+  [
+   "What happened to the walls of Jerusalem?",
+   "They were broken down",
+   "They grew higher",
+   "Nothing",
+   "They turned to gold",
+   "2 Kings 25:10"
+  ],
+  [
+   "Whom did they leave to be vinedressers?",
+   "The poor of the land",
+   "The princes",
+   "The priests",
+   "The soldiers",
+   "2 Kings 25:12"
+  ],
+  [
+   "Which captive king was later lifted out of prison?",
+   "Jehoiachin",
+   "Saul",
+   "David",
+   "Ahab",
+   "2 Kings 25:27"
+  ]
+ ],
+ "arrows": [
+  [
+   "What did Elisha say to make in the valley?",
+   "Ditches",
+   "Towers",
+   "Fires",
+   "Gardens",
+   "2 Kings 3:16"
+  ],
+  [
+   "What filled the country in the morning?",
+   "Water",
+   "Snow",
+   "Sand",
+   "Quails",
+   "2 Kings 3:20"
+  ],
+  [
+   "What did Elisha tell the king to shoot?",
+   "An arrow out of the window",
+   "A stone",
+   "A spear",
+   "A lamp",
+   "2 Kings 13:15-17"
+  ],
+  [
+   "How many times did the king strike the ground?",
+   "Three",
+   "Seven",
+   "One",
+   "Ten",
+   "2 Kings 13:18"
+  ]
+ ],
+ "jabez": [
+  [
+   "What did Jabez ask God to do?",
+   "Bless him and enlarge his coast",
+   "Make him king",
+   "Give him gold",
+   "Send him away",
+   "1 Chronicles 4:10"
+  ],
+  [
+   "Did God grant his request?",
+   "Yes",
+   "No",
+   "Only half",
+   "It does not say",
+   "1 Chronicles 4:10"
+  ],
+  [
+   "The men of Gad had faces like...",
+   "lions",
+   "eagles",
+   "oxen",
+   "lambs",
+   "1 Chronicles 12:8"
+  ],
+  [
+   "David said all things come from God, and of His own have we...",
+   "given Him",
+   "hidden",
+   "taken",
+   "sold",
+   "1 Chronicles 29:14"
+  ]
+ ],
+ "jehoshaphat": [
+  [
+   "Who did Jehoshaphat send through Judah with the book?",
+   "Teachers",
+   "Soldiers only",
+   "Traders",
+   "Hunters",
+   "2 Chronicles 17:9"
+  ],
+  [
+   "The battle is not yours, but...",
+   "God's",
+   "the king's",
+   "the captain's",
+   "the priests'",
+   "2 Chronicles 20:15"
+  ],
+  [
+   "Who went out before the army?",
+   "Singers praising the Lord",
+   "Horsemen",
+   "Archers",
+   "Elephants",
+   "2 Chronicles 20:21"
+  ],
+  [
+   "What was the valley called afterwards?",
+   "The valley of Berachah",
+   "The valley of Elah",
+   "The valley of bones",
+   "Eshcol",
+   "2 Chronicles 20:26"
+  ]
+ ],
+ "uzziah": [
+  [
+   "As long as Uzziah sought the Lord, God...",
+   "made him to prosper",
+   "sent him away",
+   "gave him no rain",
+   "made him poor",
+   "2 Chronicles 26:5"
+  ],
+  [
+   "What did Uzziah love?",
+   "Husbandry: farming and vines",
+   "Sailing",
+   "Sleeping",
+   "Hunting lions",
+   "2 Chronicles 26:10"
+  ],
+  [
+   "What made his heart lifted up?",
+   "He was strong",
+   "He was hungry",
+   "He was sick",
+   "He was young",
+   "2 Chronicles 26:16"
+  ],
+  [
+   "What did Manasseh do when he was in affliction?",
+   "He humbled himself and prayed",
+   "He fought",
+   "He hid",
+   "He did nothing",
+   "2 Chronicles 33:12"
+  ]
+ ],
+ "rebuild": [
+  [
+   "Which king let the people go home to build?",
+   "Cyrus king of Persia",
+   "Nebuchadnezzar",
+   "Pharaoh",
+   "Ahab",
+   "Ezra 1:1-3"
+  ],
+  [
+   "What did they build first, before the foundation?",
+   "The altar",
+   "The throne",
+   "The walls",
+   "A palace",
+   "Ezra 3:2-6"
+  ],
+  [
+   "What did the old men do when the foundation was laid?",
+   "Wept with a loud voice",
+   "Slept",
+   "Went away",
+   "Laughed at it",
+   "Ezra 3:12"
+  ],
+  [
+   "Which prophets encouraged the builders?",
+   "Haggai and Zechariah",
+   "Elijah and Elisha",
+   "Nathan and Gad",
+   "Isaiah and Jonah",
+   "Ezra 5:1"
+  ]
+ ],
+ "ezra": [
+  [
+   "What had Ezra set his heart to do?",
+   "Seek, do and teach the law of the Lord",
+   "Become rich",
+   "Be a king",
+   "Build ships",
+   "Ezra 7:10"
+  ],
+  [
+   "Why was Ezra ashamed to ask for soldiers?",
+   "He had said God’s hand was upon those who seek Him",
+   "They cost too much",
+   "There were none",
+   "He was shy",
+   "Ezra 8:22"
+  ],
+  [
+   "What did they do before setting out?",
+   "Fasted and prayed",
+   "Feasted",
+   "Slept a week",
+   "Sold their goods",
+   "Ezra 8:23"
+  ],
+  [
+   "Did God protect them on the way?",
+   "Yes, He delivered them from the enemy",
+   "No",
+   "Only at night",
+   "It does not say",
+   "Ezra 8:31"
+  ]
+ ],
+ "walls": [
+  [
+   "What was Nehemiah’s work at the palace?",
+   "The king's cupbearer",
+   "A soldier",
+   "A shepherd",
+   "A baker",
+   "Nehemiah 1:11 - 2:1"
+  ],
+  [
+   "What did Tobiah say could break the wall?",
+   "A fox",
+   "A child",
+   "The wind",
+   "A sheep",
+   "Nehemiah 4:3"
+  ],
+  [
+   "How did the builders work and watch?",
+   "One hand wrought, the other held a weapon",
+   "They worked at night only",
+   "They hired others",
+   "They slept in turns all day",
+   "Nehemiah 4:17"
+  ],
+  [
+   "How many days did it take to finish the wall?",
+   "Fifty and two",
+   "Seven",
+   "Forty",
+   "Three hundred",
+   "Nehemiah 6:15"
+  ]
+ ],
+ "joy": [
+  [
+   "Who read the book of the law to the people?",
+   "Ezra",
+   "Moses",
+   "Joshua",
+   "Haman",
+   "Nehemiah 8:1-3"
+  ],
+  [
+   "What is your strength?",
+   "The joy of the Lord",
+   "A strong wall",
+   "Much gold",
+   "A great army",
+   "Nehemiah 8:10"
+  ],
+  [
+   "What did they make from the branches?",
+   "Booths",
+   "Boats",
+   "Baskets",
+   "Bows",
+   "Nehemiah 8:15-16"
+  ],
+  [
+   "How far off was the joy of Jerusalem heard?",
+   "Even afar off",
+   "Only in one street",
+   "Not at all",
+   "Only in the temple",
+   "Nehemiah 12:43"
+  ]
+ ],
+ "esther": [
+  [
+   "Who brought up Esther?",
+   "Mordecai",
+   "Haman",
+   "Ezra",
+   "Nehemiah",
+   "Esther 2:7"
+  ],
+  [
+   "Who would not bow to Haman?",
+   "Mordecai",
+   "The king",
+   "Esther",
+   "The guards",
+   "Esther 3:2"
+  ],
+  [
+   "Who knoweth whether thou art come to the kingdom...",
+   "for such a time as this?",
+   "to be rich?",
+   "to rest?",
+   "for a season of joy?",
+   "Esther 4:14"
+  ],
+  [
+   "What did Esther ask the Jews to do for her?",
+   "Fast three days",
+   "Sing",
+   "Build a house",
+   "Fight",
+   "Esther 4:16"
+  ]
+ ],
+ "purim": [
+  [
+   "What did the king hold out to Esther?",
+   "The golden sceptre",
+   "His crown",
+   "A sword",
+   "A scroll",
+   "Esther 5:2"
+  ],
+  [
+   "What happened the night the king could not sleep?",
+   "The records were read to him",
+   "He went riding",
+   "He made a feast",
+   "He sang",
+   "Esther 6:1"
+  ],
+  [
+   "Who had to lead Mordecai through the city?",
+   "Haman",
+   "The king",
+   "Esther",
+   "A servant girl",
+   "Esther 6:11"
+  ],
+  [
+   "What did the Jews do in the days of Purim?",
+   "Feasted and sent gifts",
+   "Fasted",
+   "Built walls",
+   "Stayed silent",
+   "Esther 9:22"
+  ]
+ ],
+ "job1": [
+  [
+   "Where did Job live?",
+   "In the land of Uz",
+   "In Egypt",
+   "In Babylon",
+   "In Jericho",
+   "Job 1:1"
+  ],
+  [
+   "The Lord gave, and the Lord hath taken away...",
+   "blessed be the name of the Lord",
+   "and I am angry",
+   "and I will leave",
+   "so be quiet",
+   "Job 1:21"
+  ],
+  [
+   "How many friends came to comfort Job at first?",
+   "Three",
+   "One",
+   "Twelve",
+   "Seven",
+   "Job 2:11"
+  ],
+  [
+   "How long did they sit with him in silence?",
+   "Seven days and seven nights",
+   "One hour",
+   "Forty days",
+   "Three weeks",
+   "Job 2:13"
+  ]
+ ],
+ "job2": [
+  [
+   "Though he slay me, yet will I...",
+   "trust in him",
+   "run from him",
+   "forget him",
+   "be silent",
+   "Job 13:15"
+  ],
+  [
+   "Finish: I know that my...",
+   "redeemer liveth",
+   "house standeth",
+   "sheep return",
+   "friends are right",
+   "Job 19:25"
+  ],
+  [
+   "What is wisdom?",
+   "The fear of the Lord",
+   "Much gold",
+   "Many words",
+   "Great age",
+   "Job 28:28"
+  ],
+  [
+   "Who was the young man who spoke last?",
+   "Elihu",
+   "Elisha",
+   "Eliphaz",
+   "Eli",
+   "Job 32:4-6"
+  ]
+ ],
+ "job3": [
+  [
+   "Out of what did the Lord answer Job?",
+   "The whirlwind",
+   "A bush",
+   "A cloud of locusts",
+   "A well",
+   "Job 38:1"
+  ],
+  [
+   "Which great creature ate grass as an ox?",
+   "Behemoth",
+   "Leviathan",
+   "A lion",
+   "A raven",
+   "Job 40:15"
+  ],
+  [
+   "When did the Lord turn the captivity of Job?",
+   "When he prayed for his friends",
+   "When he slept",
+   "When he fought",
+   "When he left Uz",
+   "Job 42:10"
+  ],
+  [
+   "How much did the Lord give Job?",
+   "Twice as much as before",
+   "The same as before",
+   "Half",
+   "Nothing",
+   "Job 42:10"
+  ]
+ ],
+ "psalm_shepherd": [
+  [
+   "Who is my shepherd?",
+   "The Lord",
+   "The king",
+   "My brother",
+   "A prophet",
+   "Psalms 23:1"
+  ],
+  [
+   "He maketh me to lie down in...",
+   "green pastures",
+   "a soft bed",
+   "the desert",
+   "a cave",
+   "Psalms 23:2"
+  ],
+  [
+   "Why would David fear no evil?",
+   "Thou art with me",
+   "He had a sword",
+   "It was daytime",
+   "He could run fast",
+   "Psalms 23:4"
+  ],
+  [
+   "Where would David dwell for ever?",
+   "In the house of the Lord",
+   "In a tent",
+   "In Egypt",
+   "In the fields",
+   "Psalms 23:6"
+  ]
+ ],
+ "psalm_stars": [
+  [
+   "The heavens declare...",
+   "the glory of God",
+   "the coming rain",
+   "the hour of the day",
+   "the king’s name",
+   "Psalms 19:1"
+  ],
+  [
+   "Man was made a little lower than the...",
+   "angels",
+   "mountains",
+   "eagles",
+   "stars",
+   "Psalms 8:5"
+  ],
+  [
+   "The sun comes out like a...",
+   "bridegroom from his chamber",
+   "lion from a den",
+   "king to war",
+   "bird from a nest",
+   "Psalms 19:5"
+  ],
+  [
+   "God’s judgments are more to be desired than...",
+   "gold",
+   "sleep",
+   "bread",
+   "horses",
+   "Psalms 19:10"
+  ]
+ ],
+ "psalm_tree": [
+  [
+   "The godly man is like a tree planted by...",
+   "the rivers of water",
+   "the city wall",
+   "the king’s house",
+   "a mountain",
+   "Psalms 1:3"
+  ],
+  [
+   "The ungodly are like...",
+   "the chaff the wind driveth away",
+   "a strong oak",
+   "a lion",
+   "a deep well",
+   "Psalms 1:4"
+  ],
+  [
+   "Thy word is a lamp unto my...",
+   "feet",
+   "house",
+   "friends",
+   "eyes only",
+   "Psalms 119:105"
+  ],
+  [
+   "Where did David hide God’s word?",
+   "In his heart",
+   "In a jar",
+   "Under a stone",
+   "In his tent",
+   "Psalms 119:11"
+  ]
+ ],
+ "psalm_refuge": [
+  [
+   "God is our refuge and...",
+   "strength",
+   "silver",
+   "harvest",
+   "ship",
+   "Psalms 46:1"
+  ],
+  [
+   "Be still, and know that...",
+   "I am God",
+   "it is night",
+   "you are strong",
+   "the storm is coming",
+   "Psalms 46:10"
+  ],
+  [
+   "He shall give his ... charge over thee.",
+   "angels",
+   "soldiers",
+   "servants",
+   "elders",
+   "Psalms 91:11"
+  ],
+  [
+   "He that keepeth thee will not...",
+   "slumber",
+   "walk",
+   "speak",
+   "hear",
+   "Psalms 121:3"
+  ]
+ ],
+ "psalm_praise": [
+  [
+   "Serve the Lord with...",
+   "gladness",
+   "silence",
+   "fear only",
+   "grumbling",
+   "Psalms 100:2"
+  ],
+  [
+   "Fearfully and ... made.",
+   "wonderfully",
+   "quickly",
+   "quietly",
+   "slowly",
+   "Psalms 139:14"
+  ],
+  [
+   "Which of these is named in Psalm 150?",
+   "Trumpet",
+   "Piano",
+   "Violin",
+   "Flute of gold",
+   "Psalms 150:3"
+  ],
+  [
+   "Let every thing that hath breath...",
+   "praise the Lord",
+   "go to sleep",
+   "run home",
+   "keep silence",
+   "Psalms 150:6"
+  ]
+ ],
+ "proverbs_wisdom": [
+  [
+   "The fear of the Lord is the beginning of...",
+   "knowledge",
+   "winter",
+   "trouble",
+   "the day",
+   "Proverbs 1:7"
+  ],
+  [
+   "Trust in the Lord with all thine...",
+   "heart",
+   "money",
+   "friends",
+   "strength of arm",
+   "Proverbs 3:5"
+  ],
+  [
+   "What is the principal thing?",
+   "Wisdom",
+   "Gold",
+   "Food",
+   "A big house",
+   "Proverbs 4:7"
+  ],
+  [
+   "Keep thy ... with all diligence.",
+   "heart",
+   "sandals",
+   "sheep",
+   "coins",
+   "Proverbs 4:23"
+  ]
+ ],
+ "proverbs_ant": [
+  [
+   "Which little creature does Solomon tell us to watch?",
+   "The ant",
+   "The bee",
+   "The mouse",
+   "The frog",
+   "Proverbs 6:6"
+  ],
+  [
+   "A soft answer turneth away...",
+   "wrath",
+   "rain",
+   "friends",
+   "sleep",
+   "Proverbs 15:1"
+  ],
+  [
+   "A friend loveth...",
+   "at all times",
+   "on feast days",
+   "when paid",
+   "in summer",
+   "Proverbs 17:17"
+  ],
+  [
+   "Train up a child in the way...",
+   "he should go",
+   "to the city",
+   "of riches",
+   "he likes best",
+   "Proverbs 22:6"
+  ]
+ ],
+ "seasons": [
+  [
+   "To every thing there is a...",
+   "season",
+   "price",
+   "song",
+   "door",
+   "Ecclesiastes 3:1"
+  ],
+  [
+   "Two are better than...",
+   "one",
+   "ten",
+   "a hundred",
+   "a king",
+   "Ecclesiastes 4:9"
+  ],
+  [
+   "A threefold cord is not quickly...",
+   "broken",
+   "tied",
+   "sold",
+   "found",
+   "Ecclesiastes 4:12"
+  ],
+  [
+   "When should we remember our Creator?",
+   "In the days of our youth",
+   "Only when old",
+   "Only at night",
+   "Never",
+   "Ecclesiastes 12:1"
+  ]
+ ],
+ "springtime": [
+  [
+   "For, lo, the ... is past.",
+   "winter",
+   "summer",
+   "harvest",
+   "night",
+   "Song of Solomon 2:11"
+  ],
+  [
+   "Which bird’s voice is heard in the land?",
+   "The turtle dove",
+   "The owl",
+   "The raven",
+   "The rooster",
+   "Song of Solomon 2:12"
+  ],
+  [
+   "What spoils the vines?",
+   "The little foxes",
+   "The big bears",
+   "The sheep",
+   "The frogs",
+   "Song of Solomon 2:15"
+  ],
+  [
+   "Many waters cannot quench...",
+   "love",
+   "thirst",
+   "fire",
+   "the sun",
+   "Song of Solomon 8:7"
+  ]
+ ],
+ "isaiah_call": [
+  [
+   "Though your sins be as scarlet, they shall be as white as...",
+   "snow",
+   "milk",
+   "sand",
+   "clouds",
+   "Isaiah 1:18"
+  ],
+  [
+   "They shall beat their swords into...",
+   "plowshares",
+   "crowns",
+   "gates",
+   "harps",
+   "Isaiah 2:4"
+  ],
+  [
+   "What did the seraphims cry?",
+   "Holy, holy, holy",
+   "Peace, peace",
+   "Run, run",
+   "Woe, woe",
+   "Isaiah 6:3"
+  ],
+  [
+   "What did Isaiah answer?",
+   "Here am I; send me",
+   "Send another",
+   "I cannot speak",
+   "Not yet",
+   "Isaiah 6:8"
+  ]
+ ],
+ "prince": [
+  [
+   "The people that walked in darkness have seen a...",
+   "great light",
+   "long road",
+   "high wall",
+   "deep sea",
+   "Isaiah 9:2"
+  ],
+  [
+   "Which of these names is given to the child?",
+   "The Prince of Peace",
+   "The Lord of War",
+   "The Shepherd King of Egypt",
+   "The Old Judge",
+   "Isaiah 9:6"
+  ],
+  [
+   "Who shall dwell with the lamb?",
+   "The wolf",
+   "The fox",
+   "The eagle",
+   "The serpent only",
+   "Isaiah 11:6"
+  ],
+  [
+   "Who shall lead them?",
+   "A little child",
+   "A soldier",
+   "A wise old man",
+   "A queen",
+   "Isaiah 11:6"
+  ]
+ ],
+ "comfort": [
+  [
+   "The grass withereth, but the ... of our God shall stand for ever.",
+   "word",
+   "wall",
+   "garden",
+   "tower",
+   "Isaiah 40:8"
+  ],
+  [
+   "They that wait upon the Lord shall mount up with wings as...",
+   "eagles",
+   "doves",
+   "bees",
+   "angels",
+   "Isaiah 40:31"
+  ],
+  [
+   "Fear thou not; for...",
+   "I am with thee",
+   "it is far away",
+   "you are strong",
+   "the night is short",
+   "Isaiah 41:10"
+  ],
+  [
+   "I have called thee by thy...",
+   "name",
+   "tribe",
+   "height",
+   "work",
+   "Isaiah 43:1"
+  ]
+ ],
+ "servant": [
+  [
+   "How beautiful upon the mountains are the feet of him that bringeth...",
+   "good tidings",
+   "gold",
+   "water",
+   "the army",
+   "Isaiah 52:7"
+  ],
+  [
+   "All we like ... have gone astray.",
+   "sheep",
+   "birds",
+   "camels",
+   "leaves",
+   "Isaiah 53:6"
+  ],
+  [
+   "With whose stripes are we healed?",
+   "The servant's",
+   "The king's",
+   "The priest's",
+   "Isaiah's",
+   "Isaiah 53:5"
+  ],
+  [
+   "He is brought as a ... to the slaughter.",
+   "lamb",
+   "lion",
+   "horse",
+   "dove",
+   "Isaiah 53:7"
+  ]
+ ],
+ "highway": [
+  [
+   "The desert shall rejoice, and blossom as the...",
+   "rose",
+   "fig",
+   "vine",
+   "palm",
+   "Isaiah 35:1"
+  ],
+  [
+   "Then shall the lame man leap as an...",
+   "hart (a deer)",
+   "ox",
+   "ant",
+   "owl",
+   "Isaiah 35:6"
+  ],
+  [
+   "Every one that thirsteth, come ye to the...",
+   "waters",
+   "gate",
+   "market",
+   "king",
+   "Isaiah 55:1"
+  ],
+  [
+   "What shall the trees of the field do?",
+   "Clap their hands",
+   "Fall down",
+   "Walk away",
+   "Stay silent",
+   "Isaiah 55:12"
+  ]
+ ],
+ "jeremiah_call": [
+  [
+   "What did Jeremiah say he was?",
+   "A child",
+   "A king",
+   "A soldier",
+   "A shepherd",
+   "Jeremiah 1:6"
+  ],
+  [
+   "What did God put his words into?",
+   "Jeremiah's mouth",
+   "A scroll",
+   "A stone",
+   "A jar",
+   "Jeremiah 1:9"
+  ],
+  [
+   "What rod did Jeremiah see?",
+   "Of an almond tree",
+   "Of an olive tree",
+   "Of iron",
+   "Of gold",
+   "Jeremiah 1:11"
+  ],
+  [
+   "Why need Jeremiah not be afraid?",
+   "God was with him",
+   "He had a strong army",
+   "He could hide",
+   "He was tall",
+   "Jeremiah 1:8"
+  ]
+ ],
+ "potter": [
+  [
+   "What did the potter do with the spoiled vessel?",
+   "He made it again",
+   "He threw it away",
+   "He sold it",
+   "He hid it",
+   "Jeremiah 18:4"
+  ],
+  [
+   "As the clay is in the potter’s hand, so are ye in...",
+   "mine hand",
+   "the king’s hand",
+   "your own hand",
+   "the city",
+   "Jeremiah 18:6"
+  ],
+  [
+   "God's word was in Jeremiah's heart as a burning...",
+   "fire",
+   "lamp",
+   "coal pit",
+   "star",
+   "Jeremiah 20:9"
+  ],
+  [
+   "What was in the two baskets?",
+   "Figs",
+   "Bread",
+   "Fish",
+   "Grapes",
+   "Jeremiah 24:1"
+  ]
+ ],
+ "kingscroll": [
+  [
+   "Who wrote down the words of Jeremiah?",
+   "Baruch",
+   "Ezra",
+   "Gemariah",
+   "The king",
+   "Jeremiah 36:4"
+  ],
+  [
+   "What did the king do with the roll?",
+   "Cut it and burned it",
+   "Kept it safe",
+   "Read it aloud",
+   "Sent it away",
+   "Jeremiah 36:23"
+  ],
+  [
+   "Who hid Jeremiah and Baruch?",
+   "The Lord",
+   "The king",
+   "The soldiers",
+   "A fisherman",
+   "Jeremiah 36:26"
+  ],
+  [
+   "What happened after the roll was burned?",
+   "The words were written again",
+   "It was forgotten",
+   "Jeremiah gave up",
+   "The king wrote one",
+   "Jeremiah 36:32"
+  ]
+ ],
+ "cistern": [
+  [
+   "What was in the bottom of the dungeon?",
+   "Mire (mud)",
+   "Water",
+   "Straw",
+   "Snakes",
+   "Jeremiah 38:6"
+  ],
+  [
+   "Who rescued Jeremiah?",
+   "Ebedmelech the Ethiopian",
+   "Baruch",
+   "The princes",
+   "Nebuchadnezzar",
+   "Jeremiah 38:10-13"
+  ],
+  [
+   "What went under his arms so the cords would not hurt?",
+   "Old rags and cloths",
+   "Leather shields",
+   "Wooden boards",
+   "Sheepskins of gold",
+   "Jeremiah 38:12"
+  ],
+  [
+   "What did God promise Ebedmelech?",
+   "I will surely deliver thee",
+   "You will be king",
+   "You will have gold",
+   "You will sail home",
+   "Jeremiah 39:18"
+  ]
+ ],
+ "hope": [
+  [
+   "I know the thoughts that I think toward you... thoughts of...",
+   "peace, and not of evil",
+   "war",
+   "sorrow",
+   "silence",
+   "Jeremiah 29:11"
+  ],
+  [
+   "Where were the deeds put to keep them safe?",
+   "In an earthen vessel",
+   "In the river",
+   "Under a tree",
+   "In the king’s box",
+   "Jeremiah 32:14"
+  ],
+  [
+   "Is any thing too hard for...",
+   "God?",
+   "a king?",
+   "an army?",
+   "a prophet?",
+   "Jeremiah 32:27"
+  ],
+  [
+   "Call unto me, and I will...",
+   "answer thee",
+   "leave thee",
+   "test thee",
+   "hide",
+   "Jeremiah 33:3"
+  ]
+ ],
+ "lament": [
+  [
+   "Which city did Lamentations weep over?",
+   "Jerusalem",
+   "Babylon",
+   "Nineveh",
+   "Jericho",
+   "Lamentations 1:7"
+  ],
+  [
+   "His compassions are new every...",
+   "morning",
+   "year",
+   "sabbath only",
+   "harvest",
+   "Lamentations 3:23"
+  ],
+  [
+   "Great is thy...",
+   "faithfulness",
+   "army",
+   "city",
+   "silence",
+   "Lamentations 3:23"
+  ],
+  [
+   "The Lord is good unto them that...",
+   "wait for him",
+   "run from him",
+   "are rich",
+   "are strong",
+   "Lamentations 3:25"
+  ]
+ ],
+ "wheels": [
+  [
+   "By which river was Ezekiel?",
+   "Chebar",
+   "Jordan",
+   "Nile",
+   "Kishon",
+   "Ezekiel 1:1"
+  ],
+  [
+   "How many living creatures did he see?",
+   "Four",
+   "Two",
+   "Seven",
+   "Twelve",
+   "Ezekiel 1:5"
+  ],
+  [
+   "What did Ezekiel eat that was sweet as honey?",
+   "A roll (a scroll)",
+   "A fig cake",
+   "Manna",
+   "A honeycomb",
+   "Ezekiel 3:3"
+  ],
+  [
+   "What did God make Ezekiel?",
+   "A watchman",
+   "A king",
+   "A soldier",
+   "A builder",
+   "Ezekiel 3:17"
+  ]
+ ],
+ "goodshepherd": [
+  [
+   "Who said he would search for the sheep himself?",
+   "God",
+   "The king",
+   "The priests",
+   "The captain",
+   "Ezekiel 34:11"
+  ],
+  [
+   "I will seek that which was...",
+   "lost",
+   "fattest",
+   "sold",
+   "counted",
+   "Ezekiel 34:16"
+  ],
+  [
+   "There shall be showers of...",
+   "blessing",
+   "stones",
+   "sand",
+   "leaves",
+   "Ezekiel 34:26"
+  ],
+  [
+   "I will take away the stony heart and give you an heart of...",
+   "flesh",
+   "gold",
+   "wood",
+   "iron",
+   "Ezekiel 36:26"
+  ]
+ ],
+ "drybones": [
+  [
+   "What filled the valley?",
+   "Dry bones",
+   "Flowers",
+   "Water",
+   "Soldiers",
+   "Ezekiel 37:1-2"
+  ],
+  [
+   "Can these bones live? Ezekiel answered...",
+   "O Lord God, thou knowest",
+   "Never",
+   "Yes, today",
+   "I do not care",
+   "Ezekiel 37:3"
+  ],
+  [
+   "What did he call to come and breathe on them?",
+   "The four winds",
+   "The rain",
+   "The sun",
+   "The sea",
+   "Ezekiel 37:9"
+  ],
+  [
+   "What did the bones become?",
+   "An exceeding great army, alive",
+   "Stones",
+   "Trees",
+   "Sand",
+   "Ezekiel 37:10"
+  ]
+ ],
+ "river": [
+  [
+   "Where did the waters come from?",
+   "From under the house",
+   "From a cloud",
+   "From a rock in Egypt",
+   "From the sea",
+   "Ezekiel 47:1"
+  ],
+  [
+   "How deep were the waters at the first measure?",
+   "To the ankles",
+   "Over his head",
+   "To the knees",
+   "To the neck",
+   "Ezekiel 47:3"
+  ],
+  [
+   "What grew on both banks of the river?",
+   "Trees with fruit for food",
+   "Thorns",
+   "Only reeds",
+   "Nothing",
+   "Ezekiel 47:12"
+  ],
+  [
+   "What is the name of the city?",
+   "The Lord is there",
+   "The New Babylon",
+   "The City of David",
+   "The Gate of Heaven",
+   "Ezekiel 48:35"
+  ]
+ ],
+ "daniel1": [
+  [
+   "What did Daniel purpose in his heart?",
+   "Not to defile himself",
+   "To run away",
+   "To be rich",
+   "To fight the king",
+   "Daniel 1:8"
+  ],
+  [
+   "What did they ask to eat?",
+   "Pulse (vegetables) and water",
+   "The king’s meat",
+   "Only bread",
+   "Honey cakes",
+   "Daniel 1:12"
+  ],
+  [
+   "For how many days were they tested?",
+   "Ten",
+   "Three",
+   "Forty",
+   "Seven",
+   "Daniel 1:12"
+  ],
+  [
+   "How did the king find them?",
+   "Ten times better",
+   "Too weak",
+   "Just the same",
+   "Very sleepy",
+   "Daniel 1:20"
+  ]
+ ],
+ "kingsdream": [
+  [
+   "Who could tell the king his dream?",
+   "God, through Daniel",
+   "The magicians",
+   "The astrologers",
+   "The king’s son",
+   "Daniel 2:28"
+  ],
+  [
+   "What was the image's head made of?",
+   "Fine gold",
+   "Iron",
+   "Clay",
+   "Wood",
+   "Daniel 2:32"
+  ],
+  [
+   "What broke the image?",
+   "A stone cut without hands",
+   "A great wind",
+   "An army",
+   "A fire",
+   "Daniel 2:34"
+  ],
+  [
+   "God shall set up a kingdom which shall...",
+   "never be destroyed",
+   "last a year",
+   "be in Babylon",
+   "be made of silver",
+   "Daniel 2:44"
+  ]
+ ],
+ "furnace": [
+  [
+   "Who would not bow to the golden image?",
+   "Shadrach, Meshach and Abednego",
+   "The princes",
+   "The king",
+   "The musicians",
+   "Daniel 3:12"
+  ],
+  [
+   "Our God whom we serve is able to...",
+   "deliver us",
+   "make us rich",
+   "hide the king",
+   "stop the music only",
+   "Daniel 3:17"
+  ],
+  [
+   "How many men did the king see walking in the fire?",
+   "Four",
+   "Three",
+   "Two",
+   "None",
+   "Daniel 3:25"
+  ],
+  [
+   "What was not even on them when they came out?",
+   "The smell of fire",
+   "Their coats",
+   "Their shoes",
+   "Water",
+   "Daniel 3:27"
+  ]
+ ],
+ "treedream": [
+  [
+   "In the dream, how high did the tree reach?",
+   "Unto heaven",
+   "To the palace roof",
+   "To the clouds only",
+   "As high as a man",
+   "Daniel 4:11"
+  ],
+  [
+   "What did the king eat when he was driven out?",
+   "Grass, as oxen",
+   "Figs",
+   "Bread",
+   "Fish",
+   "Daniel 4:33"
+  ],
+  [
+   "When did his understanding return?",
+   "When he lifted his eyes to heaven",
+   "When he bathed",
+   "When the army came",
+   "After a feast",
+   "Daniel 4:34"
+  ],
+  [
+   "Those that walk in pride God is able to...",
+   "abase (bring low)",
+   "crown",
+   "reward",
+   "forget",
+   "Daniel 4:37"
+  ]
+ ],
+ "wall": [
+  [
+   "What did the king see writing on the wall?",
+   "The fingers of a hand",
+   "A bird",
+   "An angel’s face",
+   "A star",
+   "Daniel 5:5"
+  ],
+  [
+   "What vessels did he drink from?",
+   "Those from the house of God",
+   "New silver ones",
+   "Clay ones",
+   "His father’s own",
+   "Daniel 5:3"
+  ],
+  [
+   "What did TEKEL mean?",
+   "Weighed, and found wanting",
+   "Well done",
+   "Long life",
+   "Great riches",
+   "Daniel 5:27"
+  ],
+  [
+   "Who could read the writing?",
+   "Daniel",
+   "The queen",
+   "The wise men",
+   "The king",
+   "Daniel 5:17"
+  ]
+ ],
+ "lions": [
+  [
+   "How often did Daniel pray each day?",
+   "Three times",
+   "Once",
+   "Ten times",
+   "Never",
+   "Daniel 6:10"
+  ],
+  [
+   "Toward which city did he open his windows?",
+   "Jerusalem",
+   "Babylon",
+   "Nineveh",
+   "Bethel",
+   "Daniel 6:10"
+  ],
+  [
+   "Who shut the lions’ mouths?",
+   "God's angel",
+   "The king",
+   "A zookeeper",
+   "Daniel’s friends",
+   "Daniel 6:22"
+  ],
+  [
+   "Why was no hurt found on Daniel?",
+   "He believed in his God",
+   "The lions were old",
+   "He had a sword",
+   "It was too dark",
+   "Daniel 6:23"
+  ]
+ ],
+ "visions": [
+  [
+   "Who came with the clouds of heaven?",
+   "One like the Son of man",
+   "A great eagle",
+   "A king of Persia",
+   "A lion",
+   "Daniel 7:13"
+  ],
+  [
+   "His dominion is an...",
+   "everlasting dominion",
+   "old story",
+   "army of iron",
+   "small kingdom",
+   "Daniel 7:14"
+  ],
+  [
+   "Who flew swiftly to Daniel while he prayed?",
+   "Gabriel",
+   "Michael the king",
+   "Elijah",
+   "Moses",
+   "Daniel 9:21"
+  ],
+  [
+   "They that be wise shall shine as...",
+   "the brightness of the firmament",
+   "a lamp",
+   "silver coins",
+   "the sea",
+   "Daniel 12:3"
+  ]
+ ],
+ "hosea": [
+  [
+   "God taught his people to go, taking them by their...",
+   "arms",
+   "ears",
+   "coats",
+   "sandals",
+   "Hosea 11:3"
+  ],
+  [
+   "God drew his people with cords of...",
+   "love",
+   "gold",
+   "iron",
+   "wool",
+   "Hosea 11:4"
+  ],
+  [
+   "God said he would be to Israel as the...",
+   "dew",
+   "storm",
+   "desert",
+   "night",
+   "Hosea 14:5"
+  ],
+  [
+   "Who was called out of Egypt as God’s son?",
+   "Israel",
+   "Pharaoh",
+   "Moab",
+   "Babylon",
+   "Hosea 11:1"
+  ]
+ ],
+ "joel": [
+  [
+   "What had eaten up the fields?",
+   "Locusts and worms",
+   "Sheep",
+   "Ravens",
+   "Foxes",
+   "Joel 1:4"
+  ],
+  [
+   "Joel said, rend your heart and not your...",
+   "garments",
+   "nets",
+   "tents",
+   "scrolls",
+   "Joel 2:13"
+  ],
+  [
+   "God promised to restore the years that the... hath eaten",
+   "locust",
+   "lion",
+   "fire",
+   "flood",
+   "Joel 2:25"
+  ],
+  [
+   "Who would see visions?",
+   "Your young men",
+   "Only kings",
+   "Only priests",
+   "No one",
+   "Joel 2:28"
+  ]
+ ],
+ "amos": [
+  [
+   "What work did Amos do before he was sent?",
+   "He was a herdman",
+   "He was a king",
+   "He was a priest",
+   "He was a soldier",
+   "Amos 7:14"
+  ],
+  [
+   "What did the Lord hold in the vision?",
+   "A plumbline",
+   "A sword",
+   "A lamp",
+   "A net",
+   "Amos 7:8"
+  ],
+  [
+   "Seek good and not...",
+   "evil",
+   "food",
+   "rest",
+   "gold",
+   "Amos 5:14"
+  ],
+  [
+   "Let judgment run down as...",
+   "waters",
+   "sand",
+   "fire",
+   "leaves",
+   "Amos 5:24"
+  ]
+ ],
+ "obadiah": [
+  [
+   "What deceived the people of Edom?",
+   "The pride of their heart",
+   "A false map",
+   "A clever fox",
+   "A dream",
+   "Obadiah 1:3"
+  ],
+  [
+   "Though Edom exalted itself as the...",
+   "eagle",
+   "lion",
+   "whale",
+   "ant",
+   "Obadiah 1:4"
+  ],
+  [
+   "As thou hast done, it shall be...",
+   "done unto thee",
+   "forgotten",
+   "praised",
+   "sold",
+   "Obadiah 1:15"
+  ],
+  [
+   "The kingdom shall be...",
+   "the Lord’s",
+   "Edom’s",
+   "the eagle’s",
+   "nobody’s",
+   "Obadiah 1:21"
+  ]
+ ],
+ "jonah_flee": [
+  [
+   "Where did God tell Jonah to go?",
+   "Nineveh",
+   "Tarshish",
+   "Joppa",
+   "Jerusalem",
+   "Jonah 1:2"
+  ],
+  [
+   "Where did Jonah try to flee?",
+   "Unto Tarshish",
+   "To Egypt",
+   "To Babylon",
+   "To Bethel",
+   "Jonah 1:3"
+  ],
+  [
+   "What did the Lord send into the sea?",
+   "A great wind",
+   "A rainbow",
+   "A dove",
+   "Ice",
+   "Jonah 1:4"
+  ],
+  [
+   "How long was Jonah in the fish?",
+   "Three days and three nights",
+   "One night",
+   "Forty days",
+   "Seven days",
+   "Jonah 1:17"
+  ]
+ ],
+ "jonah_fish": [
+  [
+   "What did Jonah do inside the fish?",
+   "He prayed unto the Lord",
+   "He slept all the time",
+   "He sang to the sailors",
+   "He fished",
+   "Jonah 2:1"
+  ],
+  [
+   "What was wrapped about Jonah’s head?",
+   "The weeds",
+   "A turban",
+   "A net",
+   "A rope",
+   "Jonah 2:5"
+  ],
+  [
+   "Salvation is of...",
+   "the Lord",
+   "the sailors",
+   "the fish",
+   "the king",
+   "Jonah 2:9"
+  ],
+  [
+   "Where did the fish put Jonah?",
+   "Upon the dry land",
+   "Back on the ship",
+   "In Tarshish",
+   "On a rock in the sea",
+   "Jonah 2:10"
+  ]
+ ],
+ "jonah_nineveh": [
+  [
+   "How big was Nineveh?",
+   "Three days’ journey",
+   "One street",
+   "A small village",
+   "Forty days’ journey",
+   "Jonah 3:3"
+  ],
+  [
+   "What did Jonah cry?",
+   "Yet forty days",
+   "Run away today",
+   "Build a ship",
+   "Crown a king",
+   "Jonah 3:4"
+  ],
+  [
+   "What did the people of Nineveh do?",
+   "Believed God",
+   "Laughed",
+   "Chased Jonah",
+   "Nothing",
+   "Jonah 3:5"
+  ],
+  [
+   "When God saw that they turned, he...",
+   "did not destroy them",
+   "sent a flood",
+   "hid from them",
+   "sent locusts",
+   "Jonah 3:10"
+  ]
+ ],
+ "jonah_gourd": [
+  [
+   "Jonah knew that God is gracious and...",
+   "merciful",
+   "hasty",
+   "forgetful",
+   "far away",
+   "Jonah 4:2"
+  ],
+  [
+   "What did God prepare to shade Jonah?",
+   "A gourd",
+   "A cloud",
+   "A cave",
+   "A palace",
+   "Jonah 4:6"
+  ],
+  [
+   "What damaged the gourd?",
+   "A worm",
+   "A goat",
+   "A fire",
+   "An axe",
+   "Jonah 4:7"
+  ],
+  [
+   "Whom did God care about?",
+   "The great city Nineveh",
+   "Only Jonah",
+   "Only the plant",
+   "Only the sailors",
+   "Jonah 4:11"
+  ]
+ ],
+ "micah": [
+  [
+   "They shall beat their swords into...",
+   "plowshares",
+   "crowns",
+   "trumpets",
+   "gates",
+   "Micah 4:3"
+  ],
+  [
+   "Out of which town would the ruler come?",
+   "Bethlehem",
+   "Babylon",
+   "Nineveh",
+   "Jericho",
+   "Micah 5:2"
+  ],
+  [
+   "Do justly, love mercy, and walk... with thy God",
+   "humbly",
+   "quickly",
+   "proudly",
+   "alone",
+   "Micah 6:8"
+  ],
+  [
+   "Under what shall every man sit?",
+   "His vine and his fig tree",
+   "A palm and a well",
+   "A tent and a fire",
+   "A wall and a tower",
+   "Micah 4:4"
+  ]
+ ],
+ "nahum": [
+  [
+   "The Lord is slow to...",
+   "anger",
+   "help",
+   "hear",
+   "love",
+   "Nahum 1:3"
+  ],
+  [
+   "The Lord is good, a strong hold in the day of...",
+   "trouble",
+   "harvest",
+   "rest",
+   "feasting",
+   "Nahum 1:7"
+  ],
+  [
+   "God knows those that...",
+   "trust in him",
+   "run fastest",
+   "build walls",
+   "are rich",
+   "Nahum 1:7"
+  ],
+  [
+   "Whose feet bring good tidings?",
+   "The one who publishes peace",
+   "The soldier",
+   "The merchant",
+   "The hunter",
+   "Nahum 1:15"
+  ]
+ ],
+ "habakkuk": [
+  [
+   "Where did Habakkuk stand to wait?",
+   "Upon his watch, on the tower",
+   "By the river",
+   "In a cave",
+   "In the market",
+   "Habakkuk 2:1"
+  ],
+  [
+   "Write the vision, and make it...",
+   "plain",
+   "secret",
+   "short",
+   "golden",
+   "Habakkuk 2:2"
+  ],
+  [
+   "The earth shall be filled with the knowledge of the glory of the Lord as the waters cover...",
+   "the sea",
+   "the hills",
+   "the city",
+   "the desert",
+   "Habakkuk 2:14"
+  ],
+  [
+   "Even with empty fields, Habakkuk said he would...",
+   "rejoice in the Lord",
+   "give up",
+   "move away",
+   "stay silent",
+   "Habakkuk 3:18"
+  ]
+ ],
+ "zephaniah": [
+  [
+   "In whose days did Zephaniah speak?",
+   "Josiah",
+   "Pharaoh",
+   "Nebuchadnezzar",
+   "Saul",
+   "Zephaniah 1:1"
+  ],
+  [
+   "Seek righteousness, seek...",
+   "meekness",
+   "riches",
+   "fame",
+   "war",
+   "Zephaniah 2:3"
+  ],
+  [
+   "The Lord thy God in the midst of thee is...",
+   "mighty",
+   "far off",
+   "asleep",
+   "silent forever",
+   "Zephaniah 3:17"
+  ],
+  [
+   "How will God rejoice over his people?",
+   "With singing",
+   "With thunder",
+   "With silence only",
+   "With a feast of gold",
+   "Zephaniah 3:17"
+  ]
+ ],
+ "haggai": [
+  [
+   "What still lay waste?",
+   "The house of the Lord",
+   "The market",
+   "The king’s garden",
+   "The well",
+   "Haggai 1:4"
+  ],
+  [
+   "What did God tell them to fetch from the mountain?",
+   "Wood",
+   "Gold",
+   "Water",
+   "Honey",
+   "Haggai 1:8"
+  ],
+  [
+   "Be strong and work, for I am...",
+   "with you",
+   "going away",
+   "too busy",
+   "angry always",
+   "Haggai 2:4"
+  ],
+  [
+   "The silver is mine, and the... is mine",
+   "gold",
+   "camel",
+   "tent",
+   "sword",
+   "Haggai 2:8"
+  ]
+ ],
+ "zechariah": [
+  [
+   "What was in the man’s hand?",
+   "A measuring line",
+   "A sword",
+   "A harp",
+   "A loaf",
+   "Zechariah 2:1"
+  ],
+  [
+   "God would be unto Jerusalem a wall of...",
+   "fire",
+   "ice",
+   "wood",
+   "sand",
+   "Zechariah 2:5"
+  ],
+  [
+   "Not by might, nor by power, but by my...",
+   "spirit",
+   "army",
+   "gold",
+   "walls",
+   "Zechariah 4:6"
+  ],
+  [
+   "How many lamps were on the candlestick?",
+   "Seven",
+   "Three",
+   "Twelve",
+   "One",
+   "Zechariah 4:2"
+  ]
+ ],
+ "zechariah_king": [
+  [
+   "Who will be playing in the streets?",
+   "Boys and girls",
+   "Soldiers",
+   "Lions",
+   "Merchants",
+   "Zechariah 8:5"
+  ],
+  [
+   "What will the King ride?",
+   "An ass (a donkey)",
+   "A war horse",
+   "A camel",
+   "A chariot of gold",
+   "Zechariah 9:9"
+  ],
+  [
+   "Speak every man the... to his neighbour",
+   "truth",
+   "riddle",
+   "rumour",
+   "price",
+   "Zechariah 8:16"
+  ],
+  [
+   "The Lord shall be king over...",
+   "all the earth",
+   "one village",
+   "the sea only",
+   "the hills only",
+   "Zechariah 14:9"
+  ]
+ ],
+ "malachi": [
+  [
+   "A son honoureth his...",
+   "father",
+   "cousin",
+   "friend",
+   "king only",
+   "Malachi 1:6"
+  ],
+  [
+   "I am the Lord, I...",
+   "change not",
+   "sleep not",
+   "speak not",
+   "hide always",
+   "Malachi 3:6"
+  ],
+  [
+   "Return unto me, and I will...",
+   "return unto you",
+   "leave you",
+   "count your gold",
+   "build your wall",
+   "Malachi 3:7"
+  ],
+  [
+   "God would open the windows of...",
+   "heaven",
+   "the temple",
+   "the palace",
+   "the ark",
+   "Malachi 3:10"
+  ]
+ ],
+ "sunrise": [
+  [
+   "What was written before God for those who feared him?",
+   "A book of remembrance",
+   "A list of debts",
+   "A song book",
+   "A map",
+   "Malachi 3:16"
+  ],
+  [
+   "The Sun of righteousness shall arise with healing in his...",
+   "wings",
+   "hands only",
+   "words only",
+   "sandals",
+   "Malachi 4:2"
+  ],
+  [
+   "Which prophet did God promise to send?",
+   "Elijah",
+   "Moses",
+   "Jonah",
+   "Samuel",
+   "Malachi 4:5"
+  ],
+  [
+   "He shall turn the heart of the fathers to the...",
+   "children",
+   "fields",
+   "kings",
+   "mountains",
+   "Malachi 4:6"
+  ]
+ ],
+ "wisemen": [
+  [
+   "What led the wise men?",
+   "A star",
+   "A cloud",
+   "A river",
+   "A sheep",
+   "Matthew 2:9"
+  ],
+  [
+   "Where was Jesus born?",
+   "Bethlehem of Judaea",
+   "Nineveh",
+   "Jericho",
+   "Babylon",
+   "Matthew 2:1"
+  ],
+  [
+   "Which were the gifts?",
+   "Gold, frankincense and myrrh",
+   "Bread, fish and honey",
+   "Sheep, goats and doves",
+   "Silver, wool and oil",
+   "Matthew 2:11"
+  ],
+  [
+   "What did the wise men do when they saw the child?",
+   "Fell down and worshipped him",
+   "Ran away",
+   "Laughed",
+   "Went to sleep",
+   "Matthew 2:11"
+  ]
+ ],
+ "baptism": [
+  [
+   "Who preached in the wilderness?",
+   "John the Baptist",
+   "Peter",
+   "Herod",
+   "Moses",
+   "Matthew 3:1"
+  ],
+  [
+   "In which river was Jesus baptised?",
+   "Jordan",
+   "Nile",
+   "Euphrates",
+   "Kishon",
+   "Matthew 3:13"
+  ],
+  [
+   "The Spirit of God descended like a...",
+   "dove",
+   "lion",
+   "eagle",
+   "lamb",
+   "Matthew 3:16"
+  ],
+  [
+   "The voice from heaven said, This is my...",
+   "beloved Son",
+   "servant king",
+   "chosen city",
+   "holy mountain",
+   "Matthew 3:17"
+  ]
+ ],
+ "temptation": [
+  [
+   "For how long did Jesus fast?",
+   "Forty days and forty nights",
+   "Three days",
+   "Seven days",
+   "One night",
+   "Matthew 4:2"
+  ],
+  [
+   "Man shall not live by... alone",
+   "bread",
+   "water",
+   "gold",
+   "sleep",
+   "Matthew 4:4"
+  ],
+  [
+   "Whom only shall we serve?",
+   "The Lord our God",
+   "A king",
+   "Ourselves",
+   "The stars",
+   "Matthew 4:10"
+  ],
+  [
+   "Who came and ministered unto him?",
+   "Angels",
+   "Soldiers",
+   "Shepherds",
+   "Merchants",
+   "Matthew 4:11"
+  ]
+ ],
+ "beatitudes": [
+  [
+   "Blessed are the merciful: for they shall obtain...",
+   "mercy",
+   "gold",
+   "a crown",
+   "land",
+   "Matthew 5:7"
+  ],
+  [
+   "Who shall be called the children of God?",
+   "The peacemakers",
+   "The loudest",
+   "The richest",
+   "The fastest",
+   "Matthew 5:9"
+  ],
+  [
+   "Jesus said, Ye are the... of the world",
+   "light",
+   "king",
+   "salt cellar",
+   "wall",
+   "Matthew 5:14"
+  ],
+  [
+   "What did Jesus say to do to your enemies?",
+   "Love them",
+   "Hide from them",
+   "Trick them",
+   "Forget them",
+   "Matthew 5:44"
+  ]
+ ],
+ "lordsprayer": [
+  [
+   "How does the prayer begin?",
+   "Our Father which art in heaven",
+   "O mighty king",
+   "Dear friend",
+   "Hear, O city",
+   "Matthew 6:9"
+  ],
+  [
+   "Give us this day our daily...",
+   "bread",
+   "gold",
+   "rest",
+   "coat",
+   "Matthew 6:11"
+  ],
+  [
+   "Who feeds the birds of the air?",
+   "Your heavenly Father",
+   "The farmer",
+   "The king",
+   "Nobody",
+   "Matthew 6:26"
+  ],
+  [
+   "Seek ye first the...",
+   "kingdom of God",
+   "biggest house",
+   "best seat",
+   "finest coat",
+   "Matthew 6:33"
+  ]
+ ],
+ "tworocks": [
+  [
+   "Ask, and it shall be...",
+   "given you",
+   "hidden",
+   "sold",
+   "lost",
+   "Matthew 7:7"
+  ],
+  [
+   "Where did the wise man build?",
+   "Upon a rock",
+   "Upon the sand",
+   "In a tree",
+   "On the water",
+   "Matthew 7:24"
+  ],
+  [
+   "What happened to the house on the sand?",
+   "It fell",
+   "It stood",
+   "It grew",
+   "It floated away whole",
+   "Matthew 7:27"
+  ],
+  [
+   "Who is like the wise man?",
+   "One who hears and does",
+   "One who only hears",
+   "One who sleeps",
+   "One who shouts",
+   "Matthew 7:24"
+  ]
+ ],
+ "matthew_water": [
+  [
+   "Who walked on the water to Jesus?",
+   "Peter",
+   "John the Baptist",
+   "Herod",
+   "Nicodemus",
+   "Matthew 14:29"
+  ],
+  [
+   "Jesus said, Be of good cheer; it is I; be not...",
+   "afraid",
+   "late",
+   "hungry",
+   "angry",
+   "Matthew 14:27"
+  ],
+  [
+   "Why did Peter begin to sink?",
+   "He saw the wind and was afraid",
+   "He was heavy",
+   "The ship hit him",
+   "He fell asleep",
+   "Matthew 14:30"
+  ],
+  [
+   "What happened when they got into the ship?",
+   "The wind ceased",
+   "It rained harder",
+   "The ship broke",
+   "Night fell",
+   "Matthew 14:32"
+  ]
+ ],
+ "therock": [
+  [
+   "Who said, Thou art the Christ?",
+   "Simon Peter",
+   "Herod",
+   "A shepherd",
+   "Pilate",
+   "Matthew 16:16"
+  ],
+  [
+   "Whom did Jesus set in the midst of them?",
+   "A little child",
+   "A king",
+   "A soldier",
+   "A rich man",
+   "Matthew 18:2"
+  ],
+  [
+   "Who is greatest in the kingdom of heaven?",
+   "Whoever humbles himself like a child",
+   "The strongest",
+   "The richest",
+   "The tallest",
+   "Matthew 18:4"
+  ],
+  [
+   "How often should we forgive?",
+   "Seventy times seven",
+   "Once",
+   "Three times",
+   "Never",
+   "Matthew 18:22"
+  ]
+ ],
+ "hosanna": [
+  [
+   "What did Jesus ride into Jerusalem?",
+   "A young donkey",
+   "A horse",
+   "A camel",
+   "A chariot",
+   "Matthew 21:7"
+  ],
+  [
+   "What did the people cut and spread in the way?",
+   "Branches from the trees",
+   "Nets",
+   "Stones",
+   "Ropes",
+   "Matthew 21:8"
+  ],
+  [
+   "What did the crowd shout?",
+   "Hosanna",
+   "Go away",
+   "Silence",
+   "Run",
+   "Matthew 21:9"
+  ],
+  [
+   "From which town was Jesus known to come?",
+   "Nazareth of Galilee",
+   "Babylon",
+   "Nineveh",
+   "Ur",
+   "Matthew 21:11"
+  ]
+ ],
+ "mark_fishers": [
+  [
+   "What work did Simon and Andrew do?",
+   "They were fishers",
+   "They were kings",
+   "They were shepherds",
+   "They were potters",
+   "Mark 1:16"
+  ],
+  [
+   "Jesus said, I will make you to become...",
+   "fishers of men",
+   "builders of walls",
+   "rulers of towns",
+   "keepers of sheep",
+   "Mark 1:17"
+  ],
+  [
+   "What did they leave to follow him?",
+   "Their nets",
+   "Their shoes",
+   "Their bread",
+   "Their swords",
+   "Mark 1:18"
+  ],
+  [
+   "Who was the brother of James?",
+   "John",
+   "Andrew",
+   "Simon",
+   "Levi",
+   "Mark 1:19"
+  ]
+ ],
+ "mark_roof": [
+  [
+   "How many carried the sick man?",
+   "Four",
+   "Two",
+   "Ten",
+   "One",
+   "Mark 2:3"
+  ],
+  [
+   "Why did they break up the roof?",
+   "They could not get near for the crowd",
+   "It was leaking",
+   "To let in light",
+   "To build a tower",
+   "Mark 2:4"
+  ],
+  [
+   "What did Jesus see?",
+   "Their faith",
+   "Their money",
+   "Their fine clothes",
+   "Their anger",
+   "Mark 2:5"
+  ],
+  [
+   "Jesus said, Arise, and take up thy...",
+   "bed",
+   "net",
+   "staff",
+   "coat",
+   "Mark 2:11"
+  ]
+ ],
+ "mark_storm": [
+  [
+   "What was Jesus doing in the storm?",
+   "Sleeping on a pillow",
+   "Rowing",
+   "Fishing",
+   "Eating",
+   "Mark 4:38"
+  ],
+  [
+   "What did Jesus say to the sea?",
+   "Peace, be still",
+   "Go up higher",
+   "Turn to wine",
+   "Open a path",
+   "Mark 4:39"
+  ],
+  [
+   "What happened next?",
+   "There was a great calm",
+   "The ship sank",
+   "It snowed",
+   "The wind grew",
+   "Mark 4:39"
+  ],
+  [
+   "Who obey him?",
+   "Even the wind and the sea",
+   "Only the fish",
+   "Only soldiers",
+   "Nobody",
+   "Mark 4:41"
+  ]
+ ],
+ "mark_jairus": [
+  [
+   "Who came to ask Jesus for help?",
+   "Jairus",
+   "Zacchaeus",
+   "Pilate",
+   "Nicodemus",
+   "Mark 5:22"
+  ],
+  [
+   "Jesus told him, Be not afraid, only...",
+   "believe",
+   "run",
+   "pay",
+   "wait outside",
+   "Mark 5:36"
+  ],
+  [
+   "How old was the girl?",
+   "Twelve years",
+   "Three years",
+   "Twenty years",
+   "One year",
+   "Mark 5:42"
+  ],
+  [
+   "What did Jesus say they should give her?",
+   "Something to eat",
+   "A new coat",
+   "A crown",
+   "A lamp",
+   "Mark 5:43"
+  ]
+ ],
+ "mark_loaves": [
+  [
+   "How many loaves were there?",
+   "Five",
+   "Two",
+   "Twelve",
+   "Seven",
+   "Mark 6:38"
+  ],
+  [
+   "How many fishes?",
+   "Two",
+   "Five",
+   "Ten",
+   "None",
+   "Mark 6:38"
+  ],
+  [
+   "How many baskets of pieces were left?",
+   "Twelve",
+   "One",
+   "Three",
+   "Five",
+   "Mark 6:43"
+  ],
+  [
+   "About how many men ate?",
+   "Five thousand",
+   "Fifty",
+   "Five hundred",
+   "Twelve",
+   "Mark 6:44"
+  ]
+ ],
+ "mark_children": [
+  [
+   "What did Jesus say about the little children?",
+   "Suffer them to come unto me",
+   "Send them home",
+   "Make them wait",
+   "Keep them quiet",
+   "Mark 10:14"
+  ],
+  [
+   "Of such is the kingdom of...",
+   "God",
+   "Rome",
+   "the rich",
+   "Judah",
+   "Mark 10:14"
+  ],
+  [
+   "What did Jesus do with the children?",
+   "Took them in his arms and blessed them",
+   "Gave them money",
+   "Sent them to school",
+   "Told them to leave",
+   "Mark 10:16"
+  ],
+  [
+   "Whoever would be great must be your...",
+   "minister (servant)",
+   "master",
+   "judge",
+   "king",
+   "Mark 10:43"
+  ]
+ ],
+ "mark_bartimaeus": [
+  [
+   "What was the blind man’s name?",
+   "Bartimaeus",
+   "Lazarus",
+   "Zacchaeus",
+   "Jairus",
+   "Mark 10:46"
+  ],
+  [
+   "What did he throw off to go to Jesus?",
+   "His garment",
+   "His sandals",
+   "His stick",
+   "His bag",
+   "Mark 10:50"
+  ],
+  [
+   "What did he ask for?",
+   "To receive his sight",
+   "Gold",
+   "A house",
+   "A horse",
+   "Mark 10:51"
+  ],
+  [
+   "Jesus said, Thy... hath made thee whole",
+   "faith",
+   "money",
+   "friend",
+   "coat",
+   "Mark 10:52"
+  ]
+ ],
+ "mark_widow": [
+  [
+   "How should we love God?",
+   "With all our heart",
+   "A little",
+   "Only on feast days",
+   "When it is easy",
+   "Mark 12:30"
+  ],
+  [
+   "Thou shalt love thy neighbour as...",
+   "thyself",
+   "a stranger",
+   "a king",
+   "thy house",
+   "Mark 12:31"
+  ],
+  [
+   "How much did the widow put in?",
+   "Two mites",
+   "A bag of gold",
+   "Ten shekels",
+   "Nothing",
+   "Mark 12:42"
+  ],
+  [
+   "Why was her gift so great?",
+   "She gave all that she had",
+   "It was made of gold",
+   "It was very heavy",
+   "She gave it loudly",
+   "Mark 12:44"
+  ]
+ ],
+ "luke_mary": [
+  [
+   "What was the angel’s name?",
+   "Gabriel",
+   "Michael",
+   "Raphael",
+   "Samuel",
+   "Luke 1:26"
+  ],
+  [
+   "What name was the child to be given?",
+   "JESUS",
+   "John",
+   "David",
+   "Joseph",
+   "Luke 1:31"
+  ],
+  [
+   "With God nothing shall be...",
+   "impossible",
+   "seen",
+   "easy",
+   "small",
+   "Luke 1:37"
+  ],
+  [
+   "My soul doth... the Lord",
+   "magnify",
+   "forget",
+   "question",
+   "fear to name",
+   "Luke 1:46"
+  ]
+ ],
+ "nativity": [
+  [
+   "Where did Mary lay the baby?",
+   "In a manger",
+   "In a golden bed",
+   "In a basket on the river",
+   "In a tent",
+   "Luke 2:7"
+  ],
+  [
+   "Why was the baby laid in a manger?",
+   "There was no room in the inn",
+   "It was the finest place",
+   "The king asked for it",
+   "It was raining",
+   "Luke 2:7"
+  ],
+  [
+   "Whom did the angel tell about the baby in the manger?",
+   "Shepherds",
+   "Kings",
+   "Soldiers",
+   "Fishermen",
+   "Luke 2:8-10"
+  ],
+  [
+   "Glory to God in the highest, and on earth...",
+   "peace",
+   "riches",
+   "silence",
+   "war",
+   "Luke 2:14"
+  ]
+ ],
+ "luke_temple": [
+  [
+   "How old was Jesus at this feast?",
+   "Twelve",
+   "Five",
+   "Twenty",
+   "Thirty",
+   "Luke 2:42"
+  ],
+  [
+   "Where did they find him?",
+   "In the temple",
+   "In the market",
+   "By the river",
+   "In a cave",
+   "Luke 2:46"
+  ],
+  [
+   "What was he doing?",
+   "Hearing and asking the teachers questions",
+   "Playing",
+   "Sleeping",
+   "Building",
+   "Luke 2:46"
+  ],
+  [
+   "Jesus increased in wisdom and...",
+   "stature",
+   "silver",
+   "sheep",
+   "land",
+   "Luke 2:52"
+  ]
+ ],
+ "luke_samaritan": [
+  [
+   "Who stopped to help the hurt man?",
+   "A Samaritan",
+   "A priest",
+   "A Levite",
+   "A king",
+   "Luke 10:33"
+  ],
+  [
+   "Where did he take him?",
+   "To an inn",
+   "To the temple",
+   "To a cave",
+   "To Rome",
+   "Luke 10:34"
+  ],
+  [
+   "What did he give the host?",
+   "Two pence",
+   "A ring",
+   "A lamb",
+   "Nothing",
+   "Luke 10:35"
+  ],
+  [
+   "Jesus said, Go, and do thou...",
+   "likewise",
+   "nothing",
+   "better than all",
+   "as you please",
+   "Luke 10:37"
+  ]
+ ],
+ "luke_sheep": [
+  [
+   "How many sheep did the man have?",
+   "An hundred",
+   "Ten",
+   "A thousand",
+   "Twelve",
+   "Luke 15:4"
+  ],
+  [
+   "What did he do when he found it?",
+   "Laid it on his shoulders, rejoicing",
+   "Scolded it",
+   "Sold it",
+   "Tied it up",
+   "Luke 15:5"
+  ],
+  [
+   "There is joy in heaven over one sinner that...",
+   "repenteth",
+   "hides",
+   "boasts",
+   "sleeps",
+   "Luke 15:7"
+  ],
+  [
+   "What did the woman lose?",
+   "A piece of silver",
+   "A sheep",
+   "A lamp",
+   "A shoe",
+   "Luke 15:8-9"
+  ]
+ ],
+ "luke_prodigal": [
+  [
+   "What did the younger son ask for?",
+   "His portion of goods",
+   "A new name",
+   "His brother’s coat",
+   "A horse",
+   "Luke 15:12"
+  ],
+  [
+   "What happened in the far country?",
+   "A mighty famine",
+   "A great flood",
+   "A wedding",
+   "A war of kings",
+   "Luke 15:14"
+  ],
+  [
+   "What did the father do when he saw him?",
+   "Ran and kissed him",
+   "Shut the door",
+   "Looked away",
+   "Sent a servant to chase him",
+   "Luke 15:20"
+  ],
+  [
+   "This my son was lost, and is...",
+   "found",
+   "gone",
+   "rich",
+   "asleep",
+   "Luke 15:24"
+  ]
+ ],
+ "luke_zacchaeus": [
+  [
+   "Why could Zacchaeus not see Jesus?",
+   "He was little of stature",
+   "He was asleep",
+   "It was dark",
+   "He was far away at sea",
+   "Luke 19:3"
+  ],
+  [
+   "What did he climb?",
+   "A sycomore tree",
+   "A wall",
+   "A tower",
+   "A rock",
+   "Luke 19:4"
+  ],
+  [
+   "Where did Jesus say he must stay?",
+   "At Zacchaeus’ house",
+   "In the temple",
+   "In a boat",
+   "On a hill",
+   "Luke 19:5"
+  ],
+  [
+   "The Son of man is come to seek and to save that which was...",
+   "lost",
+   "rich",
+   "tall",
+   "proud",
+   "Luke 19:10"
+  ]
+ ],
+ "luke_emmaus": [
+  [
+   "To which village were the two walking?",
+   "Emmaus",
+   "Bethlehem",
+   "Nazareth",
+   "Jericho",
+   "Luke 24:13"
+  ],
+  [
+   "When did they know it was Jesus?",
+   "When he broke the bread",
+   "When he sang",
+   "When it rained",
+   "At the city gate",
+   "Luke 24:30-31"
+  ],
+  [
+   "Did not our... burn within us?",
+   "heart",
+   "lamp",
+   "bread",
+   "house",
+   "Luke 24:32"
+  ],
+  [
+   "What did Jesus say when he stood among them?",
+   "Peace be unto you",
+   "Go to sleep",
+   "Lock the door",
+   "Hide yourselves",
+   "Luke 24:36"
+  ]
+ ],
+ "luke_ascension": [
+  [
+   "As far as where did Jesus lead them?",
+   "Bethany",
+   "Babylon",
+   "Egypt",
+   "Nineveh",
+   "Luke 24:50"
+  ],
+  [
+   "What was Jesus doing as he was parted from them?",
+   "Blessing them",
+   "Scolding them",
+   "Fishing",
+   "Sleeping",
+   "Luke 24:51"
+  ],
+  [
+   "How did they return to Jerusalem?",
+   "With great joy",
+   "Very sad",
+   "In fear",
+   "In silence",
+   "Luke 24:52"
+  ],
+  [
+   "Where were they continually praising God?",
+   "In the temple",
+   "In a cave",
+   "On a ship",
+   "In the fields",
+   "Luke 24:53"
+  ]
+ ],
+ "john_word": [
+  [
+   "In the beginning was the...",
+   "Word",
+   "river",
+   "mountain",
+   "king",
+   "John 1:1"
+  ],
+  [
+   "The light shineth in...",
+   "darkness",
+   "the market",
+   "a jar",
+   "the sea only",
+   "John 1:5"
+  ],
+  [
+   "The Word was made flesh, and dwelt...",
+   "among us",
+   "far away",
+   "in a cloud",
+   "under the sea",
+   "John 1:14"
+  ],
+  [
+   "Who did Andrew go and find?",
+   "His own brother Simon",
+   "The king",
+   "A soldier",
+   "A merchant",
+   "John 1:41"
+  ]
+ ],
+ "john_cana": [
+  [
+   "Where was the wedding?",
+   "Cana of Galilee",
+   "Bethlehem",
+   "Jericho",
+   "Rome",
+   "John 2:1"
+  ],
+  [
+   "Mary said, Whatsoever he saith unto you...",
+   "do it",
+   "forget it",
+   "ask why",
+   "wait a year",
+   "John 2:5"
+  ],
+  [
+   "How many waterpots of stone were there?",
+   "Six",
+   "Two",
+   "Twelve",
+   "One",
+   "John 2:6"
+  ],
+  [
+   "What did the water become?",
+   "Wine",
+   "Milk",
+   "Oil",
+   "Honey",
+   "John 2:9"
+  ]
+ ],
+ "john_nicodemus": [
+  [
+   "When did Nicodemus come to Jesus?",
+   "By night",
+   "At noon",
+   "At the feast",
+   "In a boat",
+   "John 3:2"
+  ],
+  [
+   "For God so loved the world, that he gave his only begotten...",
+   "Son",
+   "crown",
+   "city",
+   "angel",
+   "John 3:16"
+  ],
+  [
+   "Whosoever believeth in him should have everlasting...",
+   "life",
+   "gold",
+   "youth",
+   "rest only",
+   "John 3:16"
+  ],
+  [
+   "God sent his Son not to condemn, but that the world might be...",
+   "saved",
+   "rich",
+   "quiet",
+   "small",
+   "John 3:17"
+  ]
+ ],
+ "john_well": [
+  [
+   "At whose well did Jesus sit?",
+   "Jacob’s",
+   "Moses’",
+   "David’s",
+   "Noah’s",
+   "John 4:6"
+  ],
+  [
+   "What did Jesus ask the woman for?",
+   "A drink",
+   "Bread",
+   "A coat",
+   "A donkey",
+   "John 4:7"
+  ],
+  [
+   "Whoever drinks of the water Jesus gives shall never...",
+   "thirst",
+   "sleep",
+   "walk",
+   "grow",
+   "John 4:14"
+  ],
+  [
+   "What did the woman leave behind to go and tell people?",
+   "Her waterpot",
+   "Her shoes",
+   "Her purse",
+   "Her veil",
+   "John 4:28"
+  ]
+ ],
+ "john_shepherd": [
+  [
+   "How does the shepherd call his own sheep?",
+   "By name",
+   "By number",
+   "With a trumpet",
+   "With a stick",
+   "John 10:3"
+  ],
+  [
+   "I am the...; by me if any man enter in, he shall be saved",
+   "door",
+   "wall",
+   "path of stones",
+   "window",
+   "John 10:9"
+  ],
+  [
+   "What does the good shepherd do for the sheep?",
+   "Gives his life for them",
+   "Sells them",
+   "Leaves them",
+   "Counts his money",
+   "John 10:11"
+  ],
+  [
+   "My sheep hear my voice, and they... me",
+   "follow",
+   "fear",
+   "forget",
+   "chase",
+   "John 10:27"
+  ]
+ ],
+ "john_lazarus": [
+  [
+   "Who were Lazarus’ sisters?",
+   "Mary and Martha",
+   "Ruth and Naomi",
+   "Leah and Rachel",
+   "Anna and Elisabeth",
+   "John 11:1"
+  ],
+  [
+   "Jesus said, I am the resurrection, and the...",
+   "life",
+   "river",
+   "king of Rome",
+   "night",
+   "John 11:25"
+  ],
+  [
+   "What did Jesus do when he saw their sadness?",
+   "He wept",
+   "He laughed",
+   "He left",
+   "He slept",
+   "John 11:35"
+  ],
+  [
+   "What did Jesus cry with a loud voice?",
+   "Lazarus, come forth",
+   "Peace, be still",
+   "Follow me",
+   "Arise and walk",
+   "John 11:43"
+  ]
+ ],
+ "john_feet": [
+  [
+   "What did Jesus do at supper?",
+   "Washed the disciples’ feet",
+   "Built a table",
+   "Counted coins",
+   "Wrote a letter",
+   "John 13:5"
+  ],
+  [
+   "What is the new commandment?",
+   "Love one another",
+   "Build a tower",
+   "Stay silent",
+   "Gather gold",
+   "John 13:34"
+  ],
+  [
+   "I am the way, the truth, and the...",
+   "life",
+   "wall",
+   "bread only",
+   "door",
+   "John 14:6"
+  ],
+  [
+   "What did Jesus leave with them?",
+   "Peace",
+   "A crown",
+   "A map",
+   "Silver",
+   "John 14:27"
+  ]
+ ],
+ "john_cross": [
+  [
+   "Where was Jesus taken to be crucified?",
+   "To the place of a skull, Golgotha",
+   "To Bethlehem",
+   "To the sea",
+   "To Egypt",
+   "John 19:17"
+  ],
+  [
+   "Whom did Jesus ask the disciple to care for?",
+   "His mother",
+   "The soldiers",
+   "The king",
+   "The merchants",
+   "John 19:26-27"
+  ],
+  [
+   "What did Jesus say at the end?",
+   "It is finished",
+   "I am lost",
+   "Go away",
+   "Peace, be still",
+   "John 19:30"
+  ],
+  [
+   "Where was the new sepulchre?",
+   "In a garden",
+   "On a ship",
+   "In the temple",
+   "Under the sea",
+   "John 19:41"
+  ]
+ ],
+ "john_risen": [
+  [
+   "Who came early to the tomb?",
+   "Mary Magdalene",
+   "Peter’s mother",
+   "Pilate",
+   "Martha",
+   "John 20:1"
+  ],
+  [
+   "How did Mary know it was Jesus?",
+   "He said her name",
+   "He showed a map",
+   "He sang",
+   "A trumpet sounded",
+   "John 20:16"
+  ],
+  [
+   "Thomas said, My Lord and my...",
+   "God",
+   "friend",
+   "teacher only",
+   "king of Rome",
+   "John 20:28"
+  ],
+  [
+   "Blessed are they that have not seen, and yet have...",
+   "believed",
+   "slept",
+   "run",
+   "spoken",
+   "John 20:29"
+  ]
+ ],
+ "john_shore": [
+  [
+   "How many fish had they caught that night?",
+   "Nothing",
+   "A hundred",
+   "Two",
+   "Seven",
+   "John 21:3"
+  ],
+  [
+   "Where did Jesus tell them to cast the net?",
+   "On the right side of the ship",
+   "Into the sky",
+   "On the shore",
+   "Behind the oars",
+   "John 21:6"
+  ],
+  [
+   "What did they see on the land?",
+   "A fire of coals, with fish and bread",
+   "A golden table",
+   "A tent",
+   "A chariot",
+   "John 21:9"
+  ],
+  [
+   "What did Jesus ask Peter three times?",
+   "Lovest thou me?",
+   "Can you swim?",
+   "Where is your net?",
+   "Are you hungry?",
+   "John 21:17"
+  ]
+ ]
 }

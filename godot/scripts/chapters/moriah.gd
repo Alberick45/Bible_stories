@@ -81,6 +81,10 @@ func _climb(to: Vector3, speed: float) -> void:
 
 func on_beat(ch, _i: int, b: Dictionary) -> void:
 	if b["type"] != "narrative":
+		if String(b["instruction"]).contains("Climb"):
+			ch.goal_override = {"pos": Kit.ground(peak + Vector3(0, 0, -6.0)), "kind": "none"}
+		else:
+			ch.goal_override = {"pos": peak, "kind": "none"}
 		return
 	var t: String = b["text"]
 	if t.contains("Take now thy son"):

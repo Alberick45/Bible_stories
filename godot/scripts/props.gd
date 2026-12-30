@@ -14,6 +14,8 @@ static func mat(c: Color, rough := 0.95, glow := 0.0, alpha := 1.0) -> StandardM
 		m.emission_energy_multiplier = glow
 	if alpha < 1.0:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	elif glow <= 0.0 and rough >= 0.85:
+		preload("res://scripts/scenery.gd").detail(m)
 	return m
 
 static func box(parent: Node3D, size: Vector3, pos: Vector3, col: Color, rot_y := 0.0) -> MeshInstance3D:
@@ -77,6 +79,8 @@ static func flat(taken: Array, cx: float, cz: float, reach := 30.0, gap := 22.0,
 	return fb
 ## The highest reasonably flat spot within `radius` (for a mountain-top altar).
 static func summit(radius := 120.0) -> Vector3:
+	if not Terrain.mountain.is_empty():
+		return Terrain.peak()
 	var best := Vector3(0, -1000, 0)
 	var x := -radius
 	while x <= radius:
@@ -174,57 +178,125 @@ static func tent(parent: Node3D, pos: Vector3, rot_y: float, col: Color) -> Node
 	box(t, Vector3(1.1, 1.8, 0.1), Vector3(0, 0.9, 2.52), col.darkened(0.55))   # the dark doorway
 	return t
 
-## A white-robed, winged figure with a halo and a soft glow. Origin at the feet.
+## A friendly white angel: flowing robe, gentle face, golden hair, halo and feathered wings. Origin at the feet, facing +z.
 static func angel(parent: Node3D, pos := Vector3.ZERO) -> Node3D:
 	var a := Node3D.new()
 	a.position = pos
 	parent.add_child(a)
+	var white := mat(Color("f7f5ef"), 0.8, 0.1)
+	var shade := mat(Color("d3dcf2"), 0.8, 0.08)
+	var gold := mat(Color(1.0, 0.82, 0.36), 0.35, 1.3)
+	var skin := mat(Color("e8b996"), 0.7, 0.12)
+	var hair := mat(Color("d9a441"), 0.6, 0.2)
+	var dark := mat(Color("2b1d16"), 0.4, 0.0)
 	var robe := MeshInstance3D.new()
-	var rm := CylinderMesh.new()
-	rm.top_radius = 0.22
-	rm.bottom_radius = 0.5
-	rm.height = 1.5
-	robe.mesh = rm
-	robe.position.y = 0.95
-	robe.material_override = mat(Color("f6f1e6"), 0.6, 0.8)
+	robe.mesh = _angel_robe()
+	robe.material_override = white
 	a.add_child(robe)
-	var head := MeshInstance3D.new()
-	var hm := SphereMesh.new()
-	hm.radius = 0.2
-	hm.height = 0.4
-	head.mesh = hm
-	head.position.y = 1.95
-	head.material_override = mat(Color("f1d6b8"), 0.6, 0.4)
-	a.add_child(head)
-	var halo := MeshInstance3D.new()
-	var tm := TorusMesh.new()
-	tm.inner_radius = 0.2
-	tm.outer_radius = 0.26
-	halo.mesh = tm
-	halo.position.y = 2.28
-	halo.material_override = mat(Color(1.0, 0.9, 0.5), 0.3, 4.0)
-	a.add_child(halo)
-	for s in [-1, 1]:
+	_blob(a, Vector3(0, 1.62, 0), Vector3(0.24, 0.14, 0.18), white)          # shoulders
+	var sash := TorusMesh.new()
+	sash.inner_radius = 0.215
+	sash.outer_radius = 0.265
+	_part(a, sash, Vector3(0, 1.22, 0), gold)
+	for s in [-1.0, 1.0]:          # sleeves reaching a little forward, with open hands
+		var sleeve := CylinderMesh.new()
+		sleeve.top_radius = 0.065
+		sleeve.bottom_radius = 0.14
+		sleeve.height = 0.62
+		var arm := _part(a, sleeve, Vector3(0.32 * s, 1.38, 0.12), shade)
+		arm.rotation = Vector3(deg_to_rad(-32), 0, deg_to_rad(24.0 * s))
+		_blob(a, Vector3(0.45 * s, 1.1, 0.3), Vector3(0.055, 0.07, 0.045), skin)
+	_blob(a, Vector3(0, 1.95, 0), Vector3(0.2, 0.22, 0.19), skin)          # head
+	for s in [-1.0, 1.0]:
+		_blob(a, Vector3(0.072 * s, 1.975, 0.173), Vector3(0.027, 0.034, 0.018), dark)          # eyes
+		_blob(a, Vector3(0.063 * s, 1.99, 0.19), Vector3(0.008, 0.009, 0.006), white)
+		_blob(a, Vector3(0.115 * s, 1.905, 0.15), Vector3(0.033, 0.022, 0.014), mat(Color("e58f86"), 0.8, 0.15))          # cheeks
+		_blob(a, Vector3(0.17 * s, 1.86, -0.02), Vector3(0.085, 0.24, 0.11), hair)
+	for k in 5:          # smile
+		var x := (k - 2) * 0.022
+		_blob(a, Vector3(x, 1.872 + x * x * 7.0, 0.183), Vector3(0.012, 0.008, 0.008), mat(Color("9a3f3a"), 0.6, 0.0))
+	_blob(a, Vector3(0, 2.05, -0.04), Vector3(0.23, 0.18, 0.21), hair)
+	_blob(a, Vector3(0, 1.85, -0.12), Vector3(0.2, 0.27, 0.12), hair)
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.17
+	ring.outer_radius = 0.215
+	_part(a, ring, Vector3(0, 2.4, -0.02), gold).rotation.x = deg_to_rad(-10)
+	for s in [-1.0, 1.0]:
 		var w := Node3D.new()
 		w.name = "WingL" if s < 0 else "WingR"
-		w.position = Vector3(0.18 * s, 1.55, -0.15)
+		w.position = Vector3(0.14 * s, 1.55, -0.2)
 		a.add_child(w)
-		for k in 3:
-			var f := MeshInstance3D.new()
-			var fm := BoxMesh.new()
-			fm.size = Vector3(0.9 - k * 0.15, 0.05, 0.28)
-			f.mesh = fm
-			f.position = Vector3((0.45 - k * 0.05) * s, 0.28 - k * 0.22, 0)
-			f.rotation.z = deg_to_rad(-18 * s - k * 6 * s)
-			f.material_override = mat(Color("ffffff"), 0.5, 1.2)
-			w.add_child(f)
+		# three rows of feathers hanging from a raised, curved wing arm: long ones behind, short ones in front
+		for row in 3:
+			var count: int = [11, 9, 8][row]
+			for k in count:
+				var t := float(k) / float(count - 1)
+				var at := Vector3(s * (0.05 + 1.05 * t), 0.62 * sin(t * PI * 0.68), 0.035 * row)
+				var length: float = [0.5 + 0.75 * t, 0.34 + 0.34 * t, 0.2 + 0.12 * t][row]
+				var ang: float = s * (0.12 + t * t * 1.05)
+				var dir := Vector3(sin(ang), -cos(ang), 0)
+				var f := _blob(w, at + dir * length * 0.45, Vector3(0.085 - 0.012 * row, length * 0.5, 0.018), shade if (row == 0 and k % 2 == 1) else white)
+				f.rotation.z = ang
+		for k in 30:          # the smooth upper edge
+			var t := k / 29.0
+			_blob(w, Vector3(s * (0.05 + 1.05 * t), 0.62 * sin(t * PI * 0.68), 0.08), Vector3(0.095, 0.065, 0.05) * (1.0 - t * 0.5), white)
+	var glitter := CPUParticles3D.new()
+	var spark := SphereMesh.new()
+	spark.radius = 0.016
+	spark.height = 0.032
+	spark.material = gold
+	glitter.mesh = spark
+	glitter.amount = 26
+	glitter.lifetime = 2.2
+	glitter.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	glitter.emission_sphere_radius = 1.1
+	glitter.gravity = Vector3(0, 0.12, 0)
+	glitter.position.y = 1.4
+	a.add_child(glitter)
 	var l := OmniLight3D.new()
-	l.position.y = 1.5
-	l.light_color = Color(1.0, 0.95, 0.8)
-	l.light_energy = 1.2
+	l.position = Vector3(0, 1.7, 0.7)
+	l.light_color = Color(1.0, 0.95, 0.82)
+	l.light_energy = 0.7
 	l.omni_range = 7.0
 	a.add_child(l)
 	return a
+
+static func _part(parent: Node3D, mesh: Mesh, pos: Vector3, m: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.position = pos
+	mi.material_override = m
+	parent.add_child(mi)
+	return mi
+
+## An ellipsoid with the given half sizes.
+static func _blob(parent: Node3D, pos: Vector3, radii: Vector3, m: Material) -> MeshInstance3D:
+	var ball := SphereMesh.new()
+	ball.radius = 1.0
+	ball.height = 2.0
+	ball.radial_segments = 16
+	ball.rings = 8
+	var mi := _part(parent, ball, pos, m)
+	mi.scale = radii
+	return mi
+
+## A long, softly pleated gown from the hem to the neck.
+static func _angel_robe() -> ArrayMesh:
+	var profile: Array[Vector2] = [Vector2(0.56, 0.08), Vector2(0.45, 0.35), Vector2(0.32, 0.75), Vector2(0.23, 1.22), Vector2(0.27, 1.5), Vector2(0.21, 1.66), Vector2(0.08, 1.76)]          # (radius, height)
+	var segs := 48
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var point := func(r: int, s: int) -> Vector3:
+		var ang := s * TAU / segs
+		var pleat := 1.0 + sin(ang * 12.0) * 0.09 * clampf(1.0 - profile[r].y / 1.2, 0.0, 1.0)
+		return Vector3(cos(ang) * profile[r].x * pleat, profile[r].y, sin(ang) * profile[r].x * pleat * 0.82)
+	for r in profile.size() - 1:
+		for s in segs:
+			for v in [point.call(r, s), point.call(r, s + 1), point.call(r + 1, s), point.call(r, s + 1), point.call(r + 1, s + 1), point.call(r + 1, s)]:
+				st.add_vertex(v)
+	st.index()
+	st.generate_normals()
+	return st.commit()
 
 ## Flap an angel's wings forever.
 static func flap(a: Node3D) -> void:

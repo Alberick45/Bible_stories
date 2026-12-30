@@ -1,10 +1,14 @@
 // Exports the narration/quest data from the web version into Godot's story.json
 // Run from repo root: node tools/export_story.mjs
-import { scenes } from '../legacy/src/scenes/SceneData.js';
-import { CHARACTER_CONFIG, makeCacheKey } from '../legacy/src/scenes/data/shared.js';
+import { makeCacheKey } from './voice_key.mjs';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { CHAPTERS as EXTRA, MORIAH, ORDER as FULL_ORDER, INTERLUDES as EXTRA_INTERLUDES, EXTRA_VOICES } from './extra_chapters.mjs';
+import { readdirSync } from 'node:fs';
+import { chapters as BOOKS } from './books/lib.mjs';
 import './exodus_chapters.mjs';   // Exodus 1-40: registers its chapters, order, interludes and voices into the shared tables above
+
+// Genesis as first written for the web version (the game's original): its scenes, voices and scripture panels.
+const { scenes, characters: CHARACTER_CONFIG, scripture: raw } = JSON.parse(readFileSync('tools/data/genesis.json', 'utf8'));
 
 const strip = (h) => h
   .replace(/<span id="[^"]*">(\d+)<\/span>/g, '$1')
@@ -34,14 +38,12 @@ const toBeat = (b) => b.type === 'narrative'
   ? { type: 'narrative', text: b.text.replace(/\bLORD\b/g, 'Lord'), src: b.text.replace(/\bGOD\b/g, 'God'), character: b.character }
   : { type: 'interactive', action: b.action || '', target: b.target || '', count: b.count || 1, instruction: b.instruction.replace(/\bLORD\b/g, 'Lord') };
 chapters.moriah = MORIAH.map(toBeat);
+// Abraham walks up the mountain himself before the altar is built.
+chapters.moriah.splice(chapters.moriah.findIndex((b) => b.text?.includes('built an altar there')), 0,
+  { type: 'interactive', action: 'approach', target: 'mountain', count: 1, instruction: 'Climb Mount Moriah with Isaac to the place God told you of.' });
 for (const [id, beats] of Object.entries(EXTRA)) chapters[id] = beats.map(toBeat);
 order.length = 0; order.push(...FULL_ORDER);
 const extraCfg = { ...EXTRA_VOICES };
-// KJV scripture panel text lives in legacy/src/main.js (SCRIPTURE_TEXTS); extract it without importing the DOM code.
-const mainSrc = readFileSync('legacy/src/main.js', 'utf8');
-const start = mainSrc.indexOf('const SCRIPTURE_TEXTS = {');
-const end = mainSrc.indexOf('\n};', start);
-const raw = new Function('return ' + mainSrc.slice(start + 'const SCRIPTURE_TEXTS = '.length, end + 2))();
 const decode = (t) => t.replace(/\bGOD\b/g, 'God').replace(/\bLORD\b/g, 'Lord').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&amp;/g, '&').replace(/<[^>]+>/g, '').trim();
 const scripture = {};
 for (const [id, s] of Object.entries(raw)) {
@@ -86,5 +88,66 @@ for (const id of Object.keys(EXTRA_INTERLUDES)) {
   interludes[id].voice = cfg.voice; interludes[id].speed = cfg.speed;
   interludes[id].files = interludes[id].lines.map((l) => makeCacheKey(l, cfg.voice) + '.wav');
 }
-writeFileSync('godot/data/story.json', JSON.stringify({ order, chapters, scripture, interludes }, null, 1));
+// The books after Exodus (tools/books/NN_name.mjs, loaded in file-name order) add chapters, their titles, looks and trivia.
+for (const f of readdirSync('tools/books').filter((n) => /^\d.*\.mjs$/.test(n)).sort()) await import(`./books/${f}`);
+const titles = {}; const looks = {};
+const trivia = JSON.parse(readFileSync('godot/data/trivia.json', 'utf8'));
+const voices = { ...CHARACTER_CONFIG, ...extraCfg,
+  joshua: { voice: 'am_michael', speed: 0.92 }, gideon: { voice: 'am_liam', speed: 0.92 }, samson: { voice: 'am_fenrir', speed: 0.93 },
+  saul: { voice: 'am_fenrir', speed: 0.9 }, solomon: { voice: 'am_eric', speed: 0.9 }, goliath: { voice: 'am_fenrir', speed: 0.82 },
+  jonathan: { voice: 'am_liam', speed: 0.94 },
+  eliphaz: { voice: 'am_eric', speed: 0.86 }, bildad: { voice: 'am_liam', speed: 0.88 }, zophar: { voice: 'am_fenrir', speed: 0.94 }, elihu: { voice: 'am_liam', speed: 0.96 },
+  ezra: { voice: 'am_michael', speed: 0.93 }, nehemiah: { voice: 'am_eric', speed: 0.95 },
+  david: { voice: 'am_eric', speed: 0.93 }, samuel: { voice: 'am_michael', speed: 0.9 }, elijah: { voice: 'am_fenrir', speed: 0.9 },
+  elisha: { voice: 'am_liam', speed: 0.91 }, ruth: { voice: 'af_sky', speed: 0.94 }, naomi: { voice: 'af_nicole', speed: 0.92 },
+  hannah: { voice: 'af_sarah', speed: 0.92 }, esther: { voice: 'af_sky', speed: 0.93 }, deborah: { voice: 'af_sarah', speed: 0.94 },
+  woman: { voice: 'af_nicole', speed: 0.94 }, king: { voice: 'am_fenrir', speed: 0.9 }, job: { voice: 'am_michael', speed: 0.88 },
+  isaiah: { voice: 'am_michael', speed: 0.91 }, jeremiah: { voice: 'am_liam', speed: 0.9 }, ezekiel: { voice: 'am_eric', speed: 0.88 },
+  daniel: { voice: 'am_liam', speed: 0.93 }, shadrach: { voice: 'am_eric', speed: 0.95 }, preacher: { voice: 'am_michael', speed: 0.87 },
+  hosea: { voice: 'am_liam', speed: 0.9 }, joel: { voice: 'am_eric', speed: 0.93 }, amos: { voice: 'am_fenrir', speed: 0.92 }, obadiah: { voice: 'am_michael', speed: 0.9 },
+  jonah: { voice: 'am_liam', speed: 0.95 }, micah: { voice: 'am_eric', speed: 0.9 }, habakkuk: { voice: 'am_michael', speed: 0.92 }, haggai: { voice: 'am_fenrir', speed: 0.92 },
+  zechariah: { voice: 'am_liam', speed: 0.9 }, malachi: { voice: 'am_michael', speed: 0.86 },
+  jesus: { voice: 'am_michael', speed: 0.84 }, angel: { voice: 'am_echo', speed: 0.9 }, mary: { voice: 'af_bella', speed: 0.93 }, martha: { voice: 'af_bella', speed: 0.95 },
+  peter: { voice: 'am_fenrir', speed: 0.93 }, john: { voice: 'am_liam', speed: 0.9 }, thomas: { voice: 'am_eric', speed: 0.92 }, woman: { voice: 'af_bella', speed: 0.96 }, 'wise man': { voice: 'am_fenrir', speed: 0.9 } };
+for (const c of BOOKS) {
+  order.push(c.id);
+  chapters[c.id] = c.beats.map((b) => {
+    if (b.type !== 'narrative') return b;
+    const cfg = voices[b.character.toLowerCase()] || CHARACTER_CONFIG.narrator;
+    const text = b.text.replace(/\bLORD'S\b/g, "Lord's").replace(/\bGOD\b/g, 'God').replace(/\bLORD\b/g, 'Lord');
+    return { ...b, text, voice: cfg.voice, speed: cfg.speed, file: makeCacheKey(text, cfg.voice) + '.ogg' };   // later books are compressed: there is a lot of narration
+  });
+  const narr = chapters[c.id].filter((b) => b.type === 'narrative');
+  titles[c.id] = `${c.title} — ${c.ref}`;
+  looks[c.id] = c.look;
+  scripture[c.id] = { label: c.ref, title: c.ref + ' (KJV)', verses: narr.map((b) => ({ v: b.ref, t: b.text })) };
+  const cfg = CHARACTER_CONFIG.narrator;
+  interludes[c.id] = { title: c.title, ref: c.ref, lines: [c.intro], voice: cfg.voice, speed: cfg.speed, files: [makeCacheKey(c.intro, cfg.voice) + '.ogg'] };
+  trivia[c.id] = c.trivia;
+  writeFileSync(`godot/scripts/chapters/${c.id}.gd`, `extends RefCounted
+## ${c.title} (${c.ref}). Generated by tools/export_story.mjs from tools/books/: edit the scene there.
+
+const Stage := preload("res://scripts/stage.gd")
+const SCENE := ${JSON.stringify(c.scene)}
+
+var stage := Stage.new()
+
+func build(ch: Node) -> void:
+	stage.build(ch, SCENE)
+
+func on_beat(ch: Node, i: int, b: Dictionary) -> void:
+	stage.on_beat(ch, i, b)
+
+func on_marker(ch: Node, idx: int) -> void:
+	stage.on_marker(ch, idx)
+
+func map_pins(_ch: Node) -> Array:
+	return stage.map_pins()
+`);
+}
+writeFileSync('godot/data/trivia.json', JSON.stringify(trivia, null, 1));
+writeFileSync('godot/data/story.json', JSON.stringify({ order, chapters, scripture, interludes, titles, looks }, null, 1));
+const release = JSON.parse(readFileSync('godot/data/release.json', 'utf8'));
+release.released = order.slice();
+writeFileSync('godot/data/release.json', JSON.stringify(release, null, 2) + '\n');
 console.log(order.map((c) => `${c}: ${chapters[c].length}`).join('\n'));

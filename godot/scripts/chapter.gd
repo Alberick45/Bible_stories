@@ -194,7 +194,10 @@ func _ready() -> void:
 		GameState.current_chapter = id
 	theme_id = id
 	beats = GameState.chapters[id]
-	theme = THEMES.get(id, EXTRA_THEMES.get(id, THEMES["eden"]))
+	var look: Dictionary = GameState.looks.get(id, {})          # later books name the look they borrow
+	var like := String(look.get("theme", id))
+	theme = THEMES.get(like, EXTRA_THEMES.get(like, THEMES["eden"])).duplicate()
+	theme.merge(look.get("set", {}), true)
 	_rng.seed = hash(id)
 	Terrain.relief = theme["relief"]
 	Terrain.load_waters(id)
@@ -203,6 +206,7 @@ func _ready() -> void:
 	_build_terrain()
 	_build_water()
 	_build_grass()
+	preload("res://scripts/scenery.gd").clutter(self, theme, hash(id))
 	_build_trees()
 	_build_fauna()
 	Sfx.add_wind(self, theme["wind"])
@@ -219,8 +223,13 @@ func _ready() -> void:
 	if PLAYER_ROLE.has(id):          # you play the chapter's hero (Cain, Noah, Abram, Abraham, Jacob), not always Adam
 		player.model_path = PLAYER_ROLE[id][0]
 		player.dress = PLAYER_ROLE[id][1]
+	elif look.has("player"):
+		player.model_path = "res://assets/characters/%s.fbx" % String(look["player"])
+		var cloth := Color(String(look.get("shirt", "d8cdb0")))
+		player.dress = preload("res://scripts/kit.gd").period_dress(cloth) if look.has("woman") else {"shirt": cloth, "shorts": cloth.darkened(0.35)}
 	player.position = Vector3(0, Terrain.height(0, 0) + 0.4, 0)
 	add_child(player)
+	preload("res://scripts/scenery.gd").air(player, theme)
 
 	hud = CanvasLayer.new()
 	hud.set_script(HUD)
@@ -258,7 +267,7 @@ func _ready() -> void:
 	_cal_gap = GameState.cal_enter(id)
 	sky = SkyCycle.new()
 	add_child(sky)
-	sky.setup(self, START_HOUR.get(id, 9.0))
+	sky.setup(self, START_HOUR.get(id, float(look.get("hour", 9.0))))
 	sky.enabled = true
 
 	var path := "res://scripts/chapters/%s.gd" % id
@@ -266,6 +275,8 @@ func _ready() -> void:
 		extras = load(path).new()
 		if extras.has_method("build"):
 			extras.build(self)
+	preload("res://scripts/roads.gd").clear_grass([grass_mi, flowers_mi])
+	Gfx.apply(self)
 	_intro()
 
 ## Opening a chapter: how many days have passed since the last one, then today's date.
@@ -309,9 +320,15 @@ func _rest() -> void:
 	hud.fade_in(1.2)
 	await get_tree().create_timer(2.4).timeout
 
+var no_rest := false          # set by action.gd: the story carries straight on from a sling shot or a shove
+
 func _after_goal(wait: float) -> void:
+	var carry_on: bool = no_rest or (beat_index + 1 < beats.size() and beats[beat_index + 1]["type"] == "interactive")          # one moment, no night between
+	if no_rest:
+		wait = 3.8          # time to see it happen: the pillars fall, the stone rolls, before any quiz or next verse
+	no_rest = false
 	await get_tree().create_timer(wait).timeout
-	if sky.BibleCal.rests(theme_id) and GameState.cal_set and beat_index + 1 < beats.size() and not _ending:
+	if not carry_on and sky.BibleCal.rests(theme_id) and GameState.cal_set and beat_index + 1 < beats.size() and not _ending:
 		await _rest()
 	_next_beat()
 
@@ -567,6 +584,9 @@ func _build_environment() -> void:
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.fog_enabled = true
 	env.fog_sky_affect = 0.0
+	env.fog_aerial_perspective = 0.4          # distant hills take on the colour of the sky
+	env.fog_sun_scatter = 0.15
+	env.ambient_light_sky_contribution = 0.3  # the sky itself lights the shaded sides
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_white = 6.0
 	env.ssao_enabled = true
@@ -587,7 +607,7 @@ func _build_environment() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = 130.0
-	sun.shadow_blur = 1.2
+	sun.shadow_blur = 2.0
 	add_child(sun)
 
 	var t: Dictionary = theme
@@ -648,6 +668,9 @@ func _build_terrain() -> void:
 	ground_mat.set_shader_parameter("color_a", Color(theme["ga"]))
 	ground_mat.set_shader_parameter("color_b", Color(theme["gb"]))
 	ground_mat.set_shader_parameter("dirt", Color(theme["dirt"]))
+	if not Terrain.mountain.is_empty():
+		ground_mat.set_shader_parameter("mountain", Vector4(Terrain.mountain["x"], Terrain.mountain["z"], Terrain.mountain["r"], Terrain.mountain["h"]))
+		_scatter_boulders()
 	mi.material_override = ground_mat
 	ground_mi = mi
 	body.add_child(mi)
@@ -660,10 +683,42 @@ func _build_terrain() -> void:
 	if TERRAIN3D.build(self, Color(theme["ga"]), Color(theme["gb"]), Color(theme["dirt"])) != null:
 		mi.visible = false
 
+## Loose rocks on the slopes (scenery only: no collision, so they never block the climb).
+func _scatter_boulders() -> void:
+	var rock := SphereMesh.new()
+	rock.radius = 1.0
+	rock.height = 1.5
+	rock.radial_segments = 6
+	rock.rings = 3
+	var rock_mat := StandardMaterial3D.new()
+	rock_mat.albedo_color = Color("5c4a39")
+	rock_mat.roughness = 1.0
+	rock.material = rock_mat
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = rock
+	mm.instance_count = 220
+	var r := float(Terrain.mountain["r"])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 41
+	for i in mm.instance_count:
+		var a := rng.randf() * TAU
+		var d := rng.randf_range(r * 0.24, r * 0.92)
+		var x := float(Terrain.mountain["x"]) + cos(a) * d
+		var z := float(Terrain.mountain["z"]) + sin(a) * d
+		var size := rng.randf_range(0.25, 1.0) * (1.8 if i % 17 == 0 else 1.0)
+		var b := Basis.from_euler(Vector3(rng.randf(), rng.randf() * TAU, rng.randf())).scaled(Vector3(size, size * 0.7, size))
+		mm.set_instance_transform(i, Transform3D(b, Vector3(x, Terrain.height(x, z), z)))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	add_child(mmi)
+
 func _build_water() -> void:
 	water = MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(900, 900)
+	pm.subdivide_width = 180          # enough points for the waves to roll
+	pm.subdivide_depth = 180
 	water.mesh = pm
 	var m := ShaderMaterial.new()
 	m.shader = WATER_SHADER
@@ -679,7 +734,7 @@ func _land_point(rmin: float, rmax: float, min_h := -1000.0) -> Vector3:
 		var x := cos(a) * r
 		var z := sin(a) * r
 		var h := Terrain.height(x, z)
-		if h > Terrain.WATER_LEVEL + 0.7 and h > min_h:
+		if h > Terrain.WATER_LEVEL + 0.7 and h > min_h and not Terrain.in_pit(x, z):
 			return Vector3(x, h, z)
 	return Vector3(rmin, Terrain.height(rmin, 0), 0)
 
@@ -735,7 +790,7 @@ func _build_grass() -> void:
 		var x := cos(a) * r
 		var z := sin(a) * r
 		var h := Terrain.height(x, z)
-		if h < Terrain.WATER_LEVEL + 0.35 and theme["water"]:
+		if (h < Terrain.WATER_LEVEL + 0.35 and theme["water"]) or Terrain.in_pit(x, z):
 			continue
 		if Terrain.normal_at(x, z).y < 0.78:
 			continue
@@ -787,7 +842,7 @@ func _build_trees() -> void:
 	trees_root = Node3D.new()
 	add_child(trees_root)
 	var dark: bool = theme["stars"] > 0.5
-	var mix: Array = TREE_MIX.get(theme_id, ["oak"])
+	var mix: Array = GameState.looks.get(theme_id, {}).get("trees", TREE_MIX.get(theme_id, ["oak"]))
 	var placed: Array = []
 	var want := int(theme["trees"])
 	var tries := 0
@@ -811,11 +866,17 @@ func _build_trees() -> void:
 		tree.rotation.y = _rng.randf() * TAU
 		trees_root.add_child(tree)
 
+const WILD := ["lion", "bear", "wolf", "tiger", "fox", "rhino", "elephant", "giraffe", "zebra", "buffalo", "antelope", "deer", "ostrich"]
+const TAME_WORLD := ["creation", "eden", "noah"]
+
 func _build_fauna() -> void:
 	fauna_root = Node3D.new()
 	add_child(fauna_root)
 	var list: Array = FAUNA_MIX.get(theme_id, theme["fauna"])
-	for sp in list:
+	for sp: String in list:
+		# After Eden the wild animals do not stroll about among people; many stories borrow the garden's scenery.
+		if WILD.has(sp) and not TAME_WORLD.has(theme_id):
+			continue
 		var a := Fauna.create(sp)
 		var p := _land_point(8, 60)
 		if a.is_bird:  # birds wheel above the spawn point where the player can see them
@@ -826,8 +887,49 @@ func _build_fauna() -> void:
 
 # ------------------------------------------------------------------ story flow
 
+# ------------------------------------------------------------------ game breaks (which games and how often: ages.gd)
+
+const Gfx := preload("res://scripts/gfx.gd")
+const Ages := preload("res://scripts/ages.gd")
+const MiniGames := preload("res://scripts/minigames.gd")
+var game: CanvasLayer = null      # the break being played, if any
+var _since_game := 0              # narrated lines since the last one
+var _games_played := 0
+
+## Shows a game over the story and waits for it. The joystick is put away meanwhile so it cannot steal taps.
+func _play_game(finale: bool) -> void:
+	var band := Ages.current()
+	if band == "":
+		return
+	var opened := MiniGames.open(self, GameState.current_chapter, band, finale, _games_played)
+	if opened == null:
+		return
+	game = opened
+	_games_played += 1
+	var sticks := get_children().filter(func(c: Node) -> bool: return c.get_script() == preload("res://scripts/touch_controls.gd"))
+	for c: Node in sticks:
+		c.set("visible", false)
+		c.process_mode = Node.PROCESS_MODE_DISABLED
+	await opened.closed
+	game = null
+	for c: Node in sticks:
+		if is_instance_valid(c):
+			c.set("visible", true)
+			c.process_mode = Node.PROCESS_MODE_INHERIT
+
+func _break_then_go_on() -> void:
+	_since_game = 0
+	_awaiting_auto = false
+	voice.stop()
+	player.movement_enabled = false
+	await _play_game(false)
+	_next_beat()
+
 func _next_beat() -> void:
-	if _ending:
+	if _ending or game != null:
+		return
+	if Ages.every() > 0 and _since_game >= Ages.every() and beat_index + 1 < beats.size() and beats[beat_index + 1]["type"] == "narrative":
+		_break_then_go_on()
 		return
 	beat_index += 1
 	if beat_index >= beats.size():
@@ -838,6 +940,7 @@ func _next_beat() -> void:
 	if extras and extras.has_method("on_beat"):
 		extras.on_beat(self, beat_index, b)
 	if b["type"] == "narrative":
+		_since_game += 1
 		player.movement_enabled = false
 		hud.hide_goal()
 		var vlen := _play_voice_file(b.get("file", ""))
@@ -873,7 +976,10 @@ func _end_chapter() -> void:
 	for c in get_children():          # the on-screen joystick would steal taps meant for the quiz
 		if c.get_script() == preload("res://scripts/touch_controls.gd"):
 			c.queue_free()
-	var quiz: CanvasLayer = preload("res://scripts/quiz.gd").open(self, GameState.current_chapter, true)
+	await _play_game(true)
+	var quiz: CanvasLayer = null
+	if Ages.quiz_wanted():
+		quiz = preload("res://scripts/quiz.gd").open(self, GameState.current_chapter, true)
 	if quiz != null:
 		await quiz.closed
 	GameState.finish_chapter()
@@ -937,7 +1043,7 @@ func _start_animal_quest(n: int) -> void:
 		if not a.discovered:
 			have += 1
 	while have < n:  # chapters without resident fauna (Noah): bring some close by
-		var sp: String = ["sheep", "cow", "deer", "goat", "horse", "lion"][have % 6]
+		var sp: String = ["sheep", "cow", "deer", "goat", "horse", "lion"][have % 6] if TAME_WORLD.has(theme_id) else ["sheep", "cow", "goat", "horse"][have % 4]
 		var a := Fauna.create(sp)
 		a.position = _land_point(10, 30)
 		fauna_root.add_child(a)

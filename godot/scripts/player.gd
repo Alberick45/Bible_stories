@@ -270,6 +270,15 @@ func _update_camera(delta: float, surf: float) -> void:
 	var focus := global_position + Vector3(0, 1.5 if not swimming else 0.9, 0)
 	var offset := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * cam_distance
 	var target_pos := focus + offset
+	var ray := PhysicsRayQueryParameters3D.create(focus, target_pos)          # walls and houses: stop short of them, never inside
+	ray.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	if not hit.is_empty():
+		var near: Vector3 = hit["position"]
+		if focus.distance_to(near) < 3.0:          # no room behind: look down from above instead of into the back of a head
+			target_pos = focus + Vector3(sin(yaw) * 1.6, cam_distance * 1.15, cos(yaw) * 1.6)
+		else:
+			target_pos = near + (focus - near).normalized() * 0.35
 	# Keep the camera above the terrain so it never dips under the ground / grass.
 	target_pos.y = max(target_pos.y, Terrain.height(target_pos.x, target_pos.z) + 0.7)
 	cam.global_position = cam.global_position.lerp(target_pos, clamp(delta * 10.0, 0.0, 1.0))

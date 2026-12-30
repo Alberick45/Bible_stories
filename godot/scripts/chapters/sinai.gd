@@ -27,7 +27,12 @@ func build(ch) -> void:
 		var a := i * 0.65
 		var p := Kit.person(ch, ["builder", "cain", "abel", "isaac", "eve"][i % 5], camp + Vector3(cos(a) * 6.0, 0, sin(a) * 6.0), 1.0, {"shirt": Color("e0d6bc"), "shorts": Color("7a6a50")})
 		p.target = look
-	Exodus.fence(ch, foot, 24.0, 14.0, Color("c9b891"))          # the bounds set about the mount
+	for i in 17:          # the bounds set about the mount: low posts along its foot, with a way through for Moses
+		if i == 8:
+			continue
+		var ang := atan2(camp.z - peak.z, camp.x - peak.x) + (i - 8) * 0.07
+		var post := Kit.ground(peak + Vector3(cos(ang) * 64.0, 0, sin(ang) * 64.0))
+		Props.box(ch, Vector3(0.22, 1.1, 0.22), post + Vector3(0, 0.55, 0), Color("c9b891"))
 	ch.player.global_position = Kit.ground(camp + Vector3(0, 0, 9.0)) + Vector3(0, 0.4, 0)
 	ch.player.yaw = Kit.yaw_to(camp, foot)
 	ch.goal_override = {"pos": Kit.ground(foot + Vector3(0, 0, 10.0)), "kind": "none"}
@@ -39,11 +44,6 @@ func map_pins(_ch) -> Array:
 	return [{"pos": camp, "col": Color("e6c27a"), "kind": "place", "label": "Camp"},
 		{"pos": peak, "col": Color("c8d0e8"), "kind": "place", "label": "Mount Sinai"}]
 
-func on_marker(ch, _idx: int) -> void:
-	if _done.has("climb") and not _done.has("up"):
-		_done["up"] = true
-		_to_summit(ch)
-
 func on_beat(ch, _i: int, b: Dictionary) -> void:
 	if b["type"] == "interactive":
 		var ins := String(b["instruction"])
@@ -51,7 +51,7 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 			ch.goal_override = {"pos": Kit.ground(peak + Vector3(3.0, 0, 2.0)), "kind": "none"}
 			tablets.visible = true
 		elif ins.contains("top"):
-			_done["climb"] = true
+			ch.goal_override = {"pos": Kit.ground(peak + Vector3(-6.0, 0, 5.0)), "kind": "none"}     # walk up: the goal is on the summit
 		return
 	var t: String = b["text"]
 	if t.contains("thunders and lightnings") and not _done.has("storm"):
@@ -62,15 +62,6 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 		_done["fire"] = true
 		Props.fire(ch, Kit.ground(peak + Vector3(0, 0, -3.0)), 3.0, 5.0)
 		Exodus.pillar(ch, peak, false)
-
-func _to_summit(ch) -> void:
-	await ch.hud.fade_out(1.0).finished
-	if not is_instance_valid(ch):
-		return
-	ch.player.global_position = Kit.ground(peak + Vector3(-3.0, 0, 3.0)) + Vector3(0, 0.4, 0)
-	ch.player.velocity = Vector3.ZERO
-	ch.player.yaw = Kit.yaw_to(peak, peak + Vector3(5.0, 0, 0))
-	ch.hud.fade_in(1.2)
 
 ## The multitude: far more people than the few who step forward to speak.
 func _crowds(ch) -> void:

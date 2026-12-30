@@ -16,6 +16,8 @@ const SONS := ["abel", "builder", "nimrod", "eve", "eve", "eve"]
 const MOUNT_R := 100.0
 const MOUNT_H := 130.0
 const MOUNT_BASE := -22.0
+const ActionPlay := preload("res://scripts/action.gd")
+const HAMMER := "Help Noah build: nail the planks of the ark!"
 
 var ark: Node3D
 var ramp: Node3D
@@ -38,6 +40,11 @@ var _map_level := -99.0      # forces the first map repaint (adds Ararat)
 var _dove: Node3D
 
 func build(ch) -> void:
+	ch.beats = ch.beats.duplicate()          # the player lends a hand with the building
+	for i in ch.beats.size():
+		if String(ch.beats[i].get("text", "")).contains("Make thee an ark"):
+			ch.beats.insert(i + 1, {"type": "interactive", "action": "", "target": "marker", "count": 1, "instruction": HAMMER})
+			break
 	ch.set_weather("cloudy")
 	site = Props.flat(_taken, 0.0, 38.0, 40.0, 30.0)
 	# Ararat: a great snow-capped mountain off to one side of the view
@@ -277,6 +284,9 @@ func on_discovered(ch, a: Node3D) -> void:
 
 func on_beat(ch, _i: int, b: Dictionary) -> void:
 	if b["type"] != "narrative":
+		if String(b.get("instruction", "")) == HAMMER:
+			var stood: Vector3 = ch.player.global_position
+			ActionPlay.take_over(ch, "hammer", Vector3(stood.x, Terrain.height(stood.x, stood.z - 2.0), stood.z - 2.0))
 		return
 	var t: String = b["text"]
 	if t.contains("Make thee an ark") and not _done.has("ark"):

@@ -119,6 +119,11 @@ func _build_town(ch) -> void:
 			continue      # keep the builders' yard in front of the tower open
 		p.y = Terrain.height(p.x, p.z)
 		City.house(ch, p, atan2(-cos(a), -sin(a)), k)
+	var wall := Node3D.new()          # "let us build us a city and a tower": the city has its wall
+	wall.position = Vector3(tower.x, 0, tower.z)
+	ch.add_child(wall)
+	preload("res://scripts/walls.gd").ring(wall, Vector3.ZERO, 76.0, 6.0, Color("b07a52"), 4, true, [[Vector3.ZERO, 9.0], [tower + Vector3(0, 0, -55.0), 24.0]])
+	preload("res://scripts/walls.gd").ring(wall, Vector3.ZERO, 86.0, 3.8, Color("9a6844"), 4, true, [[Vector3.ZERO, 9.0], [tower + Vector3(0, 0, -55.0), 24.0]])
 	for i in 3:
 		var a2 := 0.9 + i * 2.1
 		var sp := tower + Vector3(cos(a2) * 44.0, 0, sin(a2) * 44.0)
