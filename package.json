@@ -6,10 +6,7 @@
   "scripts": {
     "dev": "node tools/build_site.mjs && vite site --port 5180 --open",
     "site": "node tools/build_site.mjs",
-    "legacy:dev": "vite --config legacy/vite.config.js",
-    "build": "node tools/build_site.mjs",
-    "legacy:build": "vite build --config legacy/vite.config.js",
-    "legacy:preview": "vite preview --config legacy/vite.config.js"
+    "build": "node tools/build_site.mjs"
   },
   "dependencies": {
     "@neon/config": "^1.20.0",
