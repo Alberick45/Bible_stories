@@ -21,12 +21,12 @@ Top bar (same as the website): **Timeline Hub** (jump to any chapter), zoom, **S
 **Scripture** (KJV text of the current chapter), **Skip Intro** (jump to the next interactive goal).
 
 ## Realistic voices (neural, offline)
-Narration is pre-generated with the same Kokoro voices as the web version (per-character voices: narrator, God, Adam, Eve...).
+Narration is pre-generated with the same Kokoro voices as the first web version (per-character voices: narrator, God, Adam, Eve...).
 ```
 node tools/export_story.mjs      # writes godot/data/story.json (+ voice file names)
-node tools/generate_voices.mjs   # first run downloads the ~90 MB model, then writes godot/assets/voice/*.wav (skips existing)
+node tools/generate_voices.mjs   # first run downloads the ~90 MB model, then writes godot/assets/voice (skips existing; .ogg needs ffmpeg)
 ```
-Then reopen Godot once (it imports the WAVs). If a line has no recording the game falls back to the optional system voice.
+Then reopen Godot once (it imports the recordings). If a line has no recording the game falls back to the optional system voice.
 **Voice auto** (left stack) advances the story when each line finishes, like an audiobook; the Speed button speeds speech up
 without raising the pitch.
 
@@ -47,6 +47,18 @@ Abram and Bethel stay night.
 Wade in shallows, swim in deep water (Shift to swim faster, hold **C** or **Ctrl** to dive). The water tints and fogs when your head is under, and a **breath bar** appears.
 Treading water in the deep tires you out and you start to sink. When your breath runs out you drown, lose a heart (you have 3) and wake on the last shore you stood on. Lose all three and they are restored with a "swept away" message.
 
+## Leviticus to Malachi (the rest of the Old Testament)
+The later books are written in `tools/books/NN_*.mjs`: one `chapter()` per story, with the verses to narrate (by reference), the
+player's tasks, four trivia questions and a `scene` (places, people, animals, what happens at which verse). The exporter takes the
+text from `tools/data/kjv.json` (made from `KJV-Bible.pdf` by `tools/extract_kjv.py`), rejects a scene that names a missing verse or
+person, and **writes `scripts/chapters/<id>.gd` itself**, so edit the book file, not the generated script. `scripts/stage.gd`
+builds the scenes. Narration for these books is Ogg Vorbis to keep the download small.
+
+## Games for every age
+The game asks who is playing each time it starts: family profiles, each with an age (0–3, 4–5, 6–8, 9–12, 13+). The story is the same; `scripts/ages.gd` sets which games appear and how
+often, and `scripts/minigames.gd` builds them from each chapter's own text and animals. Plan and rules: `docs/AGES.md`.
+Test: `godot --headless --path godot -s res://tests/games.gd`.
+
 ## Between chapters
 Each chapter opens on a title card with a narrated bridge line (Space/click skips), fades in, and the camera glides down
 to the player. Chapters end with a fade. Edit the bridge text in `tools/export_story.mjs` (`interludes`).
@@ -66,11 +78,14 @@ Five questions per chapter in `data/trivia.json`, offered when a chapter ends an
 `scripts/online.gd` shares them with the worldwide leaderboard once a player picks a nickname: a Neon Function
 (`server/leaderboard.ts`, table in `tools/neon/schema.sql`), deployed with `neon deploy --env .env.local`.
 
+## Mountains
+`data/mountains.json` gives a chapter a mountain the player can walk up (`terrain.gd` raises the ground; `props.summit()` returns its flat top). Keep camps and other set pieces outside its radius.
+
 ## People
 The people in `assets/characters_real/` are built from MakeHuman (CC0) assets by `tools/make_characters.py` (usage at the top of the file). Code names a person `res://assets/characters/<name>.fbx` and `Rig.resolve` loads the built model of that name.
 
 ## How it is built
-- `data/story.json`: narration, quests and KJV text, generated from the web version with `node tools/export_story.mjs` (repo root).
+- `data/story.json`: narration, quests and KJV text, generated with `node tools/export_story.mjs` (repo root).
 - `scripts/game_state.gd` (autoload): story data, chapter order, progress.
 - `scripts/chapter.gd`: runs any chapter: themed world (see `THEMES`), player, HUD, goals, quests, next chapter.
 - `scripts/chapters/<id>.gd`: optional per-chapter script (`build(ch)` / `on_beat(ch, i, beat)`); `creation.gd` is the day-by-day sequencer.
@@ -137,3 +152,21 @@ Not usable for the web build.
 ## Sharing a build with friends
 Windows: install export templates once (editor: Project > Export > Manage Export Templates), then run `powershell -File tools/export_windows.ps1`.
 It writes `build/BibleGame-windows.zip` (preset in `export_presets.cfg`).
+
+## Walls, pits and escorts
+- **Walls** (`scripts/walls.gd`, `shaders/masonry.gdshader`): towns, villages, royal houses and temples are walled; towns, royal houses and Jericho have an inner and an outer wall with gate towers. Walls follow the slope and stop at the water. Ancient cities were built this way (walls, gates between towers, sometimes a second wall or moat); the game has no moats yet.
+- **Houses** stand on the highest ground they cover, on a stone footing, so none sinks into a slope.
+- **Pits** (`data/pits.json`): a chapter's den or dungeon is really dug into the ground and lined with stone. In a book scene use the place kind `den` at the same `x, z`.
+- **Story actions**: `['cast', place, [guards], [companions]]` marches the player there with guards behind and throws them in if it is a pit; `['haul', place]` lifts them out; `['lower', who, place]` and `['raise', who, place]` move a character down and up.
+
+## Performance and graphics
+- **Graphics 1 to 5** (`scripts/gfx.gd`, default 3) is chosen on the main menu or during play: render scale, shadows, anti-aliasing and grass.
+- **Still scenery is fused** (`scripts/bake.gd`): walls, houses, stalls and pits become one mesh per material. Call `Bake.merge(node)` on anything new that never moves.
+- **Roads** (`scripts/roads.gd`) run from settlements to the middle of the land, with trees, and grass cleared off them.
+- **More story actions**: `['bow', place, [who stays standing]]`, `['stand']`, `['go', place, [companions]]`, `['toss', place]`; place kinds `furnace`, `ship`, `fish`, `belly`, `sea`.
+
+## Action moments
+
+`scripts/action.gd` lets the player do a deed themselves: `sling` and `bow` (aim, then click, tap, S or Space; the third
+try always strikes), and `strike`, `push`, `wrestle`, `roll`, `haul`, `raise`, `smite`, `build`, `hammer`, `draw`, `lower`, `dip` (press again and again). In a chapter's `goals`:
+`{ act: ['sling', 'goliath'], do: [...] }`. Animals that are wild after Eden roam only in Creation, Eden and Noah.

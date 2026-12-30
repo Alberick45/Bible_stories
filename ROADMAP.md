@@ -1,5 +1,7 @@
 # Roadmap: Gap Audit, Beat Lists, Ship-Ready Checklist
 
+> The sections about the web build (`legacy/`) are history: that build has been removed and the Godot game has passed this plan.
+
 > **Target: Genesis (1–50) complete in the Godot build by 2026-12-31.** Last updated 2026-12-11. The Godot port (`godot/`) is now the main build; sections 1–4 below are the original web-build audit and are kept for reference.
 
 ## 0. Godot port: status (2026-12-11)
