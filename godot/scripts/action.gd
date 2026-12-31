@@ -51,11 +51,11 @@ var _light: OmniLight3D
 var _front := Vector3(0, 0, -1)
 var _home := Vector3.ZERO          # where the player stood when the work began
 
-const CLOSE := ["push", "wrestle", "roll", "haul", "raise", "smite", "build", "hammer", "draw", "lower", "dip"]
+const CLOSE := ["push", "wrestle", "roll", "haul", "raise", "smite", "build", "hammer", "draw", "lower", "basket", "dip"]
 const KEPT := ["build", "hammer", "dip"]          # what is done stays done: the bar never slips back
 const DOING := {"push": "Push!", "wrestle": "Hold on!", "roll": "Roll it away!", "haul": "Pull in the net!",
 	"raise": "Lift your hands!", "smite": "Strike!", "build": "Lay the stones!", "hammer": "Nail the timber!",
-	"draw": "Pull the ropes!", "lower": "Let him down gently!", "dip": "Dip under the water!"}
+	"draw": "Pull the ropes!", "lower": "Let him down gently!", "basket": "Let the basket down!", "dip": "Dip under the water!"}
 
 static func open(chapter: Node, how: String, at: Node3D, marker: Node3D, stand_off := 0.0) -> CanvasLayer:
 	var a: CanvasLayer = load("res://scripts/action.gd").new()
@@ -264,7 +264,7 @@ func _stage_close() -> void:
 			eye = out * 3.6 + Vector3(-out.z, 0, out.x) * 2.0 + Vector3(0, up + 8.0, 0)
 			look = Vector3(0, up * 0.5, 0)
 			_ropes = [_rope(), _rope()]
-		"lower":          # up on the roof beams, letting the bed down between them
+		"lower", "basket":          # up on the beams, letting the bed (or a man in a basket) down between them
 			var wood := Color("7a5230")
 			for x: float in [-1.6, 1.6]:
 				for z: float in [-1.6, 1.6]:
@@ -272,9 +272,19 @@ func _stage_close() -> void:
 				_stick(Vector3(0.9, 0.24, 3.6), Color("8f7a58")).global_position = spot + Vector3(x * 1.05, 3.7, 0)
 			_bed = Node3D.new()
 			ch.add_child(_bed)
-			Props.box(_bed, Vector3(1.0, 0.14, 1.9), Vector3.ZERO, Color("c8b890"))
-			Props.box(_bed, Vector3(0.5, 0.26, 1.1), Vector3(0, 0.2, 0.15), Color("6a8a9a"))
-			Props._blob(_bed, Vector3(0, 0.26, -0.65), Vector3(0.19, 0.19, 0.19), Props.mat(Color("a8744c"), 0.8))
+			if kind == "basket":
+				var weave := Props.mat(Color("9a7440"), 1.0)
+				var tub := CylinderMesh.new()
+				tub.top_radius = 0.75
+				tub.bottom_radius = 0.55
+				tub.height = 0.8
+				Props._part(_bed, tub, Vector3(0, 0.4, 0), weave)
+				Props.box(_bed, Vector3(0.45, 0.6, 0.32), Vector3(0, 0.95, 0), Color("7a3a2a"))
+				Props._blob(_bed, Vector3(0, 1.45, 0), Vector3(0.19, 0.2, 0.19), Props.mat(Color("a8744c"), 0.8))
+			else:
+				Props.box(_bed, Vector3(1.0, 0.14, 1.9), Vector3.ZERO, Color("c8b890"))
+				Props.box(_bed, Vector3(0.5, 0.26, 1.1), Vector3(0, 0.2, 0.15), Color("6a8a9a"))
+				Props._blob(_bed, Vector3(0, 0.26, -0.65), Vector3(0.19, 0.19, 0.19), Props.mat(Color("a8744c"), 0.8))
 			_bed.global_position = spot + Vector3(0, 3.6, 0)
 			_home = spot + Vector3(-1.75, 3.85, 0)
 			player.global_position = _home
@@ -446,7 +456,7 @@ func _strain(delta: float) -> void:
 			var hands: Vector3 = (ch.player as Node3D).global_position + Vector3(0, 1.3, 0) + _front * 0.6
 			for i in _ropes.size():
 				_stretch(_ropes[i], hands, target.global_position + Vector3((i - 0.5) * 0.4, 1.2, 0))
-		"lower":
+		"lower", "basket":
 			(ch.player as Node3D).global_position = _home
 			_bed.global_position.y = target.global_position.y + 3.6 - f * 3.45
 			for i in _ropes.size():

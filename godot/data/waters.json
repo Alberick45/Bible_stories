@@ -179,5 +179,33 @@
    "bed": -9,
    "shelf": 10
   }
+ ],
+ "acts_shipwreck": [
+  {
+   "kind": "sea",
+   "rect": [
+    75,
+    0,
+    40,
+    90
+   ],
+   "bank": 8,
+   "bed": -9,
+   "shelf": 10
+  }
+ ],
+ "james": [
+  {
+   "kind": "sea",
+   "rect": [
+    75,
+    0,
+    40,
+    90
+   ],
+   "bank": 8,
+   "bed": -9,
+   "shelf": 10
+  }
  ]
 }

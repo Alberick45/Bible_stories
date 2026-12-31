@@ -11,7 +11,10 @@ const YEARS = { Leviticus: 2514, Numbers: 2514, Deuteronomy: 2553, Joshua: 2553,
   '1 Kings': 2990, '2 Kings': 3110, '1 Chronicles': 2970, '2 Chronicles': 3090, Ezra: 3468, Nehemiah: 3560, Esther: 3525, Job: 2200,
   Psalms: 2960, Proverbs: 3000, Ecclesiastes: 3020, 'Song of Solomon': 2995, Isaiah: 3260, Jeremiah: 3400, Lamentations: 3416, Ezekiel: 3410, Daniel: 3400,
   Hosea: 3250, Joel: 3170, Amos: 3220, Obadiah: 3420, Jonah: 3200, Micah: 3270, Nahum: 3350, Habakkuk: 3390, Zephaniah: 3370, Haggai: 3484, Zechariah: 3486, Malachi: 3590,
-  Matthew: 4000, Mark: 4030, Luke: 4000, John: 4030 };
+  Matthew: 4000, Mark: 4030, Luke: 4000, John: 4030,
+  Acts: 4033, Romans: 4061, '1 Corinthians': 4060, '2 Corinthians': 4061, Galatians: 4056, Ephesians: 4066, Philippians: 4066, Colossians: 4066,
+  '1 Thessalonians': 4055, '2 Thessalonians': 4056, '1 Timothy': 4069, '2 Timothy': 4070, Titus: 4069, Philemon: 4068, Hebrews: 4068, James: 4064,
+  '1 Peter': 4068, '2 Peter': 4070, '1 John': 4094, '2 John': 4094, Jude: 4070, Revelation: 4099 };
 
 // "22:28-30,32" -> the verses joined, with "..." where some are skipped.
 export function T(book, ref) {
@@ -26,6 +29,8 @@ export function T(book, ref) {
       // A psalm's printed heading ("A Psalm of David", a Hebrew letter) is not part of the verse to be read aloud.
       text.push(book === 'Psalms' ? t.replace(/^\([^)]*\)\s*/, '').replace(/^[A-Z]{3,}\.\s+(?=[A-Z])/, '') : t);
     }
+    // The printers' notes after some letters ("Written to the Romans from Corinthus...") are not part of the verse.
+    for (let i = 0; i < text.length; i++) text[i] = text[i].replace(/\s*\(Written [^)]*\)\s*$/, '');
     // Softened for children: John 21:7 explains that Peter was stripped for work.
     for (let i = 0; i < text.length; i++) text[i] = text[i].replace(' (for he was naked,)', '');
     out += (prev !== null && a !== prev + 1 ? ' ... ' : out ? ' ' : '') + text.join(' ');
@@ -50,7 +55,7 @@ function check(id, s, beats) {
     actions.push(...(g.do || []), ...(g.each || []));
     for (const k of [g.to, ...(g.visit || []), g.get?.[0], g.ring?.[0]]) if (k && !known(k)) bad(`goal names unknown ${k}`);
     if (g.who && !people.includes(g.who)) bad(`goal names unknown person ${g.who}`);
-    if (g.act && (!['sling', 'bow', 'strike', 'push', 'wrestle', 'roll', 'haul', 'raise', 'smite', 'build', 'hammer', 'draw', 'lower', 'dip'].includes(g.act[0]) || !(people.includes(g.act[1]) || places.includes(g.act[1]) || g.act[1] in (s.beasts || {})))) bad(`bad action goal ${g.act}`);
+    if (g.act && (!['sling', 'bow', 'strike', 'push', 'wrestle', 'roll', 'haul', 'raise', 'smite', 'build', 'hammer', 'draw', 'lower', 'basket', 'dip'].includes(g.act[0]) || !(people.includes(g.act[1]) || places.includes(g.act[1]) || g.act[1] in (s.beasts || {})))) bad(`bad action goal ${g.act}`);
   }
   for (const action of actions) {
     const [verb, a, b] = action;

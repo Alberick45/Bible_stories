@@ -15,12 +15,14 @@ const City := preload("res://scripts/city.gd")
 const Egypt := preload("res://scripts/egypt.gd")
 const Exodus := preload("res://scripts/exodus.gd")
 const Fauna := preload("res://scripts/fauna.gd")
+const Paradise := preload("res://scripts/paradise.gd")
 const Multitude := preload("res://scripts/multitude.gd")
 const Sfx := preload("res://scripts/sfx.gd")
 const ActionPlay := preload("res://scripts/action.gd")
 const Walls := preload("res://scripts/walls.gd")
 const Roads := preload("res://scripts/roads.gd")
 const Bake := preload("res://scripts/bake.gd")
+const Royal := preload("res://scripts/royal.gd")
 
 var spec: Dictionary = {}
 var places: Dictionary = {}          # key -> Node3D (its position is the place)
@@ -45,7 +47,7 @@ func build(ch: Node, scene: Dictionary) -> void:
 			at = Kit.ground(Vector3(float(p[1]), 0, float(p[2])))
 		if String(p[0]) == "ship" or String(p[0]) == "fish" or String(p[0]) == "sea" or String(p[0]) == "calm":          # afloat, exactly where the scene says
 			at = Vector3(float(p[1]), Kit.Terrain.WATER_LEVEL, float(p[2]))
-		if String(p[0]) == "seal" or String(p[0]) == "star" or String(p[0]) == "stable":          # exactly where the scene says, on the ground
+		if String(p[0]) == "seal" or String(p[0]) == "star" or String(p[0]) == "stable" or String(p[0]) == "goldstreet" or String(p[0]) == "newcity":          # exactly where the scene says, on the ground
 			at = Kit.ground(Vector3(float(p[1]), 0, float(p[2])))
 		var node := Node3D.new()
 		node.position = at
@@ -66,13 +68,17 @@ func build(ch: Node, scene: Dictionary) -> void:
 		var from := at_place(String(s[0])) + Vector3(float(s[1]), 0, float(s[2]))
 		ch.player.global_position = Kit.ground(from) + Vector3(0, 0.4, 0)
 		ch.player.yaw = Kit.yaw_to(from, at_place(String(s[0])))
+	_clear_trees()
 	_wall_in()
 	_roads()
+	_plant_heaven()
 
 ## Walls round the towns, villages and royal houses, opening wherever they would run over anything else in the scene.
 const WALLED := {"village": [23.0, 2.4, false], "town": [25.0, 5.5, true], "hall": [13.0, 4.0, false], "temple": [16.0, 4.0, false]}
 
 func _wall_in() -> void:
+	if bool(_ch.theme.get("heaven", false)):
+		return
 	var all: Dictionary = spec.get("places", {})
 	for key: String in all:
 		var kind := String(all[key][0])
@@ -94,6 +100,8 @@ func _wall_in() -> void:
 const ROADED := ["village", "town", "hall", "temple", "palace", "gate", "camp", "market", "wall"]
 
 func _roads() -> void:
+	if bool(_ch.theme.get("heaven", false)):
+		return
 	var all: Dictionary = spec.get("places", {})
 	var spots: Array = []
 	for key: String in all:
@@ -110,6 +118,45 @@ func _roads() -> void:
 		var reach := 30.0 if kind == "town" or kind == "wall" else (26.0 if kind == "village" else 11.0)
 		n += 1
 		Roads.lay(_ch, at + toward.normalized() * reach, Vector3.ZERO, 3.4, spots, 11 + n)
+
+## "Either side of the river was there the tree of life" (Revelation 22:2): gardens fill the land of heaven, leaving the
+## street, the buildings and the ways between them open.
+func _plant_heaven() -> void:
+	if not bool(_ch.theme.get("heaven", false)):
+		return
+	var all: Dictionary = spec.get("places", {})
+	var stand := Vector2(_ch.player.global_position.x, _ch.player.global_position.z)
+	var keep: Array = [[stand, stand, 8.0]]
+	for key: String in all:
+		var kind := String(all[key][0])
+		var at3 := at_place(key)
+		var at := Vector2(at3.x, at3.z)
+		var opts: Dictionary = all[key][3] if (all[key] as Array).size() > 3 else {}
+		if kind == "goldstreet":
+			var half := Vector2(0, float(opts.get("long", 60.0)) * 0.5)
+			keep.append([at - half, at + half, 9.0])
+		else:
+			keep.append([at, at, float(CLEARED.get(kind, 6.0))])
+		keep.append([stand, at, 4.0])          # the way there, and a clear view of it
+	Paradise.heaven(_ch, keep, hash(_ch.theme_id))
+
+## Great buildings are cleared of trees that would grow up through their floors and roofs.
+const CLEARED := {"hall": 12.0, "palace": 16.0, "temple": 14.0, "newcity": 24.0, "goldstreet": 12.0, "throne": 12.0, "prison": 6.0, "gate": 8.0, "market": 8.0}
+
+func _clear_trees() -> void:
+	var all: Dictionary = spec.get("places", {})
+	var grove: Node3D = _ch.trees_root
+	if grove == null:
+		return
+	for key: String in all:
+		var kind := String(all[key][0])
+		if not CLEARED.has(kind):
+			continue
+		var at := at_place(key)
+		for tree: Node in grove.get_children():
+			var p: Vector3 = (tree as Node3D).position
+			if Vector2(p.x - at.x, p.z - at.z).length() < float(CLEARED[kind]):
+				tree.queue_free()
 
 func at_place(key: String) -> Vector3:
 	if key == "peak" and not Kit.Terrain.mountain.is_empty():
@@ -985,6 +1032,18 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 				var p := Vector3(cos(a) * r, 0, sin(a) * r)
 				p.y = Kit.Terrain.height(n.position.x + p.x, n.position.z + p.z) - n.position.y
 				City.house(n, p, -a - PI * 0.5, i)
+			var green := Node3D.new()          # date palms between the houses, and the town well off to one side
+			n.add_child(green)
+			for i in count / 2:
+				var a := (i * 2.0 + 1.0) * TAU / count
+				var out := float(o.get("r", 13.0)) + 4.0 + (i % 2) * 2.0
+				var q := Vector3(cos(a) * out, 0, sin(a) * out)
+				var ground := Kit.Terrain.height(n.position.x + q.x, n.position.z + q.z)
+				if ground > Kit.Terrain.WATER_LEVEL + 0.6:
+					Royal.palm(green, Vector3(q.x, ground - n.position.y, q.z), i)
+			Bake.merge(green)
+			var side := float(o.get("r", 13.0)) * 0.6
+			City.well(n, Vector3(side * 0.8, 0, side * 0.6))
 		"wall":          # a great city's two walls, one inside the other, each with a gate; every block can fall
 			var r := float(o.get("r", 14.0))
 			for ring: Array in [[r, 6.2], [r + 4.5, 4.2]]:
@@ -1004,27 +1063,10 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 			for i in int(o.get("houses", 5)):
 				var a := i * 1.3
 				City.house(n, Vector3(cos(a) * r * 0.5, 0, sin(a) * r * 0.5), -a, i)
-		"hall":          # a king's house: floor, columns, a throne on steps
-			Props.box(n, Vector3(14, 0.2, 12), Vector3(0, 0.1, 0), Color("b7a27a"))
-			for x in [-6.0, 6.0]:
-				for z in [-5.0, -1.6, 1.8, 5.0]:
-					_column(n, Vector3(x, 0, z), 4.6, Color("d8c49a"))
-			Props.box(n, Vector3(13, 0.4, 1.0), Vector3(0, 4.8, -5.0), Color("a5432f"))
-			for i in 3:
-				Props.box(n, Vector3(4.0 - i * 0.8, 0.25, 2.2 - i * 0.4), Vector3(0, 0.32 + i * 0.24, -4.4), Color("c9b48a"))
-			var gold := Props.mat(Color("e0b43a"), 0.3, 0.5)
-			Props.box(n, Vector3(1.1, 0.5, 0.8), Vector3(0, 1.25, -4.6), Color.WHITE).material_override = gold
-			Props.box(n, Vector3(1.1, 1.6, 0.18), Vector3(0, 1.9, -5.0), Color.WHITE).material_override = gold
-		"temple":          # the house of the Lord: steps, stone walls, gold doors, two bronze pillars
-			for i in 3:
-				Props.box(n, Vector3(15 - i, 0.35, 18 - i), Vector3(0, 0.17 + i * 0.35, -2), Color("d9d2c0"))
-			Props.box(n, Vector3(9, 7, 0.6), Vector3(0, 4.5, -8), Color("e6dfcc"))
-			for x in [-4.5, 4.5]:
-				Props.box(n, Vector3(0.6, 7, 9), Vector3(x, 4.5, -3.8), Color("e6dfcc"))
-				Props.box(n, Vector3(3.0, 7, 0.6), Vector3(x * 0.68, 4.5, 0.6), Color("e6dfcc"))
-				_column(n, Vector3(x * 0.55, 1.0, 2.4), 6.0, Color("b5803a"))
-			Props.box(n, Vector3(10, 0.6, 10), Vector3(0, 8.3, -3.8), Color("c9b48a"))
-			Props.box(n, Vector3(3.0, 4.6, 0.15), Vector3(0, 3.35, 0.45), Color.WHITE).material_override = Props.mat(Color("e0b43a"), 0.3, 0.45)
+		"hall":          # a king's house, open at the front
+			Royal.palace(n)
+		"temple":          # the house of the Lord (royal.gd)
+			Royal.temple(n)
 		"pillars":          # a Philistine house of worship, open at the front: two wooden pillars on stone bases, close enough for one man to reach both, hold up a roof full of people
 			var stone := Color("b7a27a")
 			var timber := Color("7a5230")
@@ -1076,6 +1118,75 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 			warm.omni_range = 11.0
 			warm.position = Vector3(0, 3.8, 2.5)
 			n.add_child(warm)
+		"prison":          # a cell open toward the camera: three stone walls, and barred doors that can swing down
+			var rock := Color("8d8578")
+			Props.box(n, Vector3(8.0, 0.12, 6.0), Vector3(0, 0.06, 0), rock.darkened(0.25))
+			Walls.block(n, Vector3(8.0, 3.6, 0.6), Vector3(0, 1.8, -3.0), 0.0, rock)
+			for x: float in [-4.0, 4.0]:
+				Walls.block(n, Vector3(0.6, 3.6, 6.0), Vector3(x, 1.8, 0), 0.0, rock.darkened(0.1))
+			for side: float in [-1.0, 1.0]:
+				var door := Node3D.new()
+				door.position = Vector3(side * 2.8, 0, 3.0)
+				n.add_child(door)
+				for i in 5:
+					Props.box(door, Vector3(0.09, 2.8, 0.09), Vector3(-0.9 + i * 0.45, 1.4, 0), Color("3a3a40"))
+				for y: float in [0.3, 2.6]:
+					Props.box(door, Vector3(2.1, 0.1, 0.1), Vector3(0, y, 0), Color("3a3a40"))
+				_falls(door)
+			var torch := OmniLight3D.new()
+			torch.light_color = Color(1.0, 0.75, 0.45)
+			torch.light_energy = 1.2
+			torch.omni_range = 7.0
+			torch.position = Vector3(0, 2.8, 0)
+			n.add_child(torch)
+		"sheet":          # a great sheet let down by its four corners, full of all manner of creatures
+			Props.box(n, Vector3(7.0, 0.12, 7.0), Vector3(0, 4.0, 0), Color("f6f3ea"))
+			for x: float in [-3.4, 3.4]:
+				for z: float in [-3.4, 3.4]:
+					Props.box(n, Vector3(0.07, 6.0, 0.07), Vector3(x, 7.0, z), Color("e8d9a8"))
+			for i in 14:
+				var fur := Color.from_hsv(fposmod(i * 0.23, 1.0), 0.35, 0.65)
+				var at := Vector3(-2.6 + (i % 5) * 1.3, 4.35, -2.2 + (i / 5) * 1.7)
+				Props._blob(n, at, Vector3(0.42, 0.3, 0.55), Props.mat(fur, 0.9))
+				Props._blob(n, at + Vector3(0, 0.3, 0.45), Vector3(0.2, 0.2, 0.2), Props.mat(fur.darkened(0.1), 0.9))
+		"lampstands":          # seven golden candlesticks in a half circle
+			for i in 7:
+				var a := PI * (0.12 + i * 0.127)
+				var at := Vector3(cos(a) * 5.5, 0, -sin(a) * 4.0)
+				_column(n, at, 1.8, Color("e0b23c")).scale = Vector3(0.3, 1.0, 0.3)
+				var flame := Props._blob(n, at + Vector3(0, 2.05, 0), Vector3(0.16, 0.28, 0.16), Props.mat(Color("ffd070"), 0.4, 2.5))
+				flame.visible = true
+			var glow := OmniLight3D.new()
+			glow.light_color = Color(1.0, 0.85, 0.55)
+			glow.light_energy = 2.0
+			glow.omni_range = 14.0
+			glow.position = Vector3(0, 3.0, -1.0)
+			n.add_child(glow)
+		"throne":          # steps, a golden seat filled with light, a rainbow round about it and a sea like glass before it
+			for i in 3:
+				Props.box(n, Vector3(9.0 - i * 2.0, 0.4, 6.0 - i * 1.4), Vector3(0, 0.2 + i * 0.4, 0), Color("f4efe2"))
+			Props.box(n, Vector3(2.4, 0.5, 1.6), Vector3(0, 1.5, -0.4), Color("e0b23c"))
+			Props.box(n, Vector3(2.4, 3.2, 0.4), Vector3(0, 3.0, -1.2), Color("e0b23c"))
+			Props._blob(n, Vector3(0, 2.7, -0.5), Vector3(0.9, 1.2, 0.5), Props.mat(Color("fff6d8"), 0.3, 3.0))
+			var bands: Array[Color] = [Color("e8534a"), Color("f29b3a"), Color("f4d94a"), Color("5ec26a"), Color("4aa3e0"), Color("6a5ad0"), Color("a65ac8")]
+			for i in bands.size():
+				for k in 24:
+					var a := PI * (k + 0.5) / 24.0
+					var r := 7.0 - i * 0.28
+					var bit := Props.box(n, Vector3(0.28, r * PI / 23.0, 0.2), Vector3(cos(a) * r, sin(a) * r + 0.3, -2.2), bands[i])
+					bit.material_override = Props.mat(bands[i], 0.4, 0.9)
+					bit.rotation.z = a
+			Props.box(n, Vector3(16.0, 0.06, 7.0), Vector3(0, 0.05, 7.5), Color("bfe4f0"))
+			var shine := OmniLight3D.new()
+			shine.light_color = Color(1.0, 0.93, 0.7)
+			shine.light_energy = 3.0
+			shine.omni_range = 22.0
+			shine.position = Vector3(0, 4.0, 1.5)
+			n.add_child(shine)
+		"newcity":          # the holy city (royal.gd)
+			Royal.city(n)
+		"goldstreet":          # its street of gold, the river of life and the trees of life
+			Royal.street(n, float(o.get("long", 60.0)))
 		"tabernacle":
 			Exodus.fence(n, Vector3.ZERO, 16.0, 22.0)
 			Props.tent(n, Vector3(0, 0, -5), PI, Color("8a4a6a"))
@@ -1137,9 +1248,7 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 			Kit.pit(n, Vector3.ZERO)
 			_reground(n)
 		"gate":
-			for x in [-2.6, 2.6]:
-				Props.box(n, Vector3(2.2, 5.6, 2.0), Vector3(x, 2.8, 0), Color("a8946a"))
-			Props.box(n, Vector3(7.4, 1.2, 2.0), Vector3(0, 6.2, 0), Color("98845c"))
+			Royal.gate(n)
 		"market":
 			for i in 4:
 				var a := i * TAU / 4.0
@@ -1147,7 +1256,7 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 		"feast":
 			City.feast(n, Vector3.ZERO, 0.0)
 		"palace":
-			Egypt.palace(n, Vector3.ZERO, 0.0)
+			Royal.palace(n, 1.35)
 			_reground(n)
 
 func _column(n: Node3D, at: Vector3, high: float, col: Color) -> Node3D:

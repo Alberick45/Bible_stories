@@ -108,7 +108,7 @@ const voices = { ...CHARACTER_CONFIG, ...extraCfg,
   jonah: { voice: 'am_liam', speed: 0.95 }, micah: { voice: 'am_eric', speed: 0.9 }, habakkuk: { voice: 'am_michael', speed: 0.92 }, haggai: { voice: 'am_fenrir', speed: 0.92 },
   zechariah: { voice: 'am_liam', speed: 0.9 }, malachi: { voice: 'am_michael', speed: 0.86 },
   jesus: { voice: 'am_michael', speed: 0.84 }, angel: { voice: 'am_echo', speed: 0.9 }, mary: { voice: 'af_bella', speed: 0.93 }, martha: { voice: 'af_bella', speed: 0.95 },
-  peter: { voice: 'am_fenrir', speed: 0.93 }, john: { voice: 'am_liam', speed: 0.9 }, thomas: { voice: 'am_eric', speed: 0.92 }, woman: { voice: 'af_bella', speed: 0.96 }, 'wise man': { voice: 'am_fenrir', speed: 0.9 } };
+  peter: { voice: 'am_fenrir', speed: 0.93 }, john: { voice: 'am_liam', speed: 0.9 }, thomas: { voice: 'am_eric', speed: 0.92 }, paul: { voice: 'am_eric', speed: 0.94 }, stephen: { voice: 'am_liam', speed: 0.93 }, philip: { voice: 'am_liam', speed: 0.95 }, ananias: { voice: 'am_michael', speed: 0.9 }, james: { voice: 'am_eric', speed: 0.9 }, woman: { voice: 'af_bella', speed: 0.96 }, 'wise man': { voice: 'am_fenrir', speed: 0.9 } };
 for (const c of BOOKS) {
   order.push(c.id);
   chapters[c.id] = c.beats.map((b) => {

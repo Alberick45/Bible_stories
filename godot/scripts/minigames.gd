@@ -19,7 +19,7 @@ const WORDS: Array[String] = ["ark", "god", "sea", "son", "man", "king", "lamb",
 	"angel", "bread", "water", "stone", "house", "light", "earth", "heart", "sword", "crown", "river", "sheep", "camel", "altar", "peace", "faith", "night", "field",
 	"temple", "garden", "heaven", "mother", "father", "people", "prayer", "scroll", "famine", "spirit", "mountain", "shepherd", "prophet", "brother", "children", "covenant"]
 const SPEAKERS: Array[String] = ["God", "Moses", "David", "Joshua", "Elijah", "Ruth", "Daniel", "Solomon", "Esther", "Isaiah", "Jeremiah", "Job"]
-const BOOKS: Array[String] = ["Genesis", "Exodus", "Numbers", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "Esther", "Job", "Psalms", "Proverbs", "Isaiah", "Jeremiah", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Jonah", "Micah", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John"]
+const BOOKS: Array[String] = ["Genesis", "Exodus", "Numbers", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "Esther", "Job", "Psalms", "Proverbs", "Isaiah", "Jeremiah", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Jonah", "Micah", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "Jude", "Revelation"]
 
 var rounds: Array = []
 var index := 0

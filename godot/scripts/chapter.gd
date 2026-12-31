@@ -206,8 +206,9 @@ func _ready() -> void:
 	_build_terrain()
 	_build_water()
 	_build_grass()
-	preload("res://scripts/scenery.gd").clutter(self, theme, hash(id))
-	_build_trees()
+	if not bool(theme.get("heaven", false)):          # the holy city has no wild rocks or scrub: it sets out its own gardens
+		preload("res://scripts/scenery.gd").clutter(self, theme, hash(id))
+		_build_trees()
 	_build_fauna()
 	Sfx.add_wind(self, theme["wind"])
 	_build_voice()
@@ -240,7 +241,7 @@ func _ready() -> void:
 		tc.set_script(TouchControls)
 		tc.player = player
 		add_child(tc)
-	hud.set_title(GameState.title_of(id))
+	hud.set_title(GameState.shown_title(id))
 	hud.advance_requested.connect(_next_beat)
 	hud.skip_requested.connect(_skip_intro)
 	hud.action_requested.connect(player.do_action)
@@ -269,6 +270,8 @@ func _ready() -> void:
 	add_child(sky)
 	sky.setup(self, START_HOUR.get(id, float(look.get("hour", 9.0))))
 	sky.enabled = true
+	if bool(theme.get("heaven", false)):
+		sky.set_weather("clear")          # "and there shall be no night there"
 
 	var path := "res://scripts/chapters/%s.gd" % id
 	if ResourceLoader.exists(path):
@@ -328,7 +331,7 @@ func _after_goal(wait: float) -> void:
 		wait = 3.8          # time to see it happen: the pillars fall, the stone rolls, before any quiz or next verse
 	no_rest = false
 	await get_tree().create_timer(wait).timeout
-	if not carry_on and sky.BibleCal.rests(theme_id) and GameState.cal_set and beat_index + 1 < beats.size() and not _ending:
+	if not carry_on and not bool(theme.get("heaven", false)) and sky.BibleCal.rests(theme_id) and GameState.cal_set and beat_index + 1 < beats.size() and not _ending:
 		await _rest()
 	_next_beat()
 
@@ -865,9 +868,12 @@ func _build_trees() -> void:
 		tree.position = p
 		tree.rotation.y = _rng.randf() * TAU
 		trees_root.add_child(tree)
+	if GARDEN_WORLD.has(theme_id):
+		preload("res://scripts/paradise.gd").eden(trees_root, hash(theme_id))
 
 const WILD := ["lion", "bear", "wolf", "tiger", "fox", "rhino", "elephant", "giraffe", "zebra", "buffalo", "antelope", "deer", "ostrich"]
 const TAME_WORLD := ["creation", "eden", "noah"]
+const GARDEN_WORLD := ["creation", "eden"]          # planted as a paradise, beyond the ordinary trees
 
 func _build_fauna() -> void:
 	fauna_root = Node3D.new()
@@ -943,7 +949,11 @@ func _next_beat() -> void:
 		_since_game += 1
 		player.movement_enabled = false
 		hud.hide_goal()
-		var vlen := _play_voice_file(b.get("file", ""))
+		var vlen := 0.0
+		if TranslationServer.get_locale().begins_with("en"):
+			vlen = _play_voice_file(b.get("file", ""))
+		else:
+			voice.stop()          # the recordings are in English; the system voice can read the other languages
 		hud.show_narration(b["character"], b["text"], vlen)
 		_awaiting_auto = true
 		_beat_age = 0.0
@@ -970,7 +980,7 @@ func _end_chapter() -> void:
 	voice.stop()
 	hud.hide_goal()
 	hud.hide_narration()
-	hud.show_day("Chapter Complete", GameState.title_of(GameState.current_chapter))
+	hud.show_day(tr("Chapter Complete"), GameState.shown_title(GameState.current_chapter))
 	await get_tree().create_timer(2.8).timeout
 	await hud.fade_out(1.2).finished
 	for c in get_children():          # the on-screen joystick would steal taps meant for the quiz
