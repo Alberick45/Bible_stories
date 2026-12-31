@@ -7,6 +7,8 @@ Audit date: 2026-12-12. This is a engineering review of what is in the repositor
 | Content | Source | Licence | Attribution needed? | Status |
 |---|---|---|---|---|
 | Scripture text | King James Version | Public domain in the United States. In the United Kingdom the KJV is under a perpetual Crown letters patent (right to print is held by the Crown's patentee). | No (we credit it anyway) | OK for a US/worldwide download. **Action:** if you target the UK, ask the Crown patentee or note the restriction. Do not mix in NIV/ESV/NKJV/NLT or other modern versions, they are copyrighted. |
+| French, Spanish and Portuguese scripture | Louis Segond 1910, Reina-Valera 1909, Bíblia Portuguesa Mundial (ebible.org) | Public domain | No (credited) | OK. |
+| Asante Twi scripture (`godot/data/lang/tw.json`) | Biblica® Open Asante Twi (Wɔnhia ɛho kwamma nwoma Asante Twi Nkwa Asɛm™), © 1996, 2020 Biblica, Inc. (ebible.org `twiasante`) | **CC BY-SA 4.0** | **Yes** | Credited in the Credits screen. The text is unaltered; keep it so, and keep the file under CC BY-SA. "Biblica" is their trademark. |
 | Story beats, goals and interludes | Written for this project | Ours | No | OK. Beats quote the KJV verbatim. |
 | Kenney Nature Kit, Fantasy Town Kit | kenney.nl | CC0 | No (credited) | OK. Licence files kept in the asset folders. |
 | Quaternius: Stylized Nature MegaKit, Medieval Village MegaKit (Standard/free versions), Animated Animals, Book, Open Book, Universal Base Characters, crops, food, items | quaternius.com | CC0 | No (credited) | OK. **Action:** keep each pack's original licence file in its folder (only some currently have one). Make sure no PRO/paid file was copied in by mistake: the free packs say "Standard" in their licence. |

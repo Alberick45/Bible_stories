@@ -1,5 +1,8 @@
 # Roadmap: Gap Audit, Beat Lists, Ship-Ready Checklist
 
+> **Now (2026-12-31): Genesis to Revelation is playable (222 chapters) in five languages.** What is built and what is left is
+> in `docs/PROGRESS.md`. Everything below is the earlier plan, kept for reference.
+
 > The sections about the web build (`legacy/`) are history: that build has been removed and the Godot game has passed this plan.
 
 > **Target: Genesis (1–50) complete in the Godot build by 2026-12-31.** Last updated 2026-12-11. The Godot port (`godot/`) is now the main build; sections 1–4 below are the original web-build audit and are kept for reference.

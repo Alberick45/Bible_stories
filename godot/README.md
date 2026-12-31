@@ -165,8 +165,19 @@ It writes `build/BibleGame-windows.zip` (preset in `export_presets.cfg`).
 - **Roads** (`scripts/roads.gd`) run from settlements to the middle of the land, with trees, and grass cleared off them.
 - **More story actions**: `['bow', place, [who stays standing]]`, `['stand']`, `['go', place, [companions]]`, `['toss', place]`; place kinds `furnace`, `ship`, `fish`, `belly`, `sea`.
 
+## Royal and heavenly places
+`scripts/royal.gd` builds the palace (`hall`, `palace`), the temple, the city gate, date palms, and for Revelation the holy
+city (`newcity`), the street of gold with the river and trees of life (`goldstreet`); `stage.gd` also has `throne`,
+`lampstands`, `prison` and `sheet`. A chapter whose look sets `heaven: true` has clear weather, no night rest, no roads,
+walls or wild scrub. Trees are cleared from under large buildings (`CLEARED` in `stage.gd`). Homes (`city.gd`) have flat
+roofs. `scripts/creatures.gd` builds the camel, hare and birds.
+
+## Languages
+See `../docs/LANGUAGES.md`. `scripts/lang.gd` loads the chosen language into Godot's `TranslationServer`; wrap any new
+formatted text in `tr()` and add it to `data/lang/ui.json`.
+
 ## Action moments
 
 `scripts/action.gd` lets the player do a deed themselves: `sling` and `bow` (aim, then click, tap, S or Space; the third
-try always strikes), and `strike`, `push`, `wrestle`, `roll`, `haul`, `raise`, `smite`, `build`, `hammer`, `draw`, `lower`, `dip` (press again and again). In a chapter's `goals`:
+try always strikes), and `strike`, `push`, `wrestle`, `roll`, `haul`, `raise`, `smite`, `build`, `hammer`, `draw`, `lower`, `dip`, `basket` (press again and again). In a chapter's `goals`:
 `{ act: ['sling', 'goliath'], do: [...] }`. Animals that are wild after Eden roam only in Creation, Eden and Noah.
