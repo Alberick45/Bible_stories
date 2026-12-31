@@ -1,6 +1,7 @@
 extends RefCounted
 ## Procedural animals built from primitives (no model files needed). All face +Z with origin on the ground.
 
+const Creatures := preload("res://scripts/creatures.gd")
 const AnimalScript := preload("res://scripts/animal.gd")
 const Models := preload("res://scripts/models.gd")
 
@@ -110,19 +111,19 @@ static func create(species: String) -> Node3D:
 		"sheep": _sheep(root)
 		"cow": _cow(root)
 		"deer": _deer(root)
-		"dove": _dove(root)
+		"dove": Creatures.bird(root, Color("f4f2ee"), Color("e8e8ec"), 1.4, 1.2)
 		"horse": _horse(root)
 		"zebra": _zebra(root)
 		"giraffe": _giraffe(root)
 		"elephant": _elephant(root)
-		"camel": _camel(root)
+		"camel": Creatures.camel(root)
 		"goat": _goat(root)
-		"rabbit": _rabbit(root)
+		"rabbit": Creatures.hare(root)
 		"fox": _fox(root)
 		"bear": _bear(root)
 		"wolf": _wolf(root)
-		"eagle": _bird(root, Color("5a3f28"), Color("6e4e30"), 3.2, 24.0, 0.75)
-		"raven": _bird(root, Color("1c1c24"), Color("2a2a34"), 1.6, 14.0, 1.3)
+		"eagle": Creatures.bird(root, Color("5a3f28"), Color("6e4e30"), 3.2, 0.75)
+		"raven": Creatures.bird(root, Color("1c1c24"), Color("2a2a34"), 1.6, 1.3)
 		"ostrich": _ostrich(root)
 		_: _sheep(root)
 	return root
@@ -208,14 +209,6 @@ static func _elephant(r: Node3D) -> void:
 	_part(r, _cyl(0.1, 0.22, 1.5), hp + Vector3(0, -0.55, 0.65), grey, Vector3(deg_to_rad(18), 0, 0))
 	_part(r, _cyl(0.07, 0.1, 0.5), hp + Vector3(0, -1.25, 0.82), grey, Vector3(deg_to_rad(40), 0, 0))
 
-static func _camel(r: Node3D) -> void:
-	var sand := Color("c9a060")
-	var m := _quad(r, {"body": sand, "leg": Color("b48e50"), "legl": 1.3, "legr": 0.07, "br": 0.5, "bl": 1.7, "neck": 1.2, "neck_ang": 55.0,
-		"head_r": 0.17, "head_len": 1.7, "ears": "short", "tail": "thin", "tail_col": Color("8a6a38"), "speed": 1.5, "radius": 16.0})
-	var by: float = m["by"]
-	_ellipsoid(r, 0.38, Vector3(0.85, 1.1, 0.95), Vector3(0, by + 0.55, 0.35), sand.darkened(0.06))
-	_ellipsoid(r, 0.34, Vector3(0.85, 1.05, 0.95), Vector3(0, by + 0.5, -0.45), sand.darkened(0.06))
-
 static func _goat(r: Node3D) -> void:
 	var m := _quad(r, {"body": Color("e6dfd2"), "leg": Color("8a7a66"), "legl": 0.55, "legr": 0.04, "br": 0.3, "bl": 1.5, "neck": 0.35, "neck_ang": 45.0,
 		"head_r": 0.12, "head_len": 1.6, "ears": "short", "tail": "thin", "speed": 1.8, "radius": 12.0})
@@ -223,18 +216,6 @@ static func _goat(r: Node3D) -> void:
 	for s in [-1, 1]:
 		_part(r, _cyl(0.01, 0.03, 0.34), hp + Vector3(0.06 * s, 0.2, -0.04), Color("4a3a2a"), Vector3(deg_to_rad(-35), 0, deg_to_rad(-12 * s)))
 	_part(r, _cyl(0.0, 0.035, 0.18), hp + Vector3(0, -0.14, 0.2), Color("e6dfd2"))  # beard
-
-static func _rabbit(r: Node3D) -> void:
-	var fur := Color("a89880")
-	_ellipsoid(r, 0.22, Vector3(0.8, 0.85, 1.3), Vector3(0, 0.26, 0), fur)
-	_ellipsoid(r, 0.15, Vector3.ONE, Vector3(0, 0.36, 0.27), fur)
-	for s in [-1, 1]:
-		_ellipsoid(r, 0.05, Vector3(0.5, 3.0, 0.9), Vector3(0.06 * s, 0.6, 0.27), fur)
-		_leg(r, Vector3(0.1 * s, 0.14, -0.1), 0.14, 0.04, fur, r.legs)
-		_leg(r, Vector3(0.08 * s, 0.14, 0.14), 0.14, 0.03, fur, r.legs)
-	_ellipsoid(r, 0.07, Vector3.ONE, Vector3(0, 0.3, -0.3), Color("f4f0e8"))
-	r.speed = 2.6
-	r.radius = 9.0
 
 static func _fox(r: Node3D) -> void:
 	var m := _quad(r, {"body": Color("c8622a"), "belly": Color("f2e6d2"), "leg": Color("3a2a22"), "legl": 0.4, "legr": 0.04, "br": 0.22, "bl": 1.7,
@@ -260,25 +241,6 @@ static func _ostrich(r: Node3D) -> void:
 	_part(r, _cyl(0.0, 0.03, 0.12), Vector3(0, 2.44, 0.6), Color("e8c060"), Vector3(deg_to_rad(90), 0, 0))
 	r.speed = 2.6
 	r.radius = 16.0
-
-## Flying bird: body colour, wing colour, scale, (unused span), flap-rate factor.
-static func _bird(r: Node3D, body: Color, wing: Color, sc: float, _span: float, flap: float) -> void:
-	var h := Node3D.new()
-	h.scale = Vector3.ONE * sc
-	r.add_child(h)
-	_ellipsoid(h, 0.13, Vector3(0.8, 0.8, 1.6), Vector3.ZERO, body)
-	_ellipsoid(h, 0.07, Vector3.ONE, Vector3(0, 0.05, 0.2), body.lightened(0.1))
-	_part(h, _cyl(0.0, 0.025, 0.07), Vector3(0, 0.03, 0.28), Color("d8a038"), Vector3(deg_to_rad(90), 0, 0))
-	_part(h, _box(0.12, 0.02, 0.22), Vector3(0, 0, -0.26), body.darkened(0.1))
-	for s in [-1, 1]:
-		var pivot := Node3D.new()
-		pivot.position = Vector3(0.07 * s, 0.04, 0)
-		h.add_child(pivot)
-		_part(pivot, _box(0.6, 0.015, 0.24), Vector3(0.3 * s, 0, 0), wing)
-		r.wings.append(pivot)
-	r.is_bird = true
-	r.radius = 22.0
-	r.flap = flap
 
 static func _lion(r: Node3D) -> void:
 	var tan := Color("c99a52")
@@ -343,23 +305,4 @@ static func _deer(r: Node3D) -> void:
 		_leg(r, p, 1.0, 0.045, Color("6b4a28"), r.legs)
 	_ellipsoid(r, 0.08, Vector3(0.8, 1.2, 0.8), Vector3(0, 1.35, -0.85), belly)
 	r.speed = 2.2
-	r.radius = 16.0
-
-static func _dove(r: Node3D) -> void:
-	var white := Color("f7f7f2")
-	# Built at 2.2x so a flying dove is clearly visible from the ground.
-	var h := Node3D.new()
-	h.scale = Vector3.ONE * 2.2
-	r.add_child(h)
-	_ellipsoid(h, 0.13, Vector3(0.8, 0.8, 1.6), Vector3.ZERO, white)
-	_ellipsoid(h, 0.07, Vector3.ONE, Vector3(0, 0.05, 0.2), white)
-	_part(h, _cyl(0.0, 0.02, 0.06), Vector3(0, 0.04, 0.28), Color("e8a24a"), Vector3(deg_to_rad(90), 0, 0))
-	_part(h, _box(0.12, 0.02, 0.2), Vector3(0, 0, -0.25), white)
-	for s in [-1, 1]:
-		var pivot := Node3D.new()
-		pivot.position = Vector3(0.07 * s, 0.04, 0)
-		h.add_child(pivot)
-		_part(pivot, _box(0.5, 0.015, 0.22), Vector3(0.25 * s, 0, 0), white)
-		r.wings.append(pivot)
-	r.is_bird = true
 	r.radius = 16.0

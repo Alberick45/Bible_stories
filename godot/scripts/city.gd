@@ -31,8 +31,6 @@ static func _disc(parent: Node3D, r: float, h: float, y: float, col: Color) -> v
 	m.material_override = Props.mat(col, 1.0)
 	parent.add_child(m)
 
-const TALL := 1.5          # storeys stretched so that a grown person stands well under the eaves
-
 ## Stands a house on the highest ground it covers, on a stone footing that reaches the lowest, so it never sinks into a slope.
 static func _seat(h: Node3D, half: float) -> void:
 	var at := h.global_position
@@ -48,58 +46,65 @@ static func _seat(h: Node3D, half: float) -> void:
 		var deep := high - low + 0.6
 		Walls.block(h, Vector3(half * 2.0, deep, half * 2.0), Vector3(0, -deep * 0.5 + 0.05, 0), 0.0, Color("8d7d62"))
 
-## A house assembled from Kenney Fantasy Town wall and roof pieces. Door and windows face +z like the box house. Returns false if the
-## models are missing.
-static func _house_models(h: Node3D, seed_i: int) -> bool:
-	if not (Models.has("wall") and Models.has("wall-door") and Models.has("wall-window-small") and Models.has("roof-gable")):
-		return false
-	var cell := 2.2
-	var nx := 3 if seed_i % 3 == 0 else 2
-	var nz := 2
-	var w := nx * cell
-	var d := nz * cell
-	for i in nx:                                       # front (door + windows) and back
-		var x := -w * 0.5 + cell * (i + 0.5)
-		var front := "wall-door" if i == (seed_i % nx) else "wall-window-small"
-		var f := Models.spawn(h, front, Vector3(x, 0.0, d * 0.5), 0.0, PI * 0.5, Models.house_fix)
-		var b := Models.spawn(h, "wall", Vector3(x, 0.0, -d * 0.5), 0.0, PI * 0.5, Models.house_fix)
-		for m in [f, b]:
-			(m as Node3D).scale = Vector3(cell, cell * TALL, cell)
-	for s in [-1.0, 1.0]:                              # the two sides
-		for k in nz:
-			var z := -d * 0.5 + cell * (k + 0.5)
-			var nm := "wall-window-small" if k == 0 and seed_i % 2 == 0 else "wall"
-			var sd := Models.spawn(h, nm, Vector3(s * w * 0.5, 0.0, z), 0.0, 0.0 if s > 0 else PI, Models.house_fix)
-			sd.scale = Vector3(cell, cell * TALL, cell)
-	var roof := Models.spawn(h, "roof-gable", Vector3(0, cell * 0.98 * TALL, 0), 0.0, PI * 0.5, Models.house_fix)
-	roof.scale = Vector3((d + 1.0) / 1.1, 1.0 * 2.3, (w + 1.0) / 1.07)
-	Props.solid(h, Vector3(w, 4.6, d), Vector3(0, 1.7, 0))
-	return true
-
+## A home of Bible lands: thick walls of stone or mud brick under a flat roof used as another room, with the roof beams
+## showing, a parapet, an outside stair or an upper chamber, an awning over the door and water jars beside it. Faces +z.
 static func house(parent: Node3D, pos: Vector3, rot_y: float, seed_i: int) -> Node3D:
 	var h := _piece(parent, pos, rot_y)
 	_seat(h, 2.6 if seed_i % 3 != 0 else 3.3)
-	if _house_models(h, seed_i):
-		Bake.merge(h, 190.0)
-		return h
-	var walls := [Color("c8a878"), Color("b89868"), Color("d2b48a"), Color("a88a60")]
-	var thatch := [Color("8a6a3a"), Color("9a7a44"), Color("7a5c32")]
-	var w: float = 4.2 + (seed_i % 3) * 0.5
+	var walls := [Color("d9bd8c"), Color("c6a574"), Color("e3cda0"), Color("b99a6e"), Color("e8ddc4")]
+	var cloths := [Color("9c3b2e"), Color("2f5f8f"), Color("c8962c"), Color("4f7a46")]
+	var w: float = 4.2 + (seed_i % 3) * 0.6
 	var d: float = 4.0 + (seed_i % 2) * 0.8
-	Props.box(h, Vector3(w, 4.2, d), Vector3(0, 1.9, 0), walls[seed_i % walls.size()])     # sunk a little into the slope
-	var roof := MeshInstance3D.new()
-	var pm := PrismMesh.new()
-	pm.size = Vector3(w + 0.9, 1.7, d + 0.9)
-	roof.mesh = pm
-	roof.position.y = 4.85
-	roof.material_override = Props.mat(thatch[seed_i % thatch.size()], 1.0)
-	h.add_child(roof)
-	Props.box(h, Vector3(1.2, 2.6, 0.12), Vector3(0, 1.3, d * 0.5 + 0.02), Color("3a2616"))            # door (faces +z)
-	for s in [-1, 1]:
-		Props.box(h, Vector3(0.7, 0.6, 0.1), Vector3(s * w * 0.3, 2.7, d * 0.5 + 0.02), Color("2a1a0c"))
-	if seed_i % 2 == 0:
-		Props.box(h, Vector3(0.6, 1.4, 0.6), Vector3(w * 0.3, 5.5, -d * 0.2), Color("7f776a"))          # chimney
-	Props.solid(h, Vector3(w, 4.2, d), Vector3(0, 1.9, 0))
+	var tall := 3.9
+	var wall: Color = walls[seed_i % walls.size()]
+	var wood := Color("5a3d22")
+	var dark := Color("241710")
+	Props.box(h, Vector3(w, tall + 0.4, d), Vector3(0, tall * 0.5 - 0.2, 0), wall)
+	Props.box(h, Vector3(w + 0.14, 0.5, d + 0.14), Vector3(0, 0.25, 0), wall.darkened(0.25))          # stone footing course
+	Props.box(h, Vector3(w + 0.3, 0.18, d + 0.3), Vector3(0, tall + 0.05, 0), wall.darkened(0.12))          # the flat roof
+	for x: float in [-1.0, 1.0]:          # parapet
+		Props.box(h, Vector3(0.22, 0.55, d + 0.3), Vector3(x * (w * 0.5 + 0.04), tall + 0.4, 0), wall.lightened(0.06))
+		Props.box(h, Vector3(w + 0.3, 0.55, 0.22), Vector3(0, tall + 0.4, x * (d * 0.5 + 0.04)), wall.lightened(0.06))
+	for k in int(w / 0.8):          # ends of the roof beams
+		Props.box(h, Vector3(0.18, 0.18, 0.4), Vector3(-w * 0.5 + 0.6 + k * 0.8, tall - 0.3, d * 0.5 + 0.1), wood)
+	# the door in its stone frame, small high windows with wooden bars
+	var door_x := -w * 0.18 if seed_i % 2 == 0 else w * 0.18
+	Props.box(h, Vector3(1.5, 2.75, 0.14), Vector3(door_x, 1.35, d * 0.5), wall.lightened(0.14))
+	Props.box(h, Vector3(1.15, 2.5, 0.16), Vector3(door_x, 1.25, d * 0.5 + 0.02), dark)
+	Props.box(h, Vector3(0.5, 2.45, 0.08), Vector3(door_x - 0.42, 1.24, d * 0.5 + 0.16), wood)
+	for x: float in [-w * 0.34, w * 0.34]:
+		if absf(x - door_x) < 1.2:
+			continue
+		Props.box(h, Vector3(0.75, 0.7, 0.14), Vector3(x, 2.5, d * 0.5), dark)
+		Props.box(h, Vector3(0.95, 0.12, 0.24), Vector3(x, 2.95, d * 0.5 + 0.02), wood)
+		Props.box(h, Vector3(0.07, 0.7, 0.1), Vector3(x, 2.5, d * 0.5 + 0.08), wood)
+	for side: float in [-1.0, 1.0]:
+		Props.box(h, Vector3(0.14, 0.6, 0.6), Vector3(side * w * 0.5, 2.6, -d * 0.15), dark)
+	# awning on two poles
+	if seed_i % 3 != 1:
+		var cloth: Color = cloths[seed_i % cloths.size()]
+		var shade := Props.box(h, Vector3(2.4, 0.07, 1.5), Vector3(door_x, 2.95, d * 0.5 + 0.7), cloth)
+		shade.rotation.x = 0.2
+		for x: float in [-1.1, 1.1]:
+			Props.box(h, Vector3(0.1, 2.75, 0.1), Vector3(door_x + x, 1.37, d * 0.5 + 1.4), wood)
+	# an upper chamber on some roofs, an outside stair on the others
+	if seed_i % 3 == 0:
+		Props.box(h, Vector3(w * 0.55, 2.3, d * 0.6), Vector3(-w * 0.18, tall + 1.2, -d * 0.14), wall.lightened(0.04))
+		Props.box(h, Vector3(w * 0.62, 0.18, d * 0.68), Vector3(-w * 0.18, tall + 2.4, -d * 0.14), wall.darkened(0.14))
+		Props.box(h, Vector3(0.8, 1.5, 0.1), Vector3(-w * 0.18, tall + 0.9, d * 0.17), dark)
+	else:
+		for k in 8:
+			Props.box(h, Vector3(0.85, (k + 1) * tall / 8.0, 0.42), Vector3(w * 0.5 + 0.43, (k + 1) * tall / 16.0, d * 0.5 - 0.2 - k * 0.4), wall.darkened(0.06 + (k % 2) * 0.05))
+	# water jars by the wall
+	for k in 2 + seed_i % 2:
+		var jar := CylinderMesh.new()
+		jar.top_radius = 0.13
+		jar.bottom_radius = 0.2
+		jar.height = 0.62 - k * 0.08
+		var at := Vector3(-w * 0.5 - 0.35, 0.3, d * 0.5 - 0.4 - k * 0.55)
+		Props._part(h, jar, at, Props.mat(Color("a85a32"), 0.85))
+		Props._blob(h, at, Vector3(0.27, 0.25, 0.27), Props.mat(Color("a85a32"), 0.85))
+	Props.solid(h, Vector3(w, tall, d), Vector3(0, tall * 0.5, 0))
 	Bake.merge(h, 190.0)
 	return h
 
