@@ -92,7 +92,7 @@ func _button(text: String, cb: Callable) -> Button:
 	return b
 
 func _title() -> void:
-	_label(GameState.title_of(chapter), 18, GOLD)
+	_label(GameState.shown_title(chapter), 18, GOLD)
 
 func _show_offer() -> void:
 	_clear()

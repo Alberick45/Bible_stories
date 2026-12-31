@@ -240,7 +240,7 @@ func _show_edit(key: int) -> void:
 		save.call()
 		_show_list(), 420, 56)
 	var age := Ages.info(String(p["age"]))
-	_button(_box, "Change age  (now %s)" % age.get("ages", ""), func() -> void:
+	_button(_box, tr("Change age  (now %s)") % age.get("ages", ""), func() -> void:
 		save.call()
 		_show_age(key))
 	_button(_box, "Delete profile", _show_delete.bind(key)).add_theme_color_override("font_color", Color(1.0, 0.5, 0.45))
@@ -249,7 +249,7 @@ func _show_edit(key: int) -> void:
 func _show_age(key: int) -> void:
 	_clear()
 	var p := Scores.profile(key)
-	_label(_box, "How old is %s?" % p.get("name", ""), 36, GOLD)
+	_label(_box, tr("How old is %s?") % p.get("name", ""), 36, GOLD)
 	_ages(func(band: String) -> void:
 		Scores.set_profile_age(key, band)
 		_show_list(), String(p.get("age", "")))
@@ -258,7 +258,7 @@ func _show_age(key: int) -> void:
 func _show_delete(key: int) -> void:
 	_clear()
 	var p := Scores.profile(key)
-	_label(_box, "Delete %s?" % p.get("name", ""), 40, Color(1.0, 0.6, 0.5))
+	_label(_box, tr("Delete %s?") % p.get("name", ""), 40, Color(1.0, 0.6, 0.5))
 	var row := _row()
 	_tile(row, String(p["avatar"]), "", "", _show_edit.bind(key))
 	_label(_box, "Their finished chapters and scores on this computer will be gone for good.", 19, Color.WHITE)

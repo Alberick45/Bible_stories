@@ -276,10 +276,10 @@ func _ready() -> void:
 	stack.add_child(_auto_btn)
 	var gfx_row := HBoxContainer.new()
 	stack.add_child(gfx_row)
-	var shown := _btn("Graphics %d" % Gfx.level(), func() -> void: pass, 82)
+	var shown := _btn(tr("Graphics %d") % Gfx.level(), func() -> void: pass, 82)
 	var turn := func(by: int) -> void:
 		Gfx.change(by)
-		shown.text = "Graphics %d" % Gfx.level()
+		shown.text = tr("Graphics %d") % Gfx.level()
 		Gfx.apply(get_parent())
 	gfx_row.add_child(_btn("-", turn.bind(-1), 30))
 	gfx_row.add_child(shown)
@@ -386,7 +386,7 @@ func _build_hub() -> void:
 	var n := 0
 	for id in GameState.order:
 		n += 1
-		var b := _btn("%d.  %s" % [n, GameState.title_of(id)], func(): GameState.start_chapter(id))
+		var b := _btn("%d.  %s" % [n, GameState.shown_title(id)], func(): GameState.start_chapter(id))
 		b.custom_minimum_size = Vector2(0, 40)
 		if GameState.completed.has(id):
 			b.text = "✓  " + b.text
@@ -653,14 +653,14 @@ func set_info(t: String) -> void:
 	_info.text = t
 
 func set_weather_text(t: String) -> void:
-	_weather_btn.text = "Weather: " + t
+	_weather_btn.text = tr("Weather: ") + t
 
 func set_time_text(t: String) -> void:
-	_time_btn.text = "Time: " + t
+	_time_btn.text = tr("Time: ") + t
 
 func set_auto(on: bool) -> void:
 	auto_on = on
-	_auto_btn.text = "Voice auto: " + ("On" if on else "Off")
+	_auto_btn.text = tr("Voice auto: ") + tr("ON" if on else "OFF")
 
 func _toggle_auto() -> void:
 	set_auto(not auto_on)
@@ -676,14 +676,14 @@ func _open_scroll() -> void:
 	_scroll_title.text = s.get("title", "Scripture")
 	var t := ""
 	for verse in s.get("verses", []):
-		t += "[color=#a8761c][b]%s[/b][/color]  %s\n\n" % [verse["v"], verse["t"]]
+		t += "[color=#a8761c][b]%s[/b][/color]  %s\n\n" % [verse["v"], tr(String(verse["t"]))]
 	_scroll_text.text = t if t != "" else "No scripture text for this chapter yet."
 	_scroll.visible = true
 
 func _cycle_speed() -> void:
 	_speed_i = (_speed_i + 1) % SPEEDS.size()
 	speed = SPEEDS[_speed_i]
-	_speed_btn.text = "Speed: %sx" % str(speed)
+	_speed_btn.text = tr("Speed: %sx") % str(speed)
 	speed_changed.emit(speed)
 
 # ------------------------------------------------------------------ public API
@@ -739,6 +739,7 @@ func show_narration(speaker: String, text: String, voice_len := 0.0) -> void:
 	_skip.visible = true
 	_speaker.text = "" if speaker == "Narrator" else speaker
 	_speaker.add_theme_color_override("font_color", SPEAKER_COLORS.get(speaker, GOLD))
+	text = tr(text)
 	_text.text = ("[i]%s[/i]" % text) if speaker in ["Narrator", "God"] else text
 	_text.visible_ratio = 0.0
 	_typing = true
@@ -754,7 +755,7 @@ func show_narration(speaker: String, text: String, voice_len := 0.0) -> void:
 		typing_done = true)
 	if voice_len <= 0.0 and GameState.tts_enabled:
 		DisplayServer.tts_stop()
-		var voices := DisplayServer.tts_get_voices_for_language("en")
+		var voices := DisplayServer.tts_get_voices_for_language(TranslationServer.get_locale().left(2))
 		if voices.size() > 0:
 			DisplayServer.tts_speak(text, voices[0], 80, 1.0, speed)
 
@@ -763,7 +764,7 @@ func hide_narration() -> void:
 	_skip.visible = false
 
 func show_goal(text: String) -> void:
-	_goal.text = "GOAL: " + text
+	_goal.text = tr("GOAL: ") + tr(text)
 	_goal.visible = true
 	_actions.visible = true
 	_hint.visible = true

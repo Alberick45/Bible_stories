@@ -21,7 +21,7 @@ static func change(by: int) -> int:
 	return next
 
 static func label() -> String:
-	return "GRAPHICS %d / 5" % level()
+	return String(TranslationServer.translate("GRAPHICS %d / 5")) % level()
 
 ## Apply the chosen level to a chapter scene (safe to call again whenever it changes).
 static func apply(ch: Node) -> void:

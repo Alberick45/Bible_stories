@@ -1,0 +1,387 @@
+{
+"BEGIN THE JOURNEY": [
+"COMMENCER LE VOYAGE",
+"COMENZAR EL VIAJE",
+"COMEÇAR A JORNADA"
+],
+"CONTINUE  •  %s": [
+"CONTINUER  •  %s",
+"CONTINUAR  •  %s",
+"CONTINUAR  •  %s"
+],
+"CHAPTERS": [
+"CHAPITRES",
+"CAPÍTULOS",
+"CAPÍTULOS"
+],
+"BIBLE TRIVIA": [
+"QUIZ BIBLIQUE",
+"TRIVIA BÍBLICA",
+"QUIZ BÍBLICO"
+],
+"SYSTEM VOICE:  %s": [
+"VOIX DU SYSTÈME :  %s",
+"VOZ DEL SISTEMA:  %s",
+"VOZ DO SISTEMA:  %s"
+],
+"ON": [
+"OUI",
+"SÍ",
+"SIM"
+],
+"OFF": [
+"NON",
+"NO",
+"NÃO"
+],
+"GRAPHICS %d / 5": [
+"GRAPHISMES %d / 5",
+"GRÁFICOS %d / 5",
+"GRÁFICOS %d / 5"
+],
+"Graphics %d": [
+"Graphismes %d",
+"Gráficos %d",
+"Gráficos %d"
+],
+"CREDITS": [
+"CRÉDITS",
+"CRÉDITOS",
+"CRÉDITOS"
+],
+"REPLAY INTRO": [
+"REVOIR L'INTRODUCTION",
+"VER LA INTRODUCCIÓN",
+"REVER A INTRODUÇÃO"
+],
+"QUIT": [
+"QUITTER",
+"SALIR",
+"SAIR"
+],
+"THE BIBLE GAME": [
+"LE JEU DE LA BIBLE",
+"EL JUEGO DE LA BIBLIA",
+"O JOGO DA BÍBLIA"
+],
+"THE OLD AND NEW TESTAMENTS": [
+"L'ANCIEN ET LE NOUVEAU TESTAMENT",
+"EL ANTIGUO Y EL NUEVO TESTAMENTO",
+"O ANTIGO E O NOVO TESTAMENTO"
+],
+"THE BIBLE  ·  CHOOSE A CHAPTER": [
+"LA BIBLE  ·  CHOISIS UN CHAPITRE",
+"LA BIBLIA  ·  ELIGE UN CAPÍTULO",
+"A BÍBLIA  ·  ESCOLHA UM CAPÍTULO"
+],
+"%d chapters  ·  %d completed": [
+"%d chapitres  ·  %d terminés",
+"%d capítulos  ·  %d completados",
+"%d capítulos  ·  %d concluídos"
+],
+"←  BACK": [
+"←  RETOUR",
+"←  VOLVER",
+"←  VOLTAR"
+],
+"CONTINUE": [
+"CONTINUER",
+"CONTINUAR",
+"CONTINUAR"
+],
+"Continue": [
+"Continuer",
+"Continuar",
+"Continuar"
+],
+"Next": [
+"Suivant",
+"Siguiente",
+"Próximo"
+],
+"Next  >    [Space]": [
+"Suivant  >    [Espace]",
+"Siguiente  >    [Espacio]",
+"Próximo  >    [Espaço]"
+],
+"Skip": [
+"Passer",
+"Saltar",
+"Pular"
+],
+"Skip Intro  >>": [
+"Passer l'intro  >>",
+"Saltar intro  >>",
+"Pular introdução  >>"
+],
+"Scripture": [
+"Écriture",
+"Escritura",
+"Escritura"
+],
+"Timeline Hub": [
+"Chronologie",
+"Cronología",
+"Linha do tempo"
+],
+"Calendar  [L]": [
+"Calendrier  [L]",
+"Calendario  [L]",
+"Calendário  [L]"
+],
+"Map  [M]": [
+"Carte  [M]",
+"Mapa  [M]",
+"Mapa  [M]"
+],
+"Close": [
+"Fermer",
+"Cerrar",
+"Fechar"
+],
+"Close  [L]": [
+"Fermer  [L]",
+"Cerrar  [L]",
+"Fechar  [L]"
+],
+"Close  [M]": [
+"Fermer  [M]",
+"Cerrar  [M]",
+"Fechar  [M]"
+],
+"Main menu": [
+"Menu principal",
+"Menú principal",
+"Menu principal"
+],
+"Later  [Esc]": [
+"Plus tard  [Échap]",
+"Más tarde  [Esc]",
+"Depois  [Esc]"
+],
+"Next day  >>": [
+"Jour suivant  >>",
+"Día siguiente  >>",
+"Dia seguinte  >>"
+],
+"Weather: ": [
+"Météo : ",
+"Clima: ",
+"Clima: "
+],
+"Time: ": [
+"Heure : ",
+"Hora: ",
+"Hora: "
+],
+"Weather: Auto": [
+"Météo : Auto",
+"Clima: Auto",
+"Clima: Auto"
+],
+"Time: Auto": [
+"Heure : Auto",
+"Hora: Auto",
+"Hora: Auto"
+],
+"Voice auto: ": [
+"Lecture auto : ",
+"Voz auto: ",
+"Voz auto: "
+],
+"Voice auto: Off": [
+"Lecture auto : Non",
+"Voz auto: No",
+"Voz auto: Não"
+],
+"Speed: %sx": [
+"Vitesse : %sx",
+"Velocidad: %sx",
+"Velocidade: %sx"
+],
+"Speed: 1x": [
+"Vitesse : 1x",
+"Velocidad: 1x",
+"Velocidade: 1x"
+],
+"GOAL: ": [
+"OBJECTIF : ",
+"META: ",
+"OBJETIVO: "
+],
+"Move: WASD / Arrows   |   Run: Shift   |   Look: Right-mouse drag   |   Zoom: Wheel": [
+"Bouger : ZQSD / Flèches   |   Courir : Maj   |   Regarder : glisser clic droit   |   Zoom : molette",
+"Mover: WASD / Flechas   |   Correr: Shift   |   Mirar: arrastrar clic derecho   |   Zoom: rueda",
+"Mover: WASD / Setas   |   Correr: Shift   |   Olhar: arrastar botão direito   |   Zoom: roda"
+],
+"Take the quiz": [
+"Faire le quiz",
+"Hacer el quiz",
+"Fazer o quiz"
+],
+"Leave the quiz": [
+"Quitter le quiz",
+"Salir del quiz",
+"Sair do quiz"
+],
+"Name it  [Enter]": [
+"Nommer  [Entrée]",
+"Poner nombre  [Intro]",
+"Dar nome  [Enter]"
+],
+"What will you call this creature?": [
+"Comment vas-tu appeler cette créature ?",
+"¿Cómo llamarás a esta criatura?",
+"Que nome você dará a esta criatura?"
+],
+"Narrator": [
+"Narrateur",
+"Narrador",
+"Narrador"
+],
+"God": [
+"Dieu",
+"Dios",
+"Deus"
+],
+"Jesus": [
+"Jésus",
+"Jesús",
+"Jesus"
+],
+"Who is playing?": [
+"Qui joue ?",
+"¿Quién juega?",
+"Quem está jogando?"
+],
+"Manage profiles": [
+"Gérer les profils",
+"Administrar perfiles",
+"Gerenciar perfis"
+],
+"Add new profile": [
+"Nouveau profil",
+"Nuevo perfil",
+"Novo perfil"
+],
+"Done": [
+"Terminé",
+"Listo",
+"Pronto"
+],
+"How old is the new player?": [
+"Quel âge a le nouveau joueur ?",
+"¿Qué edad tiene el nuevo jugador?",
+"Qual é a idade do novo jogador?"
+],
+"Back": [
+"Retour",
+"Volver",
+"Voltar"
+],
+"Pick a name and a picture": [
+"Choisis un nom et une image",
+"Elige un nombre y una imagen",
+"Escolha um nome e uma imagem"
+],
+"The name is optional.": [
+"Le nom est facultatif.",
+"El nombre es opcional.",
+"O nome é opcional."
+],
+"Start": [
+"Commencer",
+"Empezar",
+"Começar"
+],
+"Name": [
+"Nom",
+"Nombre",
+"Nome"
+],
+"Edit profile": [
+"Modifier le profil",
+"Editar perfil",
+"Editar perfil"
+],
+"Save": [
+"Enregistrer",
+"Guardar",
+"Salvar"
+],
+"Cancel": [
+"Annuler",
+"Cancelar",
+"Cancelar"
+],
+"Change age  (now %s)": [
+"Changer l'âge  (actuel : %s)",
+"Cambiar la edad  (ahora %s)",
+"Mudar a idade  (agora %s)"
+],
+"Delete profile": [
+"Supprimer le profil",
+"Borrar perfil",
+"Apagar perfil"
+],
+"How old is %s?": [
+"Quel âge a %s ?",
+"¿Qué edad tiene %s?",
+"Qual é a idade de %s?"
+],
+"Delete %s?": [
+"Supprimer %s ?",
+"¿Borrar a %s?",
+"Apagar %s?"
+],
+"Their finished chapters and scores on this computer will be gone for good.": [
+"Ses chapitres terminés et ses scores sur cet ordinateur seront définitivement effacés.",
+"Sus capítulos terminados y sus puntuaciones en este ordenador se borrarán para siempre.",
+"Os capítulos concluídos e as pontuações neste computador serão apagados para sempre."
+],
+"Keep the profile": [
+"Garder le profil",
+"Conservar el perfil",
+"Manter o perfil"
+],
+"Delete": [
+"Supprimer",
+"Borrar",
+"Apagar"
+],
+"Chapter Complete": [
+"Chapitre terminé",
+"Capítulo completado",
+"Capítulo concluído"
+],
+"Tap or press any key to begin": [
+"Touche l'écran ou appuie sur une touche pour commencer",
+"Toca o pulsa una tecla para empezar",
+"Toque ou aperte uma tecla para começar"
+],
+"best %d / %d": [
+"meilleur %d / %d",
+"mejor %d / %d",
+"melhor %d / %d"
+],
+"not played": [
+"pas encore joué",
+"sin jugar",
+"ainda não jogado"
+],
+"WHO IS PLAYING?": [
+"QUI JOUE ?",
+"¿QUIÉN JUEGA?",
+"QUEM ESTÁ JOGANDO?"
+],
+"PLAYER: %s": [
+"JOUEUR : %s",
+"JUGADOR: %s",
+"JOGADOR: %s"
+],
+"LANGUAGE:  %s": [
+"LANGUE :  %s",
+"IDIOMA:  %s",
+"IDIOMA:  %s"
+]
+}

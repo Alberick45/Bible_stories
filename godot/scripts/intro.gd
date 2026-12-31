@@ -2,6 +2,8 @@ extends Node3D
 ## The opening sequence, shown before the menu: a leather Bible (our own model, made here) lies in the dark among drifting golden
 ## dust. At a tap the clasp lifts, the cover swings over, the pages riffle, a column of light rises and a cross fills with gold; the light then floods the screen into the menu.
 
+const Lang := preload("res://scripts/lang.gd")
+const LanguageScreen := preload("res://scripts/language_screen.gd")
 const GOLD := Color(0.96, 0.74, 0.26)
 const CREAM := Color(0.74, 0.67, 0.52)
 const PAGE_W := 1.9          # one page, from the gutter to the outer edge
@@ -30,6 +32,7 @@ var status: Label
 var white: ColorRect
 var pieces: Dictionary = {}
 var started := false
+var choosing := false          # the language screen is up
 var finished := false
 var _t := 0.0
 var _snd := {}
@@ -57,6 +60,11 @@ func _ready() -> void:
 	white.color = Color(0, 0, 0, 1)
 	_fade_tw = create_tween()
 	_fade_tw.tween_property(white, "color:a", 0.0, 1.8)
+	if not Lang.asked():          # the very first start: which language?
+		choosing = true
+		var screen: CanvasLayer = LanguageScreen.new()
+		screen.connect("chosen", func() -> void: get_tree().reload_current_scene())
+		add_child(screen)
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -69,7 +77,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var pressed: bool = (event is InputEventKey and event.pressed and not event.echo) or (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed)
-	if not pressed or finished:
+	if not pressed or finished or choosing:
 		return
 	if not started:
 		started = true
@@ -188,7 +196,7 @@ func _book() -> void:
 	_box(cover, Vector3(0.3, 0.01, 0.07), Vector3(1.01, top, -0.88), gold)
 	_box(cover, Vector3(1.2, 0.006, 0.014), Vector3(1.01, top, 0.17), gold)
 	cover_labels.append(_write(cover, "THE BIBLE GAME", Vector3(1.01, top + 0.01, -0.1), 1.45, 0.3, GOLD))
-	cover_labels.append(_write(cover, "Old Testament\nand the Gospels", Vector3(1.01, top + 0.01, 0.56), 1.2, 0.5, GOLD.darkened(0.12)))
+	cover_labels.append(_write(cover, "Old and New\nTestaments", Vector3(1.01, top + 0.01, 0.56), 1.2, 0.5, GOLD.darkened(0.12)))
 	clasp = Node3D.new()          # a strap over the fore edge, which lifts before the cover does
 	clasp.position = Vector3(1.86, 0.35, 0.0)
 	add_child(clasp)

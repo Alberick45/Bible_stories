@@ -5,6 +5,8 @@ const UiSfx := preload("res://scripts/ui_sfx.gd")
 const Quiz := preload("res://scripts/quiz.gd")
 const Ages := preload("res://scripts/ages.gd")
 const Gfx := preload("res://scripts/gfx.gd")
+const Lang := preload("res://scripts/lang.gd")
+const LanguageScreen := preload("res://scripts/language_screen.gd")
 const Profiles := preload("res://scripts/profiles.gd")
 const Scores := preload("res://scripts/scores.gd")
 const Online := preload("res://scripts/online.gd")
@@ -242,7 +244,7 @@ func _build_main() -> void:
 	title.add_theme_constant_override("shadow_offset_y", 5)
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "THE OLD TESTAMENT  ·  AND THE FOUR GOSPELS"
+	sub.text = "THE OLD AND NEW TESTAMENTS"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 16)
 	sub.add_theme_color_override("font_color", Color(0.95, 0.85, 0.7, 0.85))
@@ -276,12 +278,17 @@ func _build_main() -> void:
 		row.add_child(b)
 	lower.custom_minimum_size.x = 56.0
 	higher.custom_minimum_size.x = 56.0
+	box.add_child(_button(Lang.label(), func() -> void:
+		var screen: CanvasLayer = LanguageScreen.new()
+		screen.set("closable", true)
+		screen.connect("chosen", func() -> void: get_tree().reload_current_scene())
+		add_child(screen)))
 	box.add_child(_button("CREDITS", _open_credits))
 	box.add_child(_button("REPLAY INTRO", func(): get_tree().change_scene_to_file("res://scenes/intro.tscn")))
 	if not OS.has_feature("web"):
 		box.add_child(_button("QUIT", func(): get_tree().quit()))
 	var foot := Label.new()
-	foot.text = "%d chapters  ·  %d completed  ·  more coming soon" % [GameState.released.size(), GameState.completed.size()]
+	foot.text = tr("%d chapters  ·  %d completed") % [GameState.released.size(), GameState.completed.size()]
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	foot.add_theme_font_size_override("font_size", 14)
 	foot.add_theme_color_override("font_color", Color(0.9, 0.82, 0.7, 0.7))
@@ -299,7 +306,7 @@ func _refresh_resume() -> void:
 	if GameState.completed.is_empty():
 		_resume_btn.text = "BEGIN THE JOURNEY"
 	else:
-		_resume_btn.text = "CONTINUE  •  %s" % _split_title(_resume_id)[0]
+		_resume_btn.text = tr("CONTINUE  •  %s") % tr(String(_split_title(_resume_id)[0]))
 
 func _on_resume() -> void:
 	if _resume_id != "":
@@ -310,7 +317,7 @@ func _toggle_voice() -> void:
 	_refresh_voice()
 
 func _refresh_voice() -> void:
-	_voice_btn.text = "SYSTEM VOICE:  %s" % ("ON" if GameState.tts_enabled else "OFF")
+	_voice_btn.text = tr("SYSTEM VOICE:  %s") % tr("ON" if GameState.tts_enabled else "OFF")
 
 func _split_title(id: String) -> Array:
 	var t: String = GameState.title_of(id)
@@ -588,7 +595,7 @@ func _show_quiz_list() -> void:
 		if total == 0:
 			continue
 		var best := Scores.best(id)
-		var row := _button("%s      %s" % [GameState.title_of(id), "best %d / %d" % [best, total] if best >= 0 else "not played"], _start_quiz.bind(String(id)))
+		var row := _button("%s      %s" % [GameState.shown_title(id), tr("best %d / %d") % [best, total] if best >= 0 else tr("not played")], _start_quiz.bind(String(id)))
 		rows[index] = row
 		_trivia_box.add_child(row)
 	for book: String in starts:
@@ -658,7 +665,7 @@ func _fill_world(world: VBoxContainer, view: int) -> void:
 
 func _player_text() -> String:
 	var p := Scores.profile(Scores.active())
-	return "WHO IS PLAYING?" if p.is_empty() else "PLAYER: %s" % Profiles.describe(p).to_upper()
+	return tr("WHO IS PLAYING?") if p.is_empty() else tr("PLAYER: %s") % Profiles.describe(p).to_upper()
 
 func _show_players() -> void:
 	var before := Scores.active()
@@ -731,6 +738,8 @@ const CREDITS_BB := """[center][font_size=34][color=#ffe08a]CREDITS[/color][/fon
 
 [b]Characters and animation[/b]
 • People built with [url=https://static.makehumancommunity.org]MakeHuman / MPFB[/url] assets — [b]CC0[/b]
+• Asante Twi scripture: Biblica® Wɔnhia ɛho kwamma nwoma Asante Twi Nkwa Asɛm™, copyright © 1996, 2020 Biblica, Inc., [url=https://creativecommons.org/licenses/by-sa/4.0/]CC BY-SA 4.0[/url], text from [url=https://ebible.org]eBible.org[/url], unaltered
+• French (Louis Segond 1910), Spanish (Reina-Valera 1909) and Portuguese (Bíblia Portuguesa Mundial) scripture: public domain, from eBible.org
 • Motion clips from [url=https://www.mixamo.com]Mixamo[/url] (Adobe), used under Mixamo's terms for games and projects
 
 [b]Engine[/b]

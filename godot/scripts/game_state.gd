@@ -65,6 +65,7 @@ var day_minutes := 10         # real minutes for a full day and night (5, 10 or 
 
 func _ready() -> void:
 	preload("res://scripts/cursors.gd").apply(get_tree())
+	preload("res://scripts/lang.gd").apply()
 	var f :=FileAccess.open(STORY_PATH, FileAccess.READ)
 	if f == null:
 		push_error("Missing %s — run `node tools/export_story.mjs`" % STORY_PATH)
@@ -102,6 +103,13 @@ func next_released_after(id: String) -> String:
 
 func title_of(id: String) -> String:
 	return CHAPTER_TITLES.get(id, titles.get(id, id.capitalize()))
+
+## The heading as the player reads it; `title_of` stays in English for the code that picks books out of it.
+func shown_title(id: String) -> String:
+	var parts := title_of(id).split(" — ")
+	for i in parts.size():
+		parts[i] = tr(parts[i])
+	return " — ".join(parts)
 
 func cal_abs() -> int:
 	return BibleCal.to_abs(cal_y, cal_m, cal_d)
