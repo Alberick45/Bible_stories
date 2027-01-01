@@ -1,15 +1,13 @@
 {
   "_note": "Edit this file when a build is published. Leave windows.url empty to show 'coming soon' on the site.",
-  "version": "2026-12-14",
+  "version": "pilot",
   "windows": {
-    "url": "https://drive.google.com/file/d/1KItkivSLrsXvX-VRZyPEu-9z4c1SL1be/view?usp=sharing",
-    "size": "676 MB (zip)",
-    "notes": "Windows 10 or 11, 64-bit, with a graphics card that supports Vulkan. Unzip the folder and keep both files together, then run BibleGame.exe. If Windows shows a blue SmartScreen warning, click More info, then Run anyway. Google Drive may say it cannot scan a large file for viruses: choose Download anyway."
+    "url": "https://alby365.itch.io/the-bible-game",
+    "notes": "On the itch.io page (ask the team for the page password). Windows 10 or 11, 64-bit, with a graphics card that supports Vulkan. Unzip the folder and keep both files together, then run BibleGame.exe. If Windows shows a blue SmartScreen warning, click More info, then Run anyway."
   },
   "android": {
-    "url": "https://drive.google.com/file/d/1-k9UwOluGOxku7h5qz4Sw2mHGmTnd37K/view?usp=sharing",
-    "size": "678 MB (apk)",
-    "notes": "Early test version for Android phones and tablets (64-bit). Open the link on your phone, download the file, tap it, and allow installing from this source when asked. You need about 2 GB of free space."
+    "url": "https://alby365.itch.io/the-bible-game",
+    "notes": "Early test version for Android phones and tablets (64-bit), on the itch.io page (ask the team for the page password). Download the apk on your phone, tap it, and allow installing from this source when asked. You need about 2 GB of free space."
   },
   "releasesPage": "https://github.com/Alberick45/Bible_stories/releases"
 }
