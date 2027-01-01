@@ -12,7 +12,31 @@ const questions = trivia as unknown as Record<string, unknown[]>;
 const BLOCKED = /fuck|shit|bitch|cunt|nigg|fag|porn|sex|penis|vagina|rape|nazi|hitler|whore|slut/i;
 const hits = new Map<string, { since: number; n: number }>(); // per isolate: slows floods, does not stop them
 
-const reply = (body: unknown, status = 200): Response => Response.json(body, { status });
+// The website (on another address) posts testers' reports, so the browser must be told that this is allowed.
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+const KINDS = ["Spelling or wording", "Scripture is wrong", "Translation", "Crash or stuck", "Looks wrong", "Missing or nice to add", "Other"];
+
+const reply = (body: unknown, status = 200): Response => Response.json(body, { status, headers: CORS });
+
+/** A tester's report. Only someone who was given the tester code can send one, and nobody can read them from here. */
+async function report(req: Request): Promise<Response> {
+  const text = await req.text();
+  if (text.length > 8000) return reply({ error: "too large" }, 413);
+  let body: Record<string, unknown>;
+  try {
+    body = (JSON.parse(text) ?? {}) as Record<string, unknown>;
+  } catch {
+    return reply({ error: "not json" }, 400);
+  }
+  const field = (key: string, max: number): string => (typeof body[key] === "string" ? (body[key] as string).trim().slice(0, max) : "");
+  const code = process.env.TESTER_CODE;
+  if (!code || field("code", 40).toUpperCase() !== code.toUpperCase()) return reply({ error: "bad code" }, 403);
+  const [tester, chapter, kind, scripture, details] = [field("tester", 60), field("chapter", 60), field("kind", 40), field("scripture", 80), field("details", 3000)];
+  if (tester.length < 2 || details.length < 3 || !KINDS.includes(kind)) return reply({ error: "incomplete" }, 400);
+  if (chapter && !Object.hasOwn(questions, chapter)) return reply({ error: "bad chapter" }, 400);
+  await pool.query("insert into tester_reports (tester, chapter, kind, scripture, details) values ($1, $2, $3, $4, $5)", [tester, chapter, kind, scripture, details]);
+  return reply({ ok: true });
+}
 
 function tooMany(req: Request): boolean {
   const ip = (req.headers.get("x-forwarded-for") ?? "?").split(",")[0]!.trim();
@@ -67,5 +91,7 @@ export default async function leaderboard(req: Request): Promise<Response> {
   const path = new URL(req.url).pathname;
   if (req.method === "GET" && path === "/top") return top();
   if (req.method === "POST" && path === "/scores") return save(req);
+  if (req.method === "OPTIONS" && path === "/reports") return new Response(null, { status: 204, headers: CORS });
+  if (req.method === "POST" && path === "/reports") return report(req);
   return reply({ error: "not found" }, 404);
 }

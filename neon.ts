@@ -4,7 +4,11 @@ export default defineConfig({
   // Declare your Neon services here
   auth: false,
   functions: {
-    leaderboard: { name: "Trivia leaderboard", source: "./server/leaderboard.ts" },
+    leaderboard: {
+      name: "Trivia leaderboard",
+      source: "./server/leaderboard.ts",
+      env: { TESTER_CODE: { value: process.env.TESTER_CODE, required: true } },
+    },
   },
   // Branch policy: per-branch tuning
   branch: (branch) => {

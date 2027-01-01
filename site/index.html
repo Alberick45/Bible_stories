@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:30px 18px 50px;
   <p><a class="btn" href="#download">Download the game</a></p>
 </header>
 <nav>
-  <a href="#download">Download</a><a href="#chapters">Chapters</a><a href="#suggest">Suggest a story</a><a href="#soon">Coming soon</a><a href="#credits">Credits &amp; licences</a>
+  <a href="#download">Download</a><a href="#chapters">Chapters</a><a href="#suggest">Send a report</a><a href="#soon">Coming soon</a><a href="#credits">Credits &amp; licences</a>
 </nav>
 <main>
   <section id="status">
@@ -77,7 +77,7 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:30px 18px 50px;
 
   <section id="chapters">
     <h2>Chapters, live from the game</h2>
-    <p class="sub">This list is generated from the game's own data every time the team pushes a change, so it always matches what is in the build. Open a chapter to read its story, then use "Suggest a change" for that chapter.</p>
+    <p class="sub">This list is generated from the game's own data every time the team pushes a change, so it always matches what is in the build. Open a chapter to read its story, then use "Report something in this chapter".</p>
     <div class="tools">
       <input id="q" type="search" placeholder="Search chapters and story text...">
       <select id="book"><option value="">All books</option></select>
@@ -87,20 +87,25 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:30px 18px 50px;
   </section>
 
   <section id="suggest">
-    <h2>Tell the team what should appear</h2>
-    <p class="sub">Type what you want to see in a chapter or a new chapter. Submitting opens a pre-filled request on the project's GitHub page (you need a GitHub account with access to the project). The developer works from those requests.</p>
+    <h2>Send a report</h2>
+    <p class="sub">For testers: tell us what you found while reading or playing. No account is needed, only the tester code you were given. Your report is seen by the team only.</p>
     <form class="card" id="form">
       <div class="row">
+        <div><label for="fname">Your name</label><input id="fname" required minlength="2" maxlength="60" autocomplete="name"></div>
+        <div><label for="fcode">Tester code</label><input id="fcode" required maxlength="40" autocomplete="off"></div>
+      </div>
+      <div class="row">
         <div><label for="fch">Chapter</label><select id="fch"></select></div>
-        <div><label for="fkind">What kind of change?</label>
-          <select id="fkind"><option>Add a story or scene</option><option>Change a scene</option><option>Fix wording or scripture</option><option>New chapter</option><option>Other</option></select></div>
+        <div><label for="fkind">What kind of problem?</label>
+          <select id="fkind"><option>Spelling or wording</option><option>Scripture is wrong</option><option>Translation</option><option>Crash or stuck</option><option>Looks wrong</option><option>Missing or nice to add</option><option>Other</option></select></div>
       </div>
       <label for="fref">Scripture reference (optional)</label>
-      <input id="fref" placeholder="e.g. Exodus 14:21-31">
-      <label for="ftext">What should appear? Describe the scene, who is in it, and what the player does</label>
-      <textarea id="ftext" rows="6" required placeholder="e.g. When the sea parts, show the pillar of cloud moving behind Israel, and let the player walk between the walls of water."></textarea>
-      <p class="note">Use only wording you wrote yourself or the KJV text. Please do not paste text from other Bible versions or copyrighted books.</p>
-      <button class="btn" type="submit">Open request on GitHub</button>
+      <input id="fref" maxlength="80" placeholder="e.g. Exodus 14:21">
+      <label for="ftext">What did you find?</label>
+      <textarea id="ftext" rows="6" required maxlength="3000" placeholder="e.g. In the second line the word 'heaven' is spelled wrong."></textarea>
+      <p class="note">We keep your name with your report so we can ask you about it.</p>
+      <button class="btn" type="submit" id="fsend">Send</button>
+      <p class="note" id="fstatus" role="status"></p>
     </form>
   </section>
 
@@ -150,7 +155,7 @@ async function boot() {
   document.getElementById('gen').textContent = 'data updated ' + d.generated;
   const books = [...new Set(d.chapters.map(c => c.book))];
   document.getElementById('book').insertAdjacentHTML('beforeend', books.map(b => `<option>${b}</option>`).join(''));
-  document.getElementById('fch').innerHTML = '<option value="">A new chapter (not in the list)</option>' + d.chapters.map(c => `<option value="${c.id}">${c.n}. ${esc(c.title)} (${esc(c.ref)})</option>`).join('');
+  document.getElementById('fch').innerHTML = '<option value="">Not about one chapter</option>' + d.chapters.map(c => `<option value="${c.id}">${c.n}. ${esc(c.title)} (${esc(c.ref)})</option>`).join('');
   render();
 }
 
@@ -164,7 +169,7 @@ function render() {
       ${c.beats.map(b => b.type === 'goal'
         ? `<div class="beat goal"><small>Player goal</small>${esc(b.text)}</div>`
         : `<div class="beat"><small>${esc(b.who)}</small>${esc(b.text)}</div>`).join('')}
-      <p><button class="btn ghost" data-ch="${c.id}">Suggest a change for this chapter</button></p>
+      <p><button class="btn ghost" data-ch="${c.id}">Report something in this chapter</button></p>
     </div></details>`).join('') || '<p class="note">No chapters match.</p>';
 }
 for (const id of ['q', 'book', 'stat']) document.getElementById(id).addEventListener('input', render);
@@ -172,13 +177,29 @@ document.getElementById('list').addEventListener('click', (e) => {
   const id = e.target.dataset?.ch; if (!id) return;
   document.getElementById('fch').value = id; location.hash = '#suggest'; document.getElementById('ftext').focus();
 });
-document.getElementById('form').addEventListener('submit', (e) => {
+const REPORTS = 'https://br-winter-flower-bh8d6y22-leaderboard.compute.c-10.eu-central-1.aws.neon.tech/reports';
+const field = (id) => document.getElementById(id);
+for (const id of ['fname', 'fcode']) { try { field(id).value = localStorage.getItem(id) || ''; } catch (_) {} }
+field('form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const sel = document.getElementById('fch'), ch = DATA.chapters.find(c => c.id === sel.value);
-  const kind = document.getElementById('fkind').value, text = document.getElementById('ftext').value.trim();
-  const p = new URLSearchParams({ template: 'chapter-request.yml', title: `[${ch ? ch.title : 'New chapter'}] ${kind}`,
-    chapter: ch ? `${ch.id} — ${ch.title} (${ch.ref})` : 'New chapter', kind, scripture: document.getElementById('fref').value, details: text });
-  window.open(`${REPO}/issues/new?${p}`, '_blank', 'noopener');
+  const send = field('fsend'), status = field('fstatus');
+  send.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const r = await fetch(REPORTS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      tester: field('fname').value, code: field('fcode').value.trim(), chapter: field('fch').value,
+      kind: field('fkind').value, scripture: field('fref').value, details: field('ftext').value }) });
+    if (r.ok) {
+      status.textContent = 'Sent. Thank you!';
+      field('ftext').value = ''; field('fref').value = '';
+      for (const id of ['fname', 'fcode']) { try { localStorage.setItem(id, field(id).value); } catch (_) {} }
+    } else if (r.status === 403) status.textContent = 'That tester code is not right. Please check it.';
+    else if (r.status === 429) status.textContent = 'Too many at once. Please wait a minute and send again.';
+    else status.textContent = 'It could not be sent. Please check the boxes and try again.';
+  } catch (_) {
+    status.textContent = 'No connection. Your words are still here: try again in a moment.';
+  }
+  send.disabled = false;
 });
 boot();
 </script>
