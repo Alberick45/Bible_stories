@@ -66,12 +66,17 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:30px 18px 50px;
 
   <section id="download">
     <h2>Download the game</h2>
-    <p class="sub">The game is a desktop download so it runs smoothly in 3D.</p>
+    <p class="sub">Download it for a Windows computer, or try the early version on an Android phone.</p>
     <!-- Static fallback (also shown when the page is opened from disk, where fetch() is blocked). boot() replaces it from data/downloads.json. -->
     <div class="card" id="dl">
       <p><b>Windows</b> · 676 MB (zip)</p>
       <p class="note">Windows 10 or 11, 64-bit, with a graphics card that supports Vulkan. Unzip the folder and keep both files together, then run BibleGame.exe. If Windows shows a blue SmartScreen warning, click More info, then Run anyway. Google Drive may say it cannot scan a large file for viruses: choose Download anyway.</p>
       <a class="btn" href="https://drive.google.com/file/d/1KItkivSLrsXvX-VRZyPEu-9z4c1SL1be/view?usp=sharing">Download for Windows</a>
+    </div>
+    <div class="card" id="dla">
+      <p><b>Android phone</b> · 678 MB (apk)</p>
+      <p class="note">Early test version for Android phones and tablets (64-bit). Open the link on your phone, download the file, tap it, and allow installing from this source when asked. You need about 2 GB of free space.</p>
+      <a class="btn" href="https://drive.google.com/file/d/1-k9UwOluGOxku7h5qz4Sw2mHGmTnd37K/view?usp=sharing">Download for Android</a>
     </div>
   </section>
 
@@ -149,6 +154,7 @@ async function boot() {
   document.getElementById('dl').innerHTML = dl.windows.url
     ? `<p><b>Windows${dl.version ? ' · version ' + esc(dl.version) : ''}</b> ${dl.windows.size ? '· ' + esc(dl.windows.size) : ''}</p><p class="note">${esc(dl.windows.notes || '')}</p><a class="btn" href="${esc(dl.windows.url)}">Download for Windows</a>`
     : `<p><b>The Windows download is coming soon.</b></p><p class="note">We will post it here and on the <a href="${esc(dl.releasesPage)}">releases page</a> as soon as the first build is ready.</p><a class="btn" aria-disabled="true">Download for Windows</a>`;
+  if (dl.android && dl.android.url) document.getElementById('dla').innerHTML = `<p><b>Android phone</b> ${dl.android.size ? '· ' + esc(dl.android.size) : ''}</p><p class="note">${esc(dl.android.notes || '')}</p><a class="btn" href="${esc(dl.android.url)}">Download for Android</a>`;
   document.getElementById('banner').textContent = d.banner;
   document.getElementById('soonlist').innerHTML = d.comingSoon.map(c =>
     `<div class="card"><div><b>${esc(c.title)}</b> ${c.ref ? '· ' + esc(c.ref) : ''}<div class="note">${esc(c.note)}</div></div><span class="badge soon">Coming soon</span></div>`).join('');
