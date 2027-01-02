@@ -1,1 +1,14 @@
-{}
+{
+ "fr": {
+  "size": 156990183,
+  "sha256": "781ca4ac982ab4e53e8e81726df749abbc646c4b6b715088fa459b0a0a208eb8"
+ },
+ "es": {
+  "size": 159430313,
+  "sha256": "fa48d3f82be361e5118f9ddb5ca49a229ee23b3dc38c6fbc185e3bd5476876e7"
+ },
+ "pt": {
+  "size": 153435068,
+  "sha256": "8919f89fd7257b39fb47bb83ccc466cf7b5c516e12f0f758d5085de737f7161a"
+ }
+}
