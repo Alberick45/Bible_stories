@@ -12,6 +12,8 @@ if [ "$1" = "--full" ]; then
   if grep -E "SCRIPT ERROR|Parse Error|SMOKE FAIL|ending=false" /tmp/smoke.out; then echo "FULL CHECK FAILED"; exit 1; fi
   "$GODOT" --headless --path godot -s res://tests/playtime.gd 2>&1 | tee /tmp/playtime.out          # the time limits
   grep -q "playtime: 0 problems" /tmp/playtime.out
+  "$GODOT" --headless --path godot -s res://tests/voicepacks.gd 2>&1 | tee /tmp/voicepacks.out          # downloaded voices
+  grep -q "voicepacks: 0 problems" /tmp/voicepacks.out
   "$GODOT" --headless --path godot -s res://tests/games.gd 2>&1 | tee /tmp/games.out          # the games for every age
   if grep -E "SCRIPT ERROR|Parse Error|GAMES FAIL" /tmp/games.out; then echo "FULL CHECK FAILED"; exit 1; fi
 fi

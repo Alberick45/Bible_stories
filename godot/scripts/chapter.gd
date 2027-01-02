@@ -3,6 +3,8 @@ extends Node3D
 ## and plays the beats from story.json (narration -> goals -> next chapter).
 ## Per-chapter behaviour lives in scripts/chapters/<id>.gd (instance with build(ch) / on_beat(ch, i, beat)).
 
+const VoicePacks := preload("res://scripts/voicepacks.gd")
+const Lang := preload("res://scripts/lang.gd")
 const Terrain := preload("res://scripts/terrain.gd")
 const TERRAIN3D := preload("res://scripts/terrain3d_bridge.gd")
 const Fauna := preload("res://scripts/fauna.gd")
@@ -376,12 +378,15 @@ func _play_voice_file(file: String) -> float:
 	var path := "res://assets/voice/" + file
 	if file == "" or not ResourceLoader.exists(path):
 		return 0.0
-	var st: Variant = load(path)
+	return _play_stream(load(path) as AudioStream)
+
+func _play_stream(st: AudioStream) -> float:
+	voice.stop()
 	if st == null:
 		return 0.0
 	voice.stream = st
 	voice.play()
-	return (st as AudioStream).get_length()
+	return st.get_length()
 
 ## Chapter opening: title card over black with a short narrated bridge, then a slow camera glide into the world.
 func _intro() -> void:
@@ -956,7 +961,8 @@ func _next_beat() -> void:
 		if TranslationServer.get_locale().begins_with("en"):
 			vlen = _play_voice_file(b.get("file", ""))
 		else:
-			voice.stop()          # the recordings are in English; the system voice can read the other languages
+			# a downloaded voice pack if there is one; otherwise the system voice can read the text
+			vlen = _play_stream(VoicePacks.stream(Lang.current(), b.get("file", "")))
 		hud.show_narration(b["character"], b["text"], vlen)
 		_awaiting_auto = true
 		_beat_age = 0.0

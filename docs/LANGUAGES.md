@@ -49,3 +49,11 @@ A new chapter needs one line in `tools/data/titles.txt`.
 
 Add its code and own name to `CODES`/`NAMES` in `scripts/lang.gd`, its Bible to both build scripts, and a column to
 `titles.txt` and `ui.json`. Check that the licence allows redistribution, and that the font shows every letter.
+
+## Downloadable voices (French, Spanish, Brazilian Portuguese)
+
+The game ships with English narration only. On the language screen a grown-up can download another voice, which then plays
+offline (`godot/scripts/voicepacks.gd`). Packs are made with `tools/voice_packs.py` (Kokoro-82M: one French voice, a
+woman and a man for Spanish and Portuguese) and attached to the GitHub release `voices-v1`. `godot/data/voicepacks.json`
+holds each pack’s size and SHA-256; a language with no entry shows no download button. Chapter introductions are not
+translated yet, so they stay in English.

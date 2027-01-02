@@ -138,6 +138,13 @@ func show_parents() -> void:
 	_kind = "parents"
 	_gate(show_settings)
 
+## Runs `then` once a grown-up has passed the check.
+func ask(then: Callable) -> void:
+	_kind = "parents"
+	_gate(func() -> void:
+		_close()
+		then.call())
+
 ## Only a grown-up should get further: their own PIN if they set one, otherwise a sum.
 func _gate(then: Callable) -> void:
 	var back := _kind

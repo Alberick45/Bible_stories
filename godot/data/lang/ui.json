@@ -743,5 +743,25 @@
 "Apprends un verset par cœur et récite-le à quelqu'un.",
 "Aprende un versículo de memoria y dilo a alguien.",
 "Decore um versículo e diga-o a alguém."
+],
+"Downloading voice… %d%%": [
+"Téléchargement de la voix… %d%%",
+"Descargando la voz… %d%%",
+"Baixando a voz… %d%%"
+],
+"Voice installed · remove": [
+"Voix installée · supprimer",
+"Voz instalada · quitar",
+"Voz instalada · remover"
+],
+"Download voice (%d MB)": [
+"Télécharger la voix (%d Mo)",
+"Descargar la voz (%d MB)",
+"Baixar a voz (%d MB)"
+],
+"Download failed · try again": [
+"Échec du téléchargement · réessayer",
+"Falló la descarga · reintentar",
+"Falha no download · tentar de novo"
 ]
 }
