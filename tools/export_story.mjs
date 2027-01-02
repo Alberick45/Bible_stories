@@ -69,13 +69,13 @@ for (const id of order) {
     if (b.type !== 'narrative') continue;
     const key = (b.character || 'Narrator').toLowerCase();
     const cfg = CHARACTER_CONFIG[key] || extraCfg[key] || CHARACTER_CONFIG.narrator;
-    b.voice = cfg.voice; b.speed = cfg.speed; b.file = makeCacheKey(b.src, cfg.voice) + '.wav'; delete b.src;
+    b.voice = cfg.voice; b.speed = cfg.speed; b.file = makeCacheKey(b.src, cfg.voice) + '.ogg'; delete b.src;
   }
 }
 for (const id of Object.keys(interludes)) {
   const cfg = CHARACTER_CONFIG.narrator;
   interludes[id].voice = cfg.voice; interludes[id].speed = cfg.speed;
-  interludes[id].files = interludes[id].lines.map((l) => makeCacheKey(l, cfg.voice) + '.wav');
+  interludes[id].files = interludes[id].lines.map((l) => makeCacheKey(l, cfg.voice) + '.ogg');
 }
 // Scripture panel for the extra chapters: the narrated verses themselves.
 for (const id of Object.keys(EXTRA)) {
@@ -86,7 +86,7 @@ Object.assign(interludes, EXTRA_INTERLUDES);
 for (const id of Object.keys(EXTRA_INTERLUDES)) {
   const cfg = CHARACTER_CONFIG.narrator;
   interludes[id].voice = cfg.voice; interludes[id].speed = cfg.speed;
-  interludes[id].files = interludes[id].lines.map((l) => makeCacheKey(l, cfg.voice) + '.wav');
+  interludes[id].files = interludes[id].lines.map((l) => makeCacheKey(l, cfg.voice) + '.ogg');
 }
 // The books after Exodus (tools/books/NN_name.mjs, loaded in file-name order) add chapters, their titles, looks and trivia.
 for (const f of readdirSync('tools/books').filter((n) => /^\d.*\.mjs$/.test(n)).sort()) await import(`./books/${f}`);

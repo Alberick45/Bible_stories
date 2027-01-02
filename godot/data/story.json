@@ -231,7 +231,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4dff87e4.wav"
+    "file": "4dff87e4.ogg"
    },
    {
     "type": "narrative",
@@ -239,7 +239,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "69e7dc2b.wav"
+    "file": "69e7dc2b.ogg"
    },
    {
     "type": "narrative",
@@ -247,7 +247,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "7ed7b3cf.wav"
+    "file": "7ed7b3cf.ogg"
    },
    {
     "type": "narrative",
@@ -255,7 +255,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "1ed315c7.wav"
+    "file": "1ed315c7.ogg"
    },
    {
     "type": "narrative",
@@ -263,7 +263,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ebbf32a2.wav"
+    "file": "ebbf32a2.ogg"
    },
    {
     "type": "narrative",
@@ -271,7 +271,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "623dba5b.wav"
+    "file": "623dba5b.ogg"
    },
    {
     "type": "narrative",
@@ -279,7 +279,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "9c2b517e.wav"
+    "file": "9c2b517e.ogg"
    },
    {
     "type": "narrative",
@@ -287,7 +287,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "f7448e6b.wav"
+    "file": "f7448e6b.ogg"
    },
    {
     "type": "narrative",
@@ -295,7 +295,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "15a3b5c9.wav"
+    "file": "15a3b5c9.ogg"
    },
    {
     "type": "narrative",
@@ -303,7 +303,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f27952a6.wav"
+    "file": "f27952a6.ogg"
    },
    {
     "type": "narrative",
@@ -311,7 +311,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "57cd3467.wav"
+    "file": "57cd3467.ogg"
    },
    {
     "type": "narrative",
@@ -319,7 +319,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "9ced695a.wav"
+    "file": "9ced695a.ogg"
    },
    {
     "type": "narrative",
@@ -327,7 +327,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "14f6b6cf.wav"
+    "file": "14f6b6cf.ogg"
    },
    {
     "type": "narrative",
@@ -335,7 +335,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "da48cee5.wav"
+    "file": "da48cee5.ogg"
    },
    {
     "type": "interactive",
@@ -352,7 +352,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "437b824b.wav"
+    "file": "437b824b.ogg"
    },
    {
     "type": "narrative",
@@ -360,7 +360,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b80a694.wav"
+    "file": "b80a694.ogg"
    },
    {
     "type": "narrative",
@@ -368,7 +368,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "9c93c7c0.wav"
+    "file": "9c93c7c0.ogg"
    },
    {
     "type": "narrative",
@@ -376,7 +376,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "1a8d5ed0.wav"
+    "file": "1a8d5ed0.ogg"
    },
    {
     "type": "narrative",
@@ -384,7 +384,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "cbe173e7.wav"
+    "file": "cbe173e7.ogg"
    },
    {
     "type": "narrative",
@@ -392,7 +392,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "254a196b.wav"
+    "file": "254a196b.ogg"
    },
    {
     "type": "narrative",
@@ -400,7 +400,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "860e8571.wav"
+    "file": "860e8571.ogg"
    },
    {
     "type": "narrative",
@@ -408,7 +408,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "99a104ba.wav"
+    "file": "99a104ba.ogg"
    },
    {
     "type": "narrative",
@@ -416,7 +416,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "be1184ca.wav"
+    "file": "be1184ca.ogg"
    },
    {
     "type": "interactive",
@@ -431,7 +431,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "9e1925b4.wav"
+    "file": "9e1925b4.ogg"
    },
    {
     "type": "narrative",
@@ -439,7 +439,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8cd40758.wav"
+    "file": "8cd40758.ogg"
    },
    {
     "type": "narrative",
@@ -447,7 +447,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "deb07416.wav"
+    "file": "deb07416.ogg"
    },
    {
     "type": "narrative",
@@ -455,7 +455,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4f670c9.wav"
+    "file": "4f670c9.ogg"
    },
    {
     "type": "narrative",
@@ -463,7 +463,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "6c3683cc.wav"
+    "file": "6c3683cc.ogg"
    },
    {
     "type": "narrative",
@@ -471,7 +471,7 @@
     "character": "Adam",
     "voice": "am_adam",
     "speed": 0.9,
-    "file": "9850e2be.wav"
+    "file": "9850e2be.ogg"
    },
    {
     "type": "narrative",
@@ -479,7 +479,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c46c0cd.wav"
+    "file": "c46c0cd.ogg"
    },
    {
     "type": "interactive",
@@ -494,7 +494,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "99c4037f.wav"
+    "file": "99c4037f.ogg"
    },
    {
     "type": "narrative",
@@ -502,7 +502,7 @@
     "character": "Serpent",
     "voice": "am_michael",
     "speed": 0.78,
-    "file": "7129514d.wav"
+    "file": "7129514d.ogg"
    },
    {
     "type": "narrative",
@@ -510,7 +510,7 @@
     "character": "Eve",
     "voice": "af_bella",
     "speed": 0.95,
-    "file": "f82af82a.wav"
+    "file": "f82af82a.ogg"
    },
    {
     "type": "narrative",
@@ -518,7 +518,7 @@
     "character": "Serpent",
     "voice": "am_michael",
     "speed": 0.78,
-    "file": "14370285.wav"
+    "file": "14370285.ogg"
    },
    {
     "type": "narrative",
@@ -526,7 +526,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ee3640f7.wav"
+    "file": "ee3640f7.ogg"
    },
    {
     "type": "narrative",
@@ -534,7 +534,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "6656a0e5.wav"
+    "file": "6656a0e5.ogg"
    },
    {
     "type": "narrative",
@@ -542,7 +542,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2f03c75d.wav"
+    "file": "2f03c75d.ogg"
    },
    {
     "type": "narrative",
@@ -550,7 +550,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "fdd9d0be.wav"
+    "file": "fdd9d0be.ogg"
    },
    {
     "type": "narrative",
@@ -558,7 +558,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "9167a151.wav"
+    "file": "9167a151.ogg"
    },
    {
     "type": "narrative",
@@ -566,7 +566,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "eabc8943.wav"
+    "file": "eabc8943.ogg"
    },
    {
     "type": "narrative",
@@ -574,7 +574,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "daec39eb.wav"
+    "file": "daec39eb.ogg"
    },
    {
     "type": "narrative",
@@ -582,7 +582,7 @@
     "character": "Adam",
     "voice": "am_adam",
     "speed": 0.9,
-    "file": "d1302e41.wav"
+    "file": "d1302e41.ogg"
    },
    {
     "type": "narrative",
@@ -590,7 +590,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "fff94e57.wav"
+    "file": "fff94e57.ogg"
    },
    {
     "type": "narrative",
@@ -598,7 +598,7 @@
     "character": "Adam",
     "voice": "am_adam",
     "speed": 0.9,
-    "file": "50626e2d.wav"
+    "file": "50626e2d.ogg"
    },
    {
     "type": "narrative",
@@ -606,7 +606,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "7e7d98ac.wav"
+    "file": "7e7d98ac.ogg"
    },
    {
     "type": "narrative",
@@ -614,7 +614,7 @@
     "character": "Eve",
     "voice": "af_bella",
     "speed": 0.95,
-    "file": "3e19f71d.wav"
+    "file": "3e19f71d.ogg"
    },
    {
     "type": "narrative",
@@ -622,7 +622,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "2c34c7c3.wav"
+    "file": "2c34c7c3.ogg"
    },
    {
     "type": "narrative",
@@ -630,7 +630,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "9dedbf4a.wav"
+    "file": "9dedbf4a.ogg"
    },
    {
     "type": "narrative",
@@ -638,7 +638,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "c5cbb9df.wav"
+    "file": "c5cbb9df.ogg"
    },
    {
     "type": "narrative",
@@ -646,7 +646,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4932a9b4.wav"
+    "file": "4932a9b4.ogg"
    },
    {
     "type": "narrative",
@@ -654,7 +654,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "480b77f9.wav"
+    "file": "480b77f9.ogg"
    }
   ],
   "cainabel": [
@@ -664,7 +664,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e653cca5.wav"
+    "file": "e653cca5.ogg"
    },
    {
     "type": "narrative",
@@ -672,7 +672,7 @@
     "character": "Eve",
     "voice": "af_bella",
     "speed": 0.95,
-    "file": "a2417bda.wav"
+    "file": "a2417bda.ogg"
    },
    {
     "type": "narrative",
@@ -680,7 +680,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8fae1dac.wav"
+    "file": "8fae1dac.ogg"
    },
    {
     "type": "narrative",
@@ -688,7 +688,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "39c5a149.wav"
+    "file": "39c5a149.ogg"
    },
    {
     "type": "narrative",
@@ -696,7 +696,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "47303f0c.wav"
+    "file": "47303f0c.ogg"
    },
    {
     "type": "narrative",
@@ -704,7 +704,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "141908c1.wav"
+    "file": "141908c1.ogg"
    },
    {
     "type": "interactive",
@@ -719,7 +719,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "71ea2ac5.wav"
+    "file": "71ea2ac5.ogg"
    },
    {
     "type": "narrative",
@@ -727,7 +727,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f87edcee.wav"
+    "file": "f87edcee.ogg"
    },
    {
     "type": "narrative",
@@ -735,7 +735,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2a1b9947.wav"
+    "file": "2a1b9947.ogg"
    },
    {
     "type": "narrative",
@@ -743,7 +743,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "14c713fa.wav"
+    "file": "14c713fa.ogg"
    },
    {
     "type": "narrative",
@@ -751,7 +751,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ab324efd.wav"
+    "file": "ab324efd.ogg"
    },
    {
     "type": "narrative",
@@ -759,7 +759,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f96b3dc4.wav"
+    "file": "f96b3dc4.ogg"
    },
    {
     "type": "narrative",
@@ -767,7 +767,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b93de003.wav"
+    "file": "b93de003.ogg"
    },
    {
     "type": "narrative",
@@ -775,7 +775,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "f0d06935.wav"
+    "file": "f0d06935.ogg"
    },
    {
     "type": "narrative",
@@ -783,7 +783,7 @@
     "character": "Cain",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "b08dff70.wav"
+    "file": "b08dff70.ogg"
    },
    {
     "type": "narrative",
@@ -791,7 +791,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "217f67f.wav"
+    "file": "217f67f.ogg"
    },
    {
     "type": "narrative",
@@ -799,7 +799,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "c8e9ebe3.wav"
+    "file": "c8e9ebe3.ogg"
    },
    {
     "type": "narrative",
@@ -807,7 +807,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "9f14048b.wav"
+    "file": "9f14048b.ogg"
    },
    {
     "type": "narrative",
@@ -815,7 +815,7 @@
     "character": "Cain",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "904dbcff.wav"
+    "file": "904dbcff.ogg"
    },
    {
     "type": "narrative",
@@ -823,7 +823,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "b12c4e9b.wav"
+    "file": "b12c4e9b.ogg"
    },
    {
     "type": "narrative",
@@ -831,7 +831,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "39972b1f.wav"
+    "file": "39972b1f.ogg"
    },
    {
     "type": "narrative",
@@ -839,7 +839,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e04c273a.wav"
+    "file": "e04c273a.ogg"
    },
    {
     "type": "narrative",
@@ -847,7 +847,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3e405cbb.wav"
+    "file": "3e405cbb.ogg"
    },
    {
     "type": "narrative",
@@ -855,7 +855,7 @@
     "character": "Eve",
     "voice": "af_bella",
     "speed": 0.95,
-    "file": "59fba053.wav"
+    "file": "59fba053.ogg"
    },
    {
     "type": "narrative",
@@ -863,7 +863,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "345fc50a.wav"
+    "file": "345fc50a.ogg"
    },
    {
     "type": "narrative",
@@ -871,7 +871,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c37fbac3.wav"
+    "file": "c37fbac3.ogg"
    },
    {
     "type": "narrative",
@@ -879,7 +879,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3976e9f4.wav"
+    "file": "3976e9f4.ogg"
    },
    {
     "type": "narrative",
@@ -887,7 +887,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2f6bc62f.wav"
+    "file": "2f6bc62f.ogg"
    },
    {
     "type": "narrative",
@@ -895,7 +895,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e3a76323.wav"
+    "file": "e3a76323.ogg"
    }
   ],
   "noah": [
@@ -905,7 +905,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ac5efb73.wav"
+    "file": "ac5efb73.ogg"
    },
    {
     "type": "narrative",
@@ -913,7 +913,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "55488c9c.wav"
+    "file": "55488c9c.ogg"
    },
    {
     "type": "narrative",
@@ -921,7 +921,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5fd66e23.wav"
+    "file": "5fd66e23.ogg"
    },
    {
     "type": "narrative",
@@ -929,7 +929,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "101aeeea.wav"
+    "file": "101aeeea.ogg"
    },
    {
     "type": "narrative",
@@ -937,7 +937,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "dd377239.wav"
+    "file": "dd377239.ogg"
    },
    {
     "type": "interactive",
@@ -952,7 +952,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "abd97267.wav"
+    "file": "abd97267.ogg"
    },
    {
     "type": "narrative",
@@ -960,7 +960,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b797fad9.wav"
+    "file": "b797fad9.ogg"
    },
    {
     "type": "narrative",
@@ -968,7 +968,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8695ce8a.wav"
+    "file": "8695ce8a.ogg"
    },
    {
     "type": "narrative",
@@ -976,7 +976,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "527cf3fe.wav"
+    "file": "527cf3fe.ogg"
    },
    {
     "type": "narrative",
@@ -984,7 +984,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4eae77ea.wav"
+    "file": "4eae77ea.ogg"
    },
    {
     "type": "narrative",
@@ -992,7 +992,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3df23621.wav"
+    "file": "3df23621.ogg"
    },
    {
     "type": "narrative",
@@ -1000,7 +1000,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e795607d.wav"
+    "file": "e795607d.ogg"
    },
    {
     "type": "narrative",
@@ -1008,7 +1008,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "7b862b8e.wav"
+    "file": "7b862b8e.ogg"
    },
    {
     "type": "narrative",
@@ -1016,7 +1016,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c59cf679.wav"
+    "file": "c59cf679.ogg"
    },
    {
     "type": "narrative",
@@ -1024,7 +1024,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "43f43276.wav"
+    "file": "43f43276.ogg"
    },
    {
     "type": "narrative",
@@ -1032,7 +1032,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "448ed58c.wav"
+    "file": "448ed58c.ogg"
    },
    {
     "type": "narrative",
@@ -1040,7 +1040,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e5b9bb4.wav"
+    "file": "e5b9bb4.ogg"
    },
    {
     "type": "narrative",
@@ -1048,7 +1048,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "887711.wav"
+    "file": "887711.ogg"
    },
    {
     "type": "narrative",
@@ -1056,7 +1056,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "abe25890.wav"
+    "file": "abe25890.ogg"
    },
    {
     "type": "narrative",
@@ -1064,7 +1064,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "84a764ab.wav"
+    "file": "84a764ab.ogg"
    }
   ],
   "babel": [
@@ -1074,7 +1074,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5f2bda0a.wav"
+    "file": "5f2bda0a.ogg"
    },
    {
     "type": "narrative",
@@ -1082,7 +1082,7 @@
     "character": "Nimrod",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "92f529ec.wav"
+    "file": "92f529ec.ogg"
    },
    {
     "type": "narrative",
@@ -1090,7 +1090,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d2c88e6c.wav"
+    "file": "d2c88e6c.ogg"
    },
    {
     "type": "narrative",
@@ -1098,7 +1098,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "bb6ac285.wav"
+    "file": "bb6ac285.ogg"
    },
    {
     "type": "narrative",
@@ -1106,7 +1106,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f0ac76a4.wav"
+    "file": "f0ac76a4.ogg"
    },
    {
     "type": "narrative",
@@ -1114,7 +1114,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "a6d9bd1e.wav"
+    "file": "a6d9bd1e.ogg"
    },
    {
     "type": "narrative",
@@ -1122,7 +1122,7 @@
     "character": "Worker",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "520e565e.wav"
+    "file": "520e565e.ogg"
    },
    {
     "type": "narrative",
@@ -1130,7 +1130,7 @@
     "character": "Worker",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "13bb7ce9.wav"
+    "file": "13bb7ce9.ogg"
    },
    {
     "type": "narrative",
@@ -1138,7 +1138,7 @@
     "character": "Worker",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "88709750.wav"
+    "file": "88709750.ogg"
    },
    {
     "type": "narrative",
@@ -1146,7 +1146,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "73910c3b.wav"
+    "file": "73910c3b.ogg"
    },
    {
     "type": "narrative",
@@ -1154,7 +1154,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "84f32455.wav"
+    "file": "84f32455.ogg"
    },
    {
     "type": "interactive",
@@ -1171,7 +1171,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "26c2bc5c.wav"
+    "file": "26c2bc5c.ogg"
    },
    {
     "type": "narrative",
@@ -1179,7 +1179,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ed82045f.wav"
+    "file": "ed82045f.ogg"
    },
    {
     "type": "narrative",
@@ -1187,7 +1187,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "7ded2a07.wav"
+    "file": "7ded2a07.ogg"
    },
    {
     "type": "narrative",
@@ -1195,7 +1195,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "6d482396.wav"
+    "file": "6d482396.ogg"
    },
    {
     "type": "narrative",
@@ -1203,7 +1203,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "59df1d14.wav"
+    "file": "59df1d14.ogg"
    },
    {
     "type": "narrative",
@@ -1211,7 +1211,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "28ba6134.wav"
+    "file": "28ba6134.ogg"
    },
    {
     "type": "narrative",
@@ -1219,7 +1219,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "d426d36d.wav"
+    "file": "d426d36d.ogg"
    },
    {
     "type": "narrative",
@@ -1227,7 +1227,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2affea1d.wav"
+    "file": "2affea1d.ogg"
    },
    {
     "type": "interactive",
@@ -1244,7 +1244,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "6393a6b5.wav"
+    "file": "6393a6b5.ogg"
    },
    {
     "type": "narrative",
@@ -1252,7 +1252,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3c9e4638.wav"
+    "file": "3c9e4638.ogg"
    },
    {
     "type": "narrative",
@@ -1260,7 +1260,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b7d09e6b.wav"
+    "file": "b7d09e6b.ogg"
    },
    {
     "type": "narrative",
@@ -1268,7 +1268,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d9d9625b.wav"
+    "file": "d9d9625b.ogg"
    },
    {
     "type": "narrative",
@@ -1276,7 +1276,7 @@
     "character": "Isaac",
     "voice": "am_onyx",
     "speed": 0.94,
-    "file": "4bc701b7.wav"
+    "file": "4bc701b7.ogg"
    },
    {
     "type": "narrative",
@@ -1284,7 +1284,7 @@
     "character": "Abraham",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "4a7fc6d0.wav"
+    "file": "4a7fc6d0.ogg"
    },
    {
     "type": "interactive",
@@ -1299,7 +1299,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d29b28d9.wav"
+    "file": "d29b28d9.ogg"
    },
    {
     "type": "narrative",
@@ -1307,7 +1307,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "40249b56.wav"
+    "file": "40249b56.ogg"
    },
    {
     "type": "narrative",
@@ -1315,7 +1315,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "7b356183.wav"
+    "file": "7b356183.ogg"
    },
    {
     "type": "narrative",
@@ -1323,7 +1323,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e918398d.wav"
+    "file": "e918398d.ogg"
    },
    {
     "type": "interactive",
@@ -1338,7 +1338,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "18e2eff9.wav"
+    "file": "18e2eff9.ogg"
    },
    {
     "type": "narrative",
@@ -1346,7 +1346,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "cb70769b.wav"
+    "file": "cb70769b.ogg"
    }
   ],
   "bethel": [
@@ -1356,7 +1356,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5c0cf78e.wav"
+    "file": "5c0cf78e.ogg"
    },
    {
     "type": "narrative",
@@ -1364,7 +1364,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "41cfea7.wav"
+    "file": "41cfea7.ogg"
    },
    {
     "type": "narrative",
@@ -1372,7 +1372,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c12b8975.wav"
+    "file": "c12b8975.ogg"
    },
    {
     "type": "narrative",
@@ -1380,7 +1380,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "d66b8f19.wav"
+    "file": "d66b8f19.ogg"
    },
    {
     "type": "narrative",
@@ -1388,7 +1388,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "f7e85ba5.wav"
+    "file": "f7e85ba5.ogg"
    },
    {
     "type": "interactive",
@@ -1405,7 +1405,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "37bc6af5.wav"
+    "file": "37bc6af5.ogg"
    },
    {
     "type": "narrative",
@@ -1413,7 +1413,7 @@
     "character": "Sarah",
     "voice": "af_sarah",
     "speed": 0.94,
-    "file": "66b466e9.wav"
+    "file": "66b466e9.ogg"
    },
    {
     "type": "narrative",
@@ -1421,7 +1421,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e23b4e98.wav"
+    "file": "e23b4e98.ogg"
    },
    {
     "type": "narrative",
@@ -1429,7 +1429,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3f006194.wav"
+    "file": "3f006194.ogg"
    },
    {
     "type": "interactive",
@@ -1444,7 +1444,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ee0013ec.wav"
+    "file": "ee0013ec.ogg"
    },
    {
     "type": "narrative",
@@ -1452,7 +1452,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "cbcda7b9.wav"
+    "file": "cbcda7b9.ogg"
    },
    {
     "type": "narrative",
@@ -1460,7 +1460,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "2806ba3e.wav"
+    "file": "2806ba3e.ogg"
    },
    {
     "type": "narrative",
@@ -1468,7 +1468,7 @@
     "character": "Hagar",
     "voice": "af_nicole",
     "speed": 0.93,
-    "file": "3d9fe017.wav"
+    "file": "3d9fe017.ogg"
    },
    {
     "type": "narrative",
@@ -1476,7 +1476,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2d42c6fa.wav"
+    "file": "2d42c6fa.ogg"
    },
    {
     "type": "narrative",
@@ -1484,7 +1484,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4792c144.wav"
+    "file": "4792c144.ogg"
    },
    {
     "type": "narrative",
@@ -1492,7 +1492,7 @@
     "character": "Sarah",
     "voice": "af_sarah",
     "speed": 0.94,
-    "file": "24623c15.wav"
+    "file": "24623c15.ogg"
    },
    {
     "type": "narrative",
@@ -1500,7 +1500,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "aca19bd8.wav"
+    "file": "aca19bd8.ogg"
    },
    {
     "type": "narrative",
@@ -1508,7 +1508,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f1b7256f.wav"
+    "file": "f1b7256f.ogg"
    },
    {
     "type": "narrative",
@@ -1516,7 +1516,7 @@
     "character": "Hagar",
     "voice": "af_nicole",
     "speed": 0.93,
-    "file": "e62f2e55.wav"
+    "file": "e62f2e55.ogg"
    },
    {
     "type": "narrative",
@@ -1524,7 +1524,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "e58188d8.wav"
+    "file": "e58188d8.ogg"
    },
    {
     "type": "narrative",
@@ -1532,7 +1532,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "127af752.wav"
+    "file": "127af752.ogg"
    },
    {
     "type": "interactive",
@@ -1547,7 +1547,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "27b9fc82.wav"
+    "file": "27b9fc82.ogg"
    }
   ],
   "sodom": [
@@ -1557,7 +1557,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "d54e5669.wav"
+    "file": "d54e5669.ogg"
    },
    {
     "type": "narrative",
@@ -1565,7 +1565,7 @@
     "character": "Abraham",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "1900c06f.wav"
+    "file": "1900c06f.ogg"
    },
    {
     "type": "narrative",
@@ -1573,7 +1573,7 @@
     "character": "Abraham",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "b2b19ac4.wav"
+    "file": "b2b19ac4.ogg"
    },
    {
     "type": "narrative",
@@ -1581,7 +1581,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ff2dd9c1.wav"
+    "file": "ff2dd9c1.ogg"
    },
    {
     "type": "narrative",
@@ -1589,7 +1589,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ffd2007f.wav"
+    "file": "ffd2007f.ogg"
    },
    {
     "type": "narrative",
@@ -1597,7 +1597,7 @@
     "character": "Lot",
     "voice": "am_fenrir",
     "speed": 0.92,
-    "file": "f00182e7.wav"
+    "file": "f00182e7.ogg"
    },
    {
     "type": "interactive",
@@ -1612,7 +1612,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "7c9ff5f6.wav"
+    "file": "7c9ff5f6.ogg"
    },
    {
     "type": "narrative",
@@ -1620,7 +1620,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "79303834.wav"
+    "file": "79303834.ogg"
    },
    {
     "type": "narrative",
@@ -1628,7 +1628,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "40605992.wav"
+    "file": "40605992.ogg"
    },
    {
     "type": "narrative",
@@ -1636,7 +1636,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f3b9cc15.wav"
+    "file": "f3b9cc15.ogg"
    },
    {
     "type": "narrative",
@@ -1644,7 +1644,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "df23428a.wav"
+    "file": "df23428a.ogg"
    },
    {
     "type": "narrative",
@@ -1652,7 +1652,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "e7b1c8e1.wav"
+    "file": "e7b1c8e1.ogg"
    },
    {
     "type": "narrative",
@@ -1660,7 +1660,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e66851be.wav"
+    "file": "e66851be.ogg"
    },
    {
     "type": "interactive",
@@ -1675,7 +1675,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "925c620a.wav"
+    "file": "925c620a.ogg"
    },
    {
     "type": "narrative",
@@ -1683,7 +1683,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4f4a8b93.wav"
+    "file": "4f4a8b93.ogg"
    },
    {
     "type": "interactive",
@@ -1698,7 +1698,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "1164e714.wav"
+    "file": "1164e714.ogg"
    }
   ],
   "rebekah": [
@@ -1708,7 +1708,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c923f1af.wav"
+    "file": "c923f1af.ogg"
    },
    {
     "type": "narrative",
@@ -1716,7 +1716,7 @@
     "character": "Abraham",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "2f120596.wav"
+    "file": "2f120596.ogg"
    },
    {
     "type": "narrative",
@@ -1724,7 +1724,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e2c71d59.wav"
+    "file": "e2c71d59.ogg"
    },
    {
     "type": "narrative",
@@ -1732,7 +1732,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ca8958b9.wav"
+    "file": "ca8958b9.ogg"
    },
    {
     "type": "narrative",
@@ -1740,7 +1740,7 @@
     "character": "Servant",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "e7846b51.wav"
+    "file": "e7846b51.ogg"
    },
    {
     "type": "interactive",
@@ -1755,7 +1755,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f00fc3.wav"
+    "file": "f00fc3.ogg"
    },
    {
     "type": "narrative",
@@ -1763,7 +1763,7 @@
     "character": "Rebekah",
     "voice": "af_sky",
     "speed": 0.95,
-    "file": "342ce3fc.wav"
+    "file": "342ce3fc.ogg"
    },
    {
     "type": "narrative",
@@ -1771,7 +1771,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "fd10c985.wav"
+    "file": "fd10c985.ogg"
    },
    {
     "type": "narrative",
@@ -1779,7 +1779,7 @@
     "character": "Servant",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "b73a2b77.wav"
+    "file": "b73a2b77.ogg"
    },
    {
     "type": "narrative",
@@ -1787,7 +1787,7 @@
     "character": "Laban",
     "voice": "am_fenrir",
     "speed": 0.9,
-    "file": "72328a63.wav"
+    "file": "72328a63.ogg"
    },
    {
     "type": "narrative",
@@ -1795,7 +1795,7 @@
     "character": "Servant",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "e1a3821.wav"
+    "file": "e1a3821.ogg"
    },
    {
     "type": "narrative",
@@ -1803,7 +1803,7 @@
     "character": "Rebekah",
     "voice": "af_sky",
     "speed": 0.95,
-    "file": "a1123f97.wav"
+    "file": "a1123f97.ogg"
    },
    {
     "type": "interactive",
@@ -1818,7 +1818,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "bf42c5f.wav"
+    "file": "bf42c5f.ogg"
    },
    {
     "type": "narrative",
@@ -1826,7 +1826,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b80cbecc.wav"
+    "file": "b80cbecc.ogg"
    },
    {
     "type": "narrative",
@@ -1834,7 +1834,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "980b034a.wav"
+    "file": "980b034a.ogg"
    }
   ],
   "esau": [
@@ -1844,7 +1844,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f9c687e3.wav"
+    "file": "f9c687e3.ogg"
    },
    {
     "type": "narrative",
@@ -1852,7 +1852,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "d7490998.wav"
+    "file": "d7490998.ogg"
    },
    {
     "type": "narrative",
@@ -1860,7 +1860,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d699e593.wav"
+    "file": "d699e593.ogg"
    },
    {
     "type": "narrative",
@@ -1868,7 +1868,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "cb6a112d.wav"
+    "file": "cb6a112d.ogg"
    },
    {
     "type": "narrative",
@@ -1876,7 +1876,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "52363b5a.wav"
+    "file": "52363b5a.ogg"
    },
    {
     "type": "interactive",
@@ -1891,7 +1891,7 @@
     "character": "Esau",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "f1e4df71.wav"
+    "file": "f1e4df71.ogg"
    },
    {
     "type": "narrative",
@@ -1899,7 +1899,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "ec52681e.wav"
+    "file": "ec52681e.ogg"
    },
    {
     "type": "narrative",
@@ -1907,7 +1907,7 @@
     "character": "Esau",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "17b701c4.wav"
+    "file": "17b701c4.ogg"
    },
    {
     "type": "narrative",
@@ -1915,7 +1915,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5333dae0.wav"
+    "file": "5333dae0.ogg"
    },
    {
     "type": "narrative",
@@ -1923,7 +1923,7 @@
     "character": "Isaac",
     "voice": "am_onyx",
     "speed": 0.94,
-    "file": "8d78c696.wav"
+    "file": "8d78c696.ogg"
    },
    {
     "type": "narrative",
@@ -1931,7 +1931,7 @@
     "character": "Rebekah",
     "voice": "af_sky",
     "speed": 0.95,
-    "file": "2475ee98.wav"
+    "file": "2475ee98.ogg"
    },
    {
     "type": "narrative",
@@ -1939,7 +1939,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2ecaaa45.wav"
+    "file": "2ecaaa45.ogg"
    },
    {
     "type": "interactive",
@@ -1954,7 +1954,7 @@
     "character": "Isaac",
     "voice": "am_onyx",
     "speed": 0.94,
-    "file": "11980169.wav"
+    "file": "11980169.ogg"
    },
    {
     "type": "narrative",
@@ -1962,7 +1962,7 @@
     "character": "Isaac",
     "voice": "am_onyx",
     "speed": 0.94,
-    "file": "f9dd5646.wav"
+    "file": "f9dd5646.ogg"
    },
    {
     "type": "narrative",
@@ -1970,7 +1970,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2c04c62d.wav"
+    "file": "2c04c62d.ogg"
    },
    {
     "type": "narrative",
@@ -1978,7 +1978,7 @@
     "character": "Esau",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "c31124d3.wav"
+    "file": "c31124d3.ogg"
    },
    {
     "type": "narrative",
@@ -1986,7 +1986,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "7bb9a6e6.wav"
+    "file": "7bb9a6e6.ogg"
    },
    {
     "type": "narrative",
@@ -1994,7 +1994,7 @@
     "character": "Rebekah",
     "voice": "af_sky",
     "speed": 0.95,
-    "file": "68a42401.wav"
+    "file": "68a42401.ogg"
    }
   ],
   "laban": [
@@ -2004,7 +2004,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "995c5e35.wav"
+    "file": "995c5e35.ogg"
    },
    {
     "type": "narrative",
@@ -2012,7 +2012,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8794dab7.wav"
+    "file": "8794dab7.ogg"
    },
    {
     "type": "narrative",
@@ -2020,7 +2020,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "7269fe1d.wav"
+    "file": "7269fe1d.ogg"
    },
    {
     "type": "narrative",
@@ -2028,7 +2028,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b4038c0a.wav"
+    "file": "b4038c0a.ogg"
    },
    {
     "type": "interactive",
@@ -2043,7 +2043,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c1939995.wav"
+    "file": "c1939995.ogg"
    },
    {
     "type": "narrative",
@@ -2051,7 +2051,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d4a4ea7c.wav"
+    "file": "d4a4ea7c.ogg"
    },
    {
     "type": "narrative",
@@ -2059,7 +2059,7 @@
     "character": "Laban",
     "voice": "am_fenrir",
     "speed": 0.9,
-    "file": "7d853914.wav"
+    "file": "7d853914.ogg"
    },
    {
     "type": "narrative",
@@ -2067,7 +2067,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "56dbfab5.wav"
+    "file": "56dbfab5.ogg"
    },
    {
     "type": "narrative",
@@ -2075,7 +2075,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c8431085.wav"
+    "file": "c8431085.ogg"
    },
    {
     "type": "narrative",
@@ -2083,7 +2083,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "18770b85.wav"
+    "file": "18770b85.ogg"
    },
    {
     "type": "narrative",
@@ -2091,7 +2091,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "1fcd2140.wav"
+    "file": "1fcd2140.ogg"
    },
    {
     "type": "narrative",
@@ -2099,7 +2099,7 @@
     "character": "Laban",
     "voice": "am_fenrir",
     "speed": 0.9,
-    "file": "76ec2fce.wav"
+    "file": "76ec2fce.ogg"
    },
    {
     "type": "narrative",
@@ -2107,7 +2107,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "20467f5c.wav"
+    "file": "20467f5c.ogg"
    },
    {
     "type": "narrative",
@@ -2115,7 +2115,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8f3d94f1.wav"
+    "file": "8f3d94f1.ogg"
    },
    {
     "type": "narrative",
@@ -2123,7 +2123,7 @@
     "character": "Rachel",
     "voice": "af_sky",
     "speed": 0.95,
-    "file": "3707614c.wav"
+    "file": "3707614c.ogg"
    },
    {
     "type": "interactive",
@@ -2138,7 +2138,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d69bbac7.wav"
+    "file": "d69bbac7.ogg"
    }
   ],
   "peniel": [
@@ -2148,7 +2148,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "d5e6b789.wav"
+    "file": "d5e6b789.ogg"
    },
    {
     "type": "narrative",
@@ -2156,7 +2156,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e8b3976b.wav"
+    "file": "e8b3976b.ogg"
    },
    {
     "type": "narrative",
@@ -2164,7 +2164,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "6b57d41f.wav"
+    "file": "6b57d41f.ogg"
    },
    {
     "type": "narrative",
@@ -2172,7 +2172,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "86f8f16d.wav"
+    "file": "86f8f16d.ogg"
    },
    {
     "type": "narrative",
@@ -2180,7 +2180,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ab7fed9b.wav"
+    "file": "ab7fed9b.ogg"
    },
    {
     "type": "narrative",
@@ -2188,7 +2188,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "14afae5e.wav"
+    "file": "14afae5e.ogg"
    },
    {
     "type": "interactive",
@@ -2203,7 +2203,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "de33b37d.wav"
+    "file": "de33b37d.ogg"
    },
    {
     "type": "narrative",
@@ -2211,7 +2211,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "45ae0cad.wav"
+    "file": "45ae0cad.ogg"
    },
    {
     "type": "narrative",
@@ -2219,7 +2219,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "62f3295b.wav"
+    "file": "62f3295b.ogg"
    },
    {
     "type": "narrative",
@@ -2227,7 +2227,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "28dd3fd.wav"
+    "file": "28dd3fd.ogg"
    },
    {
     "type": "narrative",
@@ -2235,7 +2235,7 @@
     "character": "Angel",
     "voice": "af_bella",
     "speed": 0.9,
-    "file": "b2e8e38a.wav"
+    "file": "b2e8e38a.ogg"
    },
    {
     "type": "narrative",
@@ -2243,7 +2243,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "3996c79b.wav"
+    "file": "3996c79b.ogg"
    },
    {
     "type": "narrative",
@@ -2251,7 +2251,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4fe90616.wav"
+    "file": "4fe90616.ogg"
    },
    {
     "type": "interactive",
@@ -2266,7 +2266,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "88cf4c1c.wav"
+    "file": "88cf4c1c.ogg"
    },
    {
     "type": "narrative",
@@ -2274,7 +2274,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a327575a.wav"
+    "file": "a327575a.ogg"
    }
   ],
   "joseph": [
@@ -2284,7 +2284,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "63ae265c.wav"
+    "file": "63ae265c.ogg"
    },
    {
     "type": "narrative",
@@ -2292,7 +2292,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "f540d12.wav"
+    "file": "f540d12.ogg"
    },
    {
     "type": "narrative",
@@ -2300,7 +2300,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "ee57044f.wav"
+    "file": "ee57044f.ogg"
    },
    {
     "type": "interactive",
@@ -2315,7 +2315,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "745a5a18.wav"
+    "file": "745a5a18.ogg"
    },
    {
     "type": "narrative",
@@ -2323,7 +2323,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "6582b2eb.wav"
+    "file": "6582b2eb.ogg"
    },
    {
     "type": "narrative",
@@ -2331,7 +2331,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e97ebdbf.wav"
+    "file": "e97ebdbf.ogg"
    },
    {
     "type": "interactive",
@@ -2346,7 +2346,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "5727c612.wav"
+    "file": "5727c612.ogg"
    },
    {
     "type": "narrative",
@@ -2354,7 +2354,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "80473388.wav"
+    "file": "80473388.ogg"
    },
    {
     "type": "interactive",
@@ -2369,7 +2369,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "244d4d10.wav"
+    "file": "244d4d10.ogg"
    },
    {
     "type": "narrative",
@@ -2377,7 +2377,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "49b2e69d.wav"
+    "file": "49b2e69d.ogg"
    },
    {
     "type": "narrative",
@@ -2385,7 +2385,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "349b4bc8.wav"
+    "file": "349b4bc8.ogg"
    },
    {
     "type": "narrative",
@@ -2393,7 +2393,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3d8c3f0f.wav"
+    "file": "3d8c3f0f.ogg"
    },
    {
     "type": "narrative",
@@ -2401,7 +2401,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d3cdd3c.wav"
+    "file": "d3cdd3c.ogg"
    },
    {
     "type": "narrative",
@@ -2409,7 +2409,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "27deba80.wav"
+    "file": "27deba80.ogg"
    },
    {
     "type": "narrative",
@@ -2417,7 +2417,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d0ce5963.wav"
+    "file": "d0ce5963.ogg"
    },
    {
     "type": "narrative",
@@ -2425,7 +2425,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e36715a5.wav"
+    "file": "e36715a5.ogg"
    }
   ],
   "potiphar": [
@@ -2435,7 +2435,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e9b2eee.wav"
+    "file": "e9b2eee.ogg"
    },
    {
     "type": "narrative",
@@ -2443,7 +2443,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ec4725f7.wav"
+    "file": "ec4725f7.ogg"
    },
    {
     "type": "narrative",
@@ -2451,7 +2451,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8d27e1d0.wav"
+    "file": "8d27e1d0.ogg"
    },
    {
     "type": "narrative",
@@ -2459,7 +2459,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "694de91c.wav"
+    "file": "694de91c.ogg"
    },
    {
     "type": "interactive",
@@ -2474,7 +2474,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b1758ea7.wav"
+    "file": "b1758ea7.ogg"
    },
    {
     "type": "narrative",
@@ -2482,7 +2482,7 @@
     "character": "Wife",
     "voice": "af_nicole",
     "speed": 0.93,
-    "file": "1b3e6e23.wav"
+    "file": "1b3e6e23.ogg"
    },
    {
     "type": "narrative",
@@ -2490,7 +2490,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "9b72409.wav"
+    "file": "9b72409.ogg"
    },
    {
     "type": "narrative",
@@ -2498,7 +2498,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b3b6c04a.wav"
+    "file": "b3b6c04a.ogg"
    },
    {
     "type": "narrative",
@@ -2506,7 +2506,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "15609da4.wav"
+    "file": "15609da4.ogg"
    },
    {
     "type": "narrative",
@@ -2514,7 +2514,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b6c92013.wav"
+    "file": "b6c92013.ogg"
    },
    {
     "type": "interactive",
@@ -2529,7 +2529,7 @@
     "character": "Wife",
     "voice": "af_nicole",
     "speed": 0.93,
-    "file": "a7183626.wav"
+    "file": "a7183626.ogg"
    },
    {
     "type": "narrative",
@@ -2537,7 +2537,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "484e7edb.wav"
+    "file": "484e7edb.ogg"
    },
    {
     "type": "narrative",
@@ -2545,7 +2545,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2f2bcd4f.wav"
+    "file": "2f2bcd4f.ogg"
    },
    {
     "type": "narrative",
@@ -2553,7 +2553,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "fa0d1a94.wav"
+    "file": "fa0d1a94.ogg"
    },
    {
     "type": "narrative",
@@ -2561,7 +2561,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "88211f23.wav"
+    "file": "88211f23.ogg"
    }
   ],
   "cupbearer": [
@@ -2571,7 +2571,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "77be09fd.wav"
+    "file": "77be09fd.ogg"
    },
    {
     "type": "narrative",
@@ -2579,7 +2579,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "527c1b1d.wav"
+    "file": "527c1b1d.ogg"
    },
    {
     "type": "narrative",
@@ -2587,7 +2587,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "1af21e69.wav"
+    "file": "1af21e69.ogg"
    },
    {
     "type": "narrative",
@@ -2595,7 +2595,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4986cc19.wav"
+    "file": "4986cc19.ogg"
    },
    {
     "type": "narrative",
@@ -2603,7 +2603,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "a98cfc27.wav"
+    "file": "a98cfc27.ogg"
    },
    {
     "type": "narrative",
@@ -2611,7 +2611,7 @@
     "character": "Cupbearer",
     "voice": "am_liam",
     "speed": 0.92,
-    "file": "5413c5ed.wav"
+    "file": "5413c5ed.ogg"
    },
    {
     "type": "narrative",
@@ -2619,7 +2619,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "839eae1b.wav"
+    "file": "839eae1b.ogg"
    },
    {
     "type": "narrative",
@@ -2627,7 +2627,7 @@
     "character": "Cupbearer",
     "voice": "am_liam",
     "speed": 0.92,
-    "file": "4f70137c.wav"
+    "file": "4f70137c.ogg"
    },
    {
     "type": "narrative",
@@ -2635,7 +2635,7 @@
     "character": "Cupbearer",
     "voice": "am_liam",
     "speed": 0.92,
-    "file": "ba66d252.wav"
+    "file": "ba66d252.ogg"
    },
    {
     "type": "interactive",
@@ -2650,7 +2650,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "18f2504d.wav"
+    "file": "18f2504d.ogg"
    },
    {
     "type": "narrative",
@@ -2658,7 +2658,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "2df920ea.wav"
+    "file": "2df920ea.ogg"
    },
    {
     "type": "narrative",
@@ -2666,7 +2666,7 @@
     "character": "Baker",
     "voice": "am_eric",
     "speed": 0.9,
-    "file": "141249db.wav"
+    "file": "141249db.ogg"
    },
    {
     "type": "interactive",
@@ -2681,7 +2681,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "64294098.wav"
+    "file": "64294098.ogg"
    },
    {
     "type": "narrative",
@@ -2689,7 +2689,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "cc5a0b45.wav"
+    "file": "cc5a0b45.ogg"
    },
    {
     "type": "narrative",
@@ -2697,7 +2697,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2d061277.wav"
+    "file": "2d061277.ogg"
    },
    {
     "type": "narrative",
@@ -2705,7 +2705,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d491b519.wav"
+    "file": "d491b519.ogg"
    }
   ],
   "pharaoh": [
@@ -2715,7 +2715,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "aa063d2f.wav"
+    "file": "aa063d2f.ogg"
    },
    {
     "type": "narrative",
@@ -2723,7 +2723,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d37e5e0.wav"
+    "file": "d37e5e0.ogg"
    },
    {
     "type": "narrative",
@@ -2731,7 +2731,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3b8197e4.wav"
+    "file": "3b8197e4.ogg"
    },
    {
     "type": "interactive",
@@ -2746,7 +2746,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4e175e2d.wav"
+    "file": "4e175e2d.ogg"
    },
    {
     "type": "narrative",
@@ -2754,7 +2754,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "773ec988.wav"
+    "file": "773ec988.ogg"
    },
    {
     "type": "narrative",
@@ -2762,7 +2762,7 @@
     "character": "Cupbearer",
     "voice": "am_liam",
     "speed": 0.92,
-    "file": "f12a4c36.wav"
+    "file": "f12a4c36.ogg"
    },
    {
     "type": "narrative",
@@ -2770,7 +2770,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ccb77c61.wav"
+    "file": "ccb77c61.ogg"
    },
    {
     "type": "interactive",
@@ -2785,7 +2785,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "aafd2ca0.wav"
+    "file": "aafd2ca0.ogg"
    },
    {
     "type": "narrative",
@@ -2793,7 +2793,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "a1921cbd.wav"
+    "file": "a1921cbd.ogg"
    },
    {
     "type": "narrative",
@@ -2801,7 +2801,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "e4358407.wav"
+    "file": "e4358407.ogg"
    },
    {
     "type": "narrative",
@@ -2809,7 +2809,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "73b11f8c.wav"
+    "file": "73b11f8c.ogg"
    },
    {
     "type": "narrative",
@@ -2817,7 +2817,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "50e7b09d.wav"
+    "file": "50e7b09d.ogg"
    },
    {
     "type": "narrative",
@@ -2825,7 +2825,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "6c763529.wav"
+    "file": "6c763529.ogg"
    },
    {
     "type": "narrative",
@@ -2833,7 +2833,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "1c2bcf20.wav"
+    "file": "1c2bcf20.ogg"
    },
    {
     "type": "narrative",
@@ -2841,7 +2841,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "7f753737.wav"
+    "file": "7f753737.ogg"
    },
    {
     "type": "narrative",
@@ -2849,7 +2849,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "63b6595f.wav"
+    "file": "63b6595f.ogg"
    },
    {
     "type": "interactive",
@@ -2864,7 +2864,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "40271076.wav"
+    "file": "40271076.ogg"
    },
    {
     "type": "narrative",
@@ -2872,7 +2872,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "6c209012.wav"
+    "file": "6c209012.ogg"
    },
    {
     "type": "narrative",
@@ -2880,7 +2880,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c0e30524.wav"
+    "file": "c0e30524.ogg"
    },
    {
     "type": "narrative",
@@ -2888,7 +2888,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "258728fa.wav"
+    "file": "258728fa.ogg"
    },
    {
     "type": "narrative",
@@ -2896,7 +2896,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "993566c9.wav"
+    "file": "993566c9.ogg"
    }
   ],
   "famine": [
@@ -2906,7 +2906,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "2ece07c2.wav"
+    "file": "2ece07c2.ogg"
    },
    {
     "type": "narrative",
@@ -2914,7 +2914,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "f011b3bb.wav"
+    "file": "f011b3bb.ogg"
    },
    {
     "type": "narrative",
@@ -2922,7 +2922,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a6c6ada4.wav"
+    "file": "a6c6ada4.ogg"
    },
    {
     "type": "interactive",
@@ -2937,7 +2937,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "aff9c1d6.wav"
+    "file": "aff9c1d6.ogg"
    },
    {
     "type": "narrative",
@@ -2945,7 +2945,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "c48f0b91.wav"
+    "file": "c48f0b91.ogg"
    },
    {
     "type": "narrative",
@@ -2953,7 +2953,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "26b097c2.wav"
+    "file": "26b097c2.ogg"
    },
    {
     "type": "narrative",
@@ -2961,7 +2961,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "966f6d57.wav"
+    "file": "966f6d57.ogg"
    },
    {
     "type": "narrative",
@@ -2969,7 +2969,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "27d93651.wav"
+    "file": "27d93651.ogg"
    },
    {
     "type": "narrative",
@@ -2977,7 +2977,7 @@
     "character": "Reuben",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "808a59fe.wav"
+    "file": "808a59fe.ogg"
    },
    {
     "type": "narrative",
@@ -2985,7 +2985,7 @@
     "character": "Reuben",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "fac056da.wav"
+    "file": "fac056da.ogg"
    },
    {
     "type": "narrative",
@@ -2993,7 +2993,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "558052ad.wav"
+    "file": "558052ad.ogg"
    },
    {
     "type": "narrative",
@@ -3001,7 +3001,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "420cb39.wav"
+    "file": "420cb39.ogg"
    },
    {
     "type": "interactive",
@@ -3016,7 +3016,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "d2368ba1.wav"
+    "file": "d2368ba1.ogg"
    },
    {
     "type": "narrative",
@@ -3024,7 +3024,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "cd6dc926.wav"
+    "file": "cd6dc926.ogg"
    },
    {
     "type": "narrative",
@@ -3032,7 +3032,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "6d536837.wav"
+    "file": "6d536837.ogg"
    },
    {
     "type": "narrative",
@@ -3040,7 +3040,7 @@
     "character": "Reuben",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "9081aec9.wav"
+    "file": "9081aec9.ogg"
    },
    {
     "type": "narrative",
@@ -3048,7 +3048,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "417a417d.wav"
+    "file": "417a417d.ogg"
    }
   ],
   "cup": [
@@ -3058,7 +3058,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "db370d31.wav"
+    "file": "db370d31.ogg"
    },
    {
     "type": "narrative",
@@ -3066,7 +3066,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "4d27adcb.wav"
+    "file": "4d27adcb.ogg"
    },
    {
     "type": "narrative",
@@ -3074,7 +3074,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "c2665bb5.wav"
+    "file": "c2665bb5.ogg"
    },
    {
     "type": "interactive",
@@ -3089,7 +3089,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "99d07b6f.wav"
+    "file": "99d07b6f.ogg"
    },
    {
     "type": "interactive",
@@ -3104,7 +3104,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "ef34c1ed.wav"
+    "file": "ef34c1ed.ogg"
    },
    {
     "type": "narrative",
@@ -3112,7 +3112,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b91e7865.wav"
+    "file": "b91e7865.ogg"
    },
    {
     "type": "narrative",
@@ -3120,7 +3120,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d69f0296.wav"
+    "file": "d69f0296.ogg"
    },
    {
     "type": "narrative",
@@ -3128,7 +3128,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "452df604.wav"
+    "file": "452df604.ogg"
    },
    {
     "type": "narrative",
@@ -3136,7 +3136,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "2948c998.wav"
+    "file": "2948c998.ogg"
    },
    {
     "type": "interactive",
@@ -3151,7 +3151,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "45fbb4f5.wav"
+    "file": "45fbb4f5.ogg"
    },
    {
     "type": "narrative",
@@ -3159,7 +3159,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5d656b03.wav"
+    "file": "5d656b03.ogg"
    },
    {
     "type": "interactive",
@@ -3174,7 +3174,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "b5a7f1f.wav"
+    "file": "b5a7f1f.ogg"
    },
    {
     "type": "narrative",
@@ -3182,7 +3182,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "1e408a26.wav"
+    "file": "1e408a26.ogg"
    },
    {
     "type": "narrative",
@@ -3190,7 +3190,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "8961e33.wav"
+    "file": "8961e33.ogg"
    },
    {
     "type": "narrative",
@@ -3198,7 +3198,7 @@
     "character": "Judah",
     "voice": "am_liam",
     "speed": 0.9,
-    "file": "90598aa3.wav"
+    "file": "90598aa3.ogg"
    },
    {
     "type": "interactive",
@@ -3215,7 +3215,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2a1295d.wav"
+    "file": "2a1295d.ogg"
    },
    {
     "type": "narrative",
@@ -3223,7 +3223,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "597826f9.wav"
+    "file": "597826f9.ogg"
    },
    {
     "type": "narrative",
@@ -3231,7 +3231,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "31943a09.wav"
+    "file": "31943a09.ogg"
    },
    {
     "type": "interactive",
@@ -3246,7 +3246,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5cdbee95.wav"
+    "file": "5cdbee95.ogg"
    },
    {
     "type": "narrative",
@@ -3254,7 +3254,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "3f524782.wav"
+    "file": "3f524782.ogg"
    },
    {
     "type": "narrative",
@@ -3262,7 +3262,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b19b60d4.wav"
+    "file": "b19b60d4.ogg"
    },
    {
     "type": "narrative",
@@ -3270,7 +3270,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "bc62ee96.wav"
+    "file": "bc62ee96.ogg"
    },
    {
     "type": "narrative",
@@ -3278,7 +3278,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "1d2767b4.wav"
+    "file": "1d2767b4.ogg"
    },
    {
     "type": "interactive",
@@ -3293,7 +3293,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "bdea10bb.wav"
+    "file": "bdea10bb.ogg"
    },
    {
     "type": "narrative",
@@ -3301,7 +3301,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "d4f6c597.wav"
+    "file": "d4f6c597.ogg"
    },
    {
     "type": "narrative",
@@ -3309,7 +3309,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "1a406b84.wav"
+    "file": "1a406b84.ogg"
    },
    {
     "type": "narrative",
@@ -3317,7 +3317,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "d7d4b15f.wav"
+    "file": "d7d4b15f.ogg"
    },
    {
     "type": "narrative",
@@ -3325,7 +3325,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "e476ffe4.wav"
+    "file": "e476ffe4.ogg"
    },
    {
     "type": "interactive",
@@ -3340,7 +3340,7 @@
     "character": "Jacob",
     "voice": "am_michael",
     "speed": 0.92,
-    "file": "5426c0aa.wav"
+    "file": "5426c0aa.ogg"
    },
    {
     "type": "narrative",
@@ -3348,7 +3348,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8d9d85b.wav"
+    "file": "8d9d85b.ogg"
    },
    {
     "type": "narrative",
@@ -3356,7 +3356,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "676974ca.wav"
+    "file": "676974ca.ogg"
    },
    {
     "type": "narrative",
@@ -3364,7 +3364,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e0192981.wav"
+    "file": "e0192981.ogg"
    },
    {
     "type": "interactive",
@@ -3379,7 +3379,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "10e34c5e.wav"
+    "file": "10e34c5e.ogg"
    },
    {
     "type": "narrative",
@@ -3387,7 +3387,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "d09b4ddc.wav"
+    "file": "d09b4ddc.ogg"
    },
    {
     "type": "narrative",
@@ -3395,7 +3395,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "6aecb4da.wav"
+    "file": "6aecb4da.ogg"
    },
    {
     "type": "narrative",
@@ -3403,7 +3403,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "3ec30ea.wav"
+    "file": "3ec30ea.ogg"
    },
    {
     "type": "narrative",
@@ -3411,7 +3411,7 @@
     "character": "Joseph",
     "voice": "am_eric",
     "speed": 0.94,
-    "file": "742f8899.wav"
+    "file": "742f8899.ogg"
    },
    {
     "type": "narrative",
@@ -3419,7 +3419,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "10b4331e.wav"
+    "file": "10b4331e.ogg"
    },
    {
     "type": "narrative",
@@ -3427,7 +3427,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "de839baa.wav"
+    "file": "de839baa.ogg"
    }
   ],
   "bondage": [
@@ -3437,7 +3437,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "9131c70c.wav"
+    "file": "9131c70c.ogg"
    },
    {
     "type": "narrative",
@@ -3445,7 +3445,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "cfa4827d.wav"
+    "file": "cfa4827d.ogg"
    },
    {
     "type": "narrative",
@@ -3453,7 +3453,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5a88bb7e.wav"
+    "file": "5a88bb7e.ogg"
    },
    {
     "type": "narrative",
@@ -3461,7 +3461,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "6597cbbe.wav"
+    "file": "6597cbbe.ogg"
    },
    {
     "type": "narrative",
@@ -3469,7 +3469,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2babe997.wav"
+    "file": "2babe997.ogg"
    },
    {
     "type": "narrative",
@@ -3477,7 +3477,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "edbe6e78.wav"
+    "file": "edbe6e78.ogg"
    },
    {
     "type": "narrative",
@@ -3485,7 +3485,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a1ffa0b0.wav"
+    "file": "a1ffa0b0.ogg"
    },
    {
     "type": "narrative",
@@ -3493,7 +3493,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "76332113.wav"
+    "file": "76332113.ogg"
    },
    {
     "type": "interactive",
@@ -3508,7 +3508,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "bf523027.wav"
+    "file": "bf523027.ogg"
    },
    {
     "type": "narrative",
@@ -3516,7 +3516,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5bed8b6c.wav"
+    "file": "5bed8b6c.ogg"
    },
    {
     "type": "narrative",
@@ -3524,7 +3524,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "62b89cff.wav"
+    "file": "62b89cff.ogg"
    },
    {
     "type": "narrative",
@@ -3532,7 +3532,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "635715e9.wav"
+    "file": "635715e9.ogg"
    },
    {
     "type": "narrative",
@@ -3540,7 +3540,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d98e4bfb.wav"
+    "file": "d98e4bfb.ogg"
    },
    {
     "type": "interactive",
@@ -3555,7 +3555,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4c402c87.wav"
+    "file": "4c402c87.ogg"
    },
    {
     "type": "narrative",
@@ -3563,7 +3563,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a9971416.wav"
+    "file": "a9971416.ogg"
    },
    {
     "type": "narrative",
@@ -3571,7 +3571,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "dbe9640e.wav"
+    "file": "dbe9640e.ogg"
    },
    {
     "type": "narrative",
@@ -3579,7 +3579,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e56d5db2.wav"
+    "file": "e56d5db2.ogg"
    }
   ],
   "bush": [
@@ -3589,7 +3589,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c80e03c0.wav"
+    "file": "c80e03c0.ogg"
    },
    {
     "type": "interactive",
@@ -3604,7 +3604,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "67a136b8.wav"
+    "file": "67a136b8.ogg"
    },
    {
     "type": "narrative",
@@ -3612,7 +3612,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ba4a288c.wav"
+    "file": "ba4a288c.ogg"
    },
    {
     "type": "narrative",
@@ -3620,7 +3620,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "217f5242.wav"
+    "file": "217f5242.ogg"
    },
    {
     "type": "narrative",
@@ -3628,7 +3628,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "9181c3b5.wav"
+    "file": "9181c3b5.ogg"
    },
    {
     "type": "narrative",
@@ -3636,7 +3636,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "3caf3953.wav"
+    "file": "3caf3953.ogg"
    },
    {
     "type": "narrative",
@@ -3644,7 +3644,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "405b0d14.wav"
+    "file": "405b0d14.ogg"
    },
    {
     "type": "narrative",
@@ -3652,7 +3652,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "20b54266.wav"
+    "file": "20b54266.ogg"
    },
    {
     "type": "narrative",
@@ -3660,7 +3660,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "be479803.wav"
+    "file": "be479803.ogg"
    },
    {
     "type": "narrative",
@@ -3668,7 +3668,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "a58bca81.wav"
+    "file": "a58bca81.ogg"
    },
    {
     "type": "narrative",
@@ -3676,7 +3676,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "9225fbb8.wav"
+    "file": "9225fbb8.ogg"
    },
    {
     "type": "narrative",
@@ -3684,7 +3684,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d89cab9e.wav"
+    "file": "d89cab9e.ogg"
    },
    {
     "type": "narrative",
@@ -3692,7 +3692,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a6459cad.wav"
+    "file": "a6459cad.ogg"
    },
    {
     "type": "interactive",
@@ -3707,7 +3707,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "dd502a9d.wav"
+    "file": "dd502a9d.ogg"
    }
   ],
   "plagues": [
@@ -3717,7 +3717,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "21f0545.wav"
+    "file": "21f0545.ogg"
    },
    {
     "type": "narrative",
@@ -3725,7 +3725,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "830dc8d3.wav"
+    "file": "830dc8d3.ogg"
    },
    {
     "type": "interactive",
@@ -3740,7 +3740,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "996c1948.wav"
+    "file": "996c1948.ogg"
    },
    {
     "type": "narrative",
@@ -3748,7 +3748,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "409a477a.wav"
+    "file": "409a477a.ogg"
    },
    {
     "type": "narrative",
@@ -3756,7 +3756,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "f46c752f.wav"
+    "file": "f46c752f.ogg"
    },
    {
     "type": "narrative",
@@ -3764,7 +3764,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "952ccef7.wav"
+    "file": "952ccef7.ogg"
    },
    {
     "type": "narrative",
@@ -3772,7 +3772,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "56b0d52a.wav"
+    "file": "56b0d52a.ogg"
    },
    {
     "type": "interactive",
@@ -3787,7 +3787,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "62633390.wav"
+    "file": "62633390.ogg"
    },
    {
     "type": "narrative",
@@ -3795,7 +3795,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "c5e3ce8c.wav"
+    "file": "c5e3ce8c.ogg"
    },
    {
     "type": "narrative",
@@ -3803,7 +3803,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "fba5d2f8.wav"
+    "file": "fba5d2f8.ogg"
    },
    {
     "type": "narrative",
@@ -3811,7 +3811,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "59fdafc9.wav"
+    "file": "59fdafc9.ogg"
    },
    {
     "type": "narrative",
@@ -3819,7 +3819,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ccf79897.wav"
+    "file": "ccf79897.ogg"
    },
    {
     "type": "narrative",
@@ -3827,7 +3827,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "335621d6.wav"
+    "file": "335621d6.ogg"
    },
    {
     "type": "narrative",
@@ -3835,7 +3835,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "51606961.wav"
+    "file": "51606961.ogg"
    },
    {
     "type": "interactive",
@@ -3850,7 +3850,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "94ad6681.wav"
+    "file": "94ad6681.ogg"
    },
    {
     "type": "narrative",
@@ -3858,7 +3858,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5fc4a718.wav"
+    "file": "5fc4a718.ogg"
    },
    {
     "type": "narrative",
@@ -3866,7 +3866,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "178bedb0.wav"
+    "file": "178bedb0.ogg"
    },
    {
     "type": "narrative",
@@ -3874,7 +3874,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "943bb34.wav"
+    "file": "943bb34.ogg"
    }
   ],
   "passover": [
@@ -3884,7 +3884,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ae74c988.wav"
+    "file": "ae74c988.ogg"
    },
    {
     "type": "narrative",
@@ -3892,7 +3892,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "eaf5923a.wav"
+    "file": "eaf5923a.ogg"
    },
    {
     "type": "narrative",
@@ -3900,7 +3900,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "1409a96f.wav"
+    "file": "1409a96f.ogg"
    },
    {
     "type": "interactive",
@@ -3915,7 +3915,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "f618fd9d.wav"
+    "file": "f618fd9d.ogg"
    },
    {
     "type": "narrative",
@@ -3923,7 +3923,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "d0a98b3f.wav"
+    "file": "d0a98b3f.ogg"
    },
    {
     "type": "narrative",
@@ -3931,7 +3931,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "2688f775.wav"
+    "file": "2688f775.ogg"
    },
    {
     "type": "narrative",
@@ -3939,7 +3939,7 @@
     "character": "Pharaoh",
     "voice": "am_onyx",
     "speed": 0.86,
-    "file": "7d3d9dba.wav"
+    "file": "7d3d9dba.ogg"
    },
    {
     "type": "narrative",
@@ -3947,7 +3947,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "cf01a023.wav"
+    "file": "cf01a023.ogg"
    },
    {
     "type": "narrative",
@@ -3955,7 +3955,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c5de56e9.wav"
+    "file": "c5de56e9.ogg"
    },
    {
     "type": "narrative",
@@ -3963,7 +3963,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "33c9f6c5.wav"
+    "file": "33c9f6c5.ogg"
    },
    {
     "type": "interactive",
@@ -3980,7 +3980,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "3217ec0c.wav"
+    "file": "3217ec0c.ogg"
    },
    {
     "type": "narrative",
@@ -3988,7 +3988,7 @@
     "character": "People",
     "voice": "am_fenrir",
     "speed": 0.92,
-    "file": "37f14350.wav"
+    "file": "37f14350.ogg"
    },
    {
     "type": "narrative",
@@ -3996,7 +3996,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "b27be25a.wav"
+    "file": "b27be25a.ogg"
    },
    {
     "type": "narrative",
@@ -4004,7 +4004,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "6f55e66b.wav"
+    "file": "6f55e66b.ogg"
    },
    {
     "type": "narrative",
@@ -4012,7 +4012,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "de895a9e.wav"
+    "file": "de895a9e.ogg"
    },
    {
     "type": "interactive",
@@ -4027,7 +4027,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "178a9d8.wav"
+    "file": "178a9d8.ogg"
    },
    {
     "type": "interactive",
@@ -4042,7 +4042,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ffcb7ab2.wav"
+    "file": "ffcb7ab2.ogg"
    },
    {
     "type": "narrative",
@@ -4050,7 +4050,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ab74af99.wav"
+    "file": "ab74af99.ogg"
    },
    {
     "type": "narrative",
@@ -4058,7 +4058,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "794665ff.wav"
+    "file": "794665ff.ogg"
    },
    {
     "type": "narrative",
@@ -4066,7 +4066,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "156951c0.wav"
+    "file": "156951c0.ogg"
    },
    {
     "type": "narrative",
@@ -4074,7 +4074,7 @@
     "character": "Miriam",
     "voice": "af_sky",
     "speed": 0.95,
-    "file": "94b2d3b6.wav"
+    "file": "94b2d3b6.ogg"
    }
   ],
   "wilderness": [
@@ -4084,7 +4084,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ef3de7ea.wav"
+    "file": "ef3de7ea.ogg"
    },
    {
     "type": "narrative",
@@ -4092,7 +4092,7 @@
     "character": "People",
     "voice": "am_fenrir",
     "speed": 0.92,
-    "file": "a1caeafa.wav"
+    "file": "a1caeafa.ogg"
    },
    {
     "type": "narrative",
@@ -4100,7 +4100,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "2d49db54.wav"
+    "file": "2d49db54.ogg"
    },
    {
     "type": "narrative",
@@ -4108,7 +4108,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "45c57dc9.wav"
+    "file": "45c57dc9.ogg"
    },
    {
     "type": "interactive",
@@ -4123,7 +4123,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "7f65f8b0.wav"
+    "file": "7f65f8b0.ogg"
    },
    {
     "type": "narrative",
@@ -4131,7 +4131,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c28baa95.wav"
+    "file": "c28baa95.ogg"
    },
    {
     "type": "narrative",
@@ -4139,7 +4139,7 @@
     "character": "People",
     "voice": "am_fenrir",
     "speed": 0.92,
-    "file": "64d0756d.wav"
+    "file": "64d0756d.ogg"
    },
    {
     "type": "narrative",
@@ -4147,7 +4147,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "b7d3d7f4.wav"
+    "file": "b7d3d7f4.ogg"
    },
    {
     "type": "interactive",
@@ -4162,7 +4162,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "cde371f2.wav"
+    "file": "cde371f2.ogg"
    },
    {
     "type": "interactive",
@@ -4177,7 +4177,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "532ad4a0.wav"
+    "file": "532ad4a0.ogg"
    },
    {
     "type": "narrative",
@@ -4185,7 +4185,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "4bab75b8.wav"
+    "file": "4bab75b8.ogg"
    }
   ],
   "sinai": [
@@ -4195,7 +4195,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ec1388b7.wav"
+    "file": "ec1388b7.ogg"
    },
    {
     "type": "narrative",
@@ -4203,7 +4203,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "695c749e.wav"
+    "file": "695c749e.ogg"
    },
    {
     "type": "narrative",
@@ -4211,7 +4211,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "5c8ee07c.wav"
+    "file": "5c8ee07c.ogg"
    },
    {
     "type": "narrative",
@@ -4219,7 +4219,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "83b7c75e.wav"
+    "file": "83b7c75e.ogg"
    },
    {
     "type": "narrative",
@@ -4227,7 +4227,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "bd9f9e64.wav"
+    "file": "bd9f9e64.ogg"
    },
    {
     "type": "interactive",
@@ -4242,7 +4242,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "8e2eaaed.wav"
+    "file": "8e2eaaed.ogg"
    },
    {
     "type": "narrative",
@@ -4250,7 +4250,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "673ca7c7.wav"
+    "file": "673ca7c7.ogg"
    },
    {
     "type": "narrative",
@@ -4258,7 +4258,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "a3794a07.wav"
+    "file": "a3794a07.ogg"
    },
    {
     "type": "narrative",
@@ -4266,7 +4266,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "ded95ff2.wav"
+    "file": "ded95ff2.ogg"
    },
    {
     "type": "narrative",
@@ -4274,7 +4274,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "716f1c03.wav"
+    "file": "716f1c03.ogg"
    },
    {
     "type": "narrative",
@@ -4282,7 +4282,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "82101041.wav"
+    "file": "82101041.ogg"
    },
    {
     "type": "narrative",
@@ -4290,7 +4290,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "ee03f8c6.wav"
+    "file": "ee03f8c6.ogg"
    },
    {
     "type": "narrative",
@@ -4298,7 +4298,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "d2980531.wav"
+    "file": "d2980531.ogg"
    },
    {
     "type": "narrative",
@@ -4306,7 +4306,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "cfbb89ec.wav"
+    "file": "cfbb89ec.ogg"
    },
    {
     "type": "interactive",
@@ -4321,7 +4321,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "3ec88314.wav"
+    "file": "3ec88314.ogg"
    },
    {
     "type": "narrative",
@@ -4329,7 +4329,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a569c6b6.wav"
+    "file": "a569c6b6.ogg"
    }
   ],
   "calf": [
@@ -4339,7 +4339,7 @@
     "character": "People",
     "voice": "am_fenrir",
     "speed": 0.92,
-    "file": "581f5909.wav"
+    "file": "581f5909.ogg"
    },
    {
     "type": "narrative",
@@ -4347,7 +4347,7 @@
     "character": "Aaron",
     "voice": "am_liam",
     "speed": 0.92,
-    "file": "22623ee7.wav"
+    "file": "22623ee7.ogg"
    },
    {
     "type": "narrative",
@@ -4355,7 +4355,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "1ea735be.wav"
+    "file": "1ea735be.ogg"
    },
    {
     "type": "narrative",
@@ -4363,7 +4363,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "92d471.wav"
+    "file": "92d471.ogg"
    },
    {
     "type": "narrative",
@@ -4371,7 +4371,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "5e080827.wav"
+    "file": "5e080827.ogg"
    },
    {
     "type": "narrative",
@@ -4379,7 +4379,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "7406b754.wav"
+    "file": "7406b754.ogg"
    },
    {
     "type": "narrative",
@@ -4387,7 +4387,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "25bde3a2.wav"
+    "file": "25bde3a2.ogg"
    },
    {
     "type": "interactive",
@@ -4402,7 +4402,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "66e1f3fd.wav"
+    "file": "66e1f3fd.ogg"
    },
    {
     "type": "narrative",
@@ -4410,7 +4410,7 @@
     "character": "Moses",
     "voice": "am_michael",
     "speed": 0.9,
-    "file": "64f1c6ad.wav"
+    "file": "64f1c6ad.ogg"
    },
    {
     "type": "narrative",
@@ -4418,7 +4418,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e63b082d.wav"
+    "file": "e63b082d.ogg"
    },
    {
     "type": "narrative",
@@ -4426,7 +4426,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "17ed8d96.wav"
+    "file": "17ed8d96.ogg"
    },
    {
     "type": "narrative",
@@ -4434,7 +4434,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "da4e514d.wav"
+    "file": "da4e514d.ogg"
    },
    {
     "type": "interactive",
@@ -4449,7 +4449,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "c4460220.wav"
+    "file": "c4460220.ogg"
    },
    {
     "type": "narrative",
@@ -4457,7 +4457,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "b1dc22d6.wav"
+    "file": "b1dc22d6.ogg"
    }
   ],
   "tabernacle": [
@@ -4467,7 +4467,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "28689e3f.wav"
+    "file": "28689e3f.ogg"
    },
    {
     "type": "narrative",
@@ -4475,7 +4475,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "16dd2df3.wav"
+    "file": "16dd2df3.ogg"
    },
    {
     "type": "narrative",
@@ -4483,7 +4483,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "69ad10da.wav"
+    "file": "69ad10da.ogg"
    },
    {
     "type": "narrative",
@@ -4491,7 +4491,7 @@
     "character": "God",
     "voice": "am_echo",
     "speed": 0.82,
-    "file": "f5f25fd9.wav"
+    "file": "f5f25fd9.ogg"
    },
    {
     "type": "narrative",
@@ -4499,7 +4499,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a2579cec.wav"
+    "file": "a2579cec.ogg"
    },
    {
     "type": "interactive",
@@ -4514,7 +4514,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "e1f35eb0.wav"
+    "file": "e1f35eb0.ogg"
    },
    {
     "type": "interactive",
@@ -4529,7 +4529,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "11275da3.wav"
+    "file": "11275da3.ogg"
    },
    {
     "type": "narrative",
@@ -4537,7 +4537,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "6580ada3.wav"
+    "file": "6580ada3.ogg"
    },
    {
     "type": "narrative",
@@ -4545,7 +4545,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "259666ad.wav"
+    "file": "259666ad.ogg"
    },
    {
     "type": "narrative",
@@ -4553,7 +4553,7 @@
     "character": "Narrator",
     "voice": "af_heart",
     "speed": 0.95,
-    "file": "a3687f1f.wav"
+    "file": "a3687f1f.ogg"
    }
   ],
   "priests": [
@@ -38222,7 +38222,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "f36c5589.wav"
+    "f36c5589.ogg"
    ]
   },
   "eden": {
@@ -38234,7 +38234,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "67eaba0e.wav"
+    "67eaba0e.ogg"
    ]
   },
   "cainabel": {
@@ -38246,7 +38246,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "8ba7d2f6.wav"
+    "8ba7d2f6.ogg"
    ]
   },
   "noah": {
@@ -38258,7 +38258,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "677f4ef8.wav"
+    "677f4ef8.ogg"
    ]
   },
   "babel": {
@@ -38270,7 +38270,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "f0d70c47.wav"
+    "f0d70c47.ogg"
    ]
   },
   "abram": {
@@ -38282,7 +38282,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "86312db2.wav"
+    "86312db2.ogg"
    ]
   },
   "moriah": {
@@ -38294,7 +38294,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "7fb42a11.wav"
+    "7fb42a11.ogg"
    ]
   },
   "bethel": {
@@ -38306,7 +38306,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "59e53685.wav"
+    "59e53685.ogg"
    ]
   },
   "hagar": {
@@ -38318,7 +38318,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "6e49b4b4.wav"
+    "6e49b4b4.ogg"
    ]
   },
   "sodom": {
@@ -38330,7 +38330,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "22c92ffe.wav"
+    "22c92ffe.ogg"
    ]
   },
   "rebekah": {
@@ -38342,7 +38342,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "2ec3f121.wav"
+    "2ec3f121.ogg"
    ]
   },
   "esau": {
@@ -38354,7 +38354,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "e12ef2d6.wav"
+    "e12ef2d6.ogg"
    ]
   },
   "laban": {
@@ -38366,7 +38366,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "e7964450.wav"
+    "e7964450.ogg"
    ]
   },
   "peniel": {
@@ -38378,7 +38378,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "18f7502b.wav"
+    "18f7502b.ogg"
    ]
   },
   "joseph": {
@@ -38390,7 +38390,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "6993640b.wav"
+    "6993640b.ogg"
    ]
   },
   "potiphar": {
@@ -38402,7 +38402,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "40bf34fd.wav"
+    "40bf34fd.ogg"
    ]
   },
   "cupbearer": {
@@ -38414,7 +38414,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "390b1d5d.wav"
+    "390b1d5d.ogg"
    ]
   },
   "pharaoh": {
@@ -38426,7 +38426,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "1abb13a7.wav"
+    "1abb13a7.ogg"
    ]
   },
   "famine": {
@@ -38438,7 +38438,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "870e8a4b.wav"
+    "870e8a4b.ogg"
    ]
   },
   "cup": {
@@ -38450,7 +38450,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "32eaa938.wav"
+    "32eaa938.ogg"
    ]
   },
   "israel": {
@@ -38462,7 +38462,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "ba069477.wav"
+    "ba069477.ogg"
    ]
   },
   "bondage": {
@@ -38474,7 +38474,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "78825b94.wav"
+    "78825b94.ogg"
    ]
   },
   "bush": {
@@ -38486,7 +38486,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "6bb3da14.wav"
+    "6bb3da14.ogg"
    ]
   },
   "plagues": {
@@ -38498,7 +38498,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "d03f3457.wav"
+    "d03f3457.ogg"
    ]
   },
   "passover": {
@@ -38510,7 +38510,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "3aeacd86.wav"
+    "3aeacd86.ogg"
    ]
   },
   "redsea": {
@@ -38522,7 +38522,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "f413a091.wav"
+    "f413a091.ogg"
    ]
   },
   "wilderness": {
@@ -38534,7 +38534,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "4ee218d.wav"
+    "4ee218d.ogg"
    ]
   },
   "sinai": {
@@ -38546,7 +38546,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "1cf8b28d.wav"
+    "1cf8b28d.ogg"
    ]
   },
   "calf": {
@@ -38558,7 +38558,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "3dd2dbac.wav"
+    "3dd2dbac.ogg"
    ]
   },
   "tabernacle": {
@@ -38570,7 +38570,7 @@
    "voice": "af_heart",
    "speed": 0.95,
    "files": [
-    "aeac7a4a.wav"
+    "aeac7a4a.ogg"
    ]
   },
   "priests": {
