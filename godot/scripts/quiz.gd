@@ -60,7 +60,7 @@ func _ready() -> void:
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
 	_box = VBoxContainer.new()
-	_box.custom_minimum_size = Vector2(760, 0)
+	_box.custom_minimum_size = Vector2(940, 0)
 	_box.add_theme_constant_override("separation", 12)
 	center.add_child(_box)
 
@@ -85,11 +85,25 @@ func _button(text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.custom_minimum_size = Vector2(0, 52)
-	b.add_theme_font_size_override("font_size", 21)
+	b.custom_minimum_size = Vector2(460, 60)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.add_theme_font_size_override("font_size", 25)
+	_paint(b, Color(0.16, 0.14, 0.26))
 	b.pressed.connect(cb)
 	_box.add_child(b)
 	return b
+
+func _paint(b: Button, colour: Color) -> void:
+	for state: String in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = colour.lightened(0.12) if state == "hover" else (colour.darkened(0.2) if state == "pressed" else colour)
+		box.set_corner_radius_all(16)
+		box.set_content_margin_all(14)
+		if state == "focus":
+			box.draw_center = false
+			box.set_border_width_all(3)
+			box.border_color = GOLD
+		b.add_theme_stylebox_override(state, box)
 
 func _title() -> void:
 	_label(GameState.shown_title(chapter), 18, GOLD)
@@ -106,14 +120,25 @@ func _show_question() -> void:
 	_clear()
 	_title()
 	var q: Array = questions[index]
-	_label("Question %d of %d" % [index + 1, questions.size()], 16, Color(1, 1, 1, 0.6))
-	_label(String(q[0]), 30, Color.WHITE)
+	_label("Question %d of %d" % [index + 1, questions.size()], 22, Color(1, 1, 1, 0.6))
+	_label(String(q[0]), 36, Color.WHITE)
 	_right = String(q[1])
 	var options: Array = q.slice(1, 5)
 	options.shuffle()
-	for o in options:
-		var text := String(o)
-		_answers.append(_button(text, _answer.bind(text)))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 16)
+	_box.add_child(grid)
+	var colours: Array[Color] = [Color(0.16, 0.30, 0.62), Color(0.55, 0.22, 0.44), Color(0.62, 0.40, 0.10), Color(0.10, 0.44, 0.44)]
+	for i in options.size():
+		var text := String(options[i])
+		var answer := _button(text, _answer.bind(text))
+		answer.reparent(grid, false)
+		answer.custom_minimum_size = Vector2(462, 112)
+		answer.add_theme_font_size_override("font_size", 30)
+		_paint(answer, colours[i % colours.size()])
+		_answers.append(answer)
 	_button("Leave the quiz", close)
 
 func _answer(text: String) -> void:
@@ -125,14 +150,13 @@ func _answer(text: String) -> void:
 		if b.text == text:
 			Feedback.react(b, ok)
 		b.disabled = true
-		if b.text == _right:
-			b.add_theme_color_override("font_disabled_color", Color(0.5, 0.95, 0.5))
-		elif b.text == text:
-			b.add_theme_color_override("font_disabled_color", Color(1.0, 0.45, 0.4))
+		# the right answer turns green, a wrong pick red, the rest fade
+		_paint(b, Color(0.12, 0.55, 0.22) if b.text == _right else (Color(0.70, 0.18, 0.16) if b.text == text else Color(0.14, 0.13, 0.18)))
+		b.add_theme_color_override("font_disabled_color", Color.WHITE if b.text == _right or b.text == text else Color(1, 1, 1, 0.45))
 	var leave := _box.get_child(_box.get_child_count() - 1)
 	_box.remove_child(leave)
 	leave.queue_free()
-	_label("%s   %s" % ["Correct!" if ok else "Not quite.", String((questions[index] as Array)[5])], 20,
+	_label("%s   %s" % ["Correct!" if ok else "Not quite.", String((questions[index] as Array)[5])], 26,
 		Color(0.5, 0.95, 0.5) if ok else Color(1.0, 0.6, 0.5))
 	_button("Next" if index + 1 < questions.size() else "See my score", _advance).grab_focus()
 

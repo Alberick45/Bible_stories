@@ -219,7 +219,7 @@ func _ready() -> void:
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
 	_box = VBoxContainer.new()
-	_box.custom_minimum_size = Vector2(780, 0)
+	_box.custom_minimum_size = Vector2(900, 0)
 	_box.add_theme_constant_override("separation", 14)
 	center.add_child(_box)
 
@@ -335,7 +335,7 @@ func _show() -> void:
 	_clear()
 	var r: Dictionary = rounds[index]
 	var prompt := String(r["prompt"])
-	_label(prompt, 34 if prompt.length() < 40 else 24, Color.WHITE)
+	_label(prompt, 40 if prompt.length() < 40 else 30, Color.WHITE)
 	_say(prompt)
 	match String(r["type"]):
 		"choice":
@@ -344,7 +344,7 @@ func _show() -> void:
 				for i in int(r["show"][1]):
 					shown.add_child(picture(String(r["show"][0]), 140))
 			var pictures := bool(r.get("pictures", false))
-			var grid := _row((r["options"] as Array).size() if pictures or r.has("show") else 1)
+			var grid := _row((r["options"] as Array).size() if pictures or r.has("show") else 2)
 			for o: String in r["options"]:
 				if pictures:
 					var card := _button(grid, "", _choose.bind(o), Vector2(230, 230))
@@ -352,7 +352,7 @@ func _show() -> void:
 					card.set_meta("answer", o)
 					_buttons.append(card)
 				else:
-					var choice := _button(grid, o, _choose.bind(o), Vector2(150 if r.has("show") else 640, 60))
+					var choice := _button(grid, o, _choose.bind(o), Vector2(150 if r.has("show") else 443, 100), 30)
 					choice.set_meta("answer", o)
 					_buttons.append(choice)
 		"spell":
@@ -365,17 +365,18 @@ func _show() -> void:
 				_buttons.append(tile)
 		"order":
 			for part: String in r["options"]:
-				var line := _button(_box, part, func() -> void: pass, Vector2(700, 56), 20)
+				var line := _button(_box, part, func() -> void: pass, Vector2(860, 66), 25)
 				line.pressed.connect(_ordered.bind(line, part))
 				_buttons.append(line)
 		"match":
-			var cards := _row(3 if (r["cards"] as Array).size() <= 6 else 4)
+			var many := (r["cards"] as Array).size() > 8          # three rows must fit a phone's height
+			var cards := _row(3 if (r["cards"] as Array).size() <= 6 else (6 if many else 4))
 			for species: String in r["cards"]:
 				var card := _button(cards, "?", func() -> void: pass, Vector2(150, 150), 60)
 				card.set_meta("answer", species)
 				card.pressed.connect(_flip.bind(card))
 				_buttons.append(card)
-	_button(_box, "Skip", close, Vector2(160, 40), 18).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_button(_box, "Skip", close, Vector2(200, 50), 22).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 
 func _sound(kind: String) -> void:
 	UiSfx.play(self, kind, -6.0)

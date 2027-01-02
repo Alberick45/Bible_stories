@@ -1,6 +1,7 @@
 extends Control
 ## The title screen: a dusk landscape with drifting embers, a gold title, big game-style buttons, and a chapter picker of cards.
 
+const DragScroll := preload("res://scripts/drag_scroll.gd")
 const UiSfx := preload("res://scripts/ui_sfx.gd")
 const Quiz := preload("res://scripts/quiz.gd")
 const Ages := preload("res://scripts/ages.gd")
@@ -218,7 +219,7 @@ func _build_main() -> void:
 	add_child(center)
 	_main = center
 	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(440, 0)
+	box.custom_minimum_size = Vector2(660, 0)
 	box.add_theme_constant_override("separation", 7)
 	center.add_child(box)
 	var cross := Control.new()
@@ -232,6 +233,7 @@ func _build_main() -> void:
 		cross.draw_rect(Rect2(c + Vector2(-5, -34), Vector2(10, 70)), GOLD)
 		cross.draw_rect(Rect2(c + Vector2(-20, -17), Vector2(40, 10)), GOLD))
 	_bg.draw.connect(cross.queue_redraw)
+	cross.visible = get_viewport_rect().size.y >= 660.0          # no room for it on a phone
 	box.add_child(cross)
 	var title := Label.new()
 	title.text = "THE BIBLE GAME"
@@ -259,13 +261,18 @@ func _build_main() -> void:
 	box.add_child(_button("CHAPTERS", _open_picker))
 	_age_btn = _button(_player_text(), _show_players)
 	box.add_child(_age_btn)
-	box.add_child(_button("BIBLE TRIVIA", _open_trivia))
+	var pairs := GridContainer.new()
+	pairs.columns = 2
+	pairs.add_theme_constant_override("h_separation", 8)
+	pairs.add_theme_constant_override("v_separation", 8)
+	box.add_child(pairs)
+	pairs.add_child(_half(_button("BIBLE TRIVIA", _open_trivia)))
 	_voice_btn = _button("", _toggle_voice)
-	box.add_child(_voice_btn)
+	pairs.add_child(_half(_voice_btn))
 	_refresh_voice()
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
-	box.add_child(row)
+	pairs.add_child(_half(row))
 	var shown := _button(Gfx.label(), func() -> void: pass)
 	shown.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var lower := _button("−", func() -> void:
@@ -278,25 +285,30 @@ func _build_main() -> void:
 		row.add_child(b)
 	lower.custom_minimum_size.x = 56.0
 	higher.custom_minimum_size.x = 56.0
-	box.add_child(_button(Lang.label(), func() -> void:
+	pairs.add_child(_half(_button(Lang.label(), func() -> void:
 		var screen: CanvasLayer = LanguageScreen.new()
 		screen.set("closable", true)
 		screen.connect("chosen", func() -> void: get_tree().reload_current_scene())
-		add_child(screen)))
-	box.add_child(_button("FOR PARENTS", func() -> void:
+		add_child(screen))))
+	pairs.add_child(_half(_button("FOR PARENTS", func() -> void:
 		var screen: CanvasLayer = (load("res://scripts/playtime_screen.gd") as GDScript).new()
 		add_child(screen)
-		screen.call("show_parents")))
-	box.add_child(_button("CREDITS", _open_credits))
-	box.add_child(_button("REPLAY INTRO", func(): get_tree().change_scene_to_file("res://scenes/intro.tscn")))
+		screen.call("show_parents"))))
+	pairs.add_child(_half(_button("CREDITS", _open_credits)))
+	pairs.add_child(_half(_button("REPLAY INTRO", func(): get_tree().change_scene_to_file("res://scenes/intro.tscn"))))
 	if not OS.has_feature("web"):
-		box.add_child(_button("QUIT", func(): get_tree().quit()))
+		pairs.add_child(_half(_button("QUIT", func(): get_tree().quit())))
 	var foot := Label.new()
 	foot.text = tr("%d chapters  ·  %d completed") % [GameState.released.size(), GameState.completed.size()]
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	foot.add_theme_font_size_override("font_size", 14)
 	foot.add_theme_color_override("font_color", Color(0.9, 0.82, 0.7, 0.7))
 	box.add_child(foot)
+
+## Lets a control take half a row of the title screen.
+func _half(c: Control) -> Control:
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return c
 
 func _find_resume() -> String:
 	for id in GameState.released:
@@ -365,8 +377,13 @@ func _build_picker() -> void:
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(150, 0)
 	head.add_child(spacer)
-	var books := HFlowContainer.new()
-	col.add_child(books)
+	var shelf := ScrollContainer.new()
+	shelf.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	shelf.custom_minimum_size = Vector2(0, 62)
+	col.add_child(shelf)
+	var books := HBoxContainer.new()
+	books.add_theme_constant_override("separation", 8)
+	shelf.add_child(books)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -403,7 +420,8 @@ func _book_starts(ids: Array) -> Dictionary:
 func _book_button(text: String, jump: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_font_size_override("font_size", 21)
+	b.custom_minimum_size = Vector2(0, 48)
 	b.pressed.connect(jump)
 	return b
 
@@ -455,7 +473,7 @@ func _card(id: String, n: int) -> Control:
 		return _soon_card(String(parts[0]), String(parts[1]), "Written, scenes in production", n)
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size = Vector2(0, 88)
+	card.custom_minimum_size = Vector2(0, 100)
 	var normal := _box(Color(0.09, 0.07, 0.12, 0.86), Color(GOLD, 0.7 if done else 0.3), 2, 10, 12)
 	var hover := _box(Color(0.22, 0.15, 0.09, 0.95), Color(1.0, 0.86, 0.45), 3, 10, 12)
 	card.add_theme_stylebox_override("panel", normal)
@@ -479,13 +497,15 @@ func _card(id: String, n: int) -> Control:
 	row.add_child(txt)
 	var t := Label.new()
 	t.text = parts[0]
-	t.add_theme_font_size_override("font_size", 23)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.add_theme_font_size_override("font_size", 27)
 	t.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	txt.add_child(t)
 	var r := Label.new()
 	r.text = parts[1]
-	r.add_theme_font_size_override("font_size", 15)
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.add_theme_font_size_override("font_size", 19)
 	r.add_theme_color_override("font_color", Color(0.85, 0.75, 0.6, 0.85))
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	txt.add_child(r)
@@ -502,7 +522,7 @@ func _card(id: String, n: int) -> Control:
 		UiSfx.play(self, "hover"))
 	card.mouse_exited.connect(func(): card.add_theme_stylebox_override("panel", normal))
 	card.gui_input.connect(func(ev: InputEvent):
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		if ev is InputEventMouseButton and not ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and not DragScroll.dragged and Rect2(Vector2.ZERO, card.size).has_point(ev.position):
 			UiSfx.play(self, "click", -4.0)
 			GameState.start_chapter(id))
 	return card

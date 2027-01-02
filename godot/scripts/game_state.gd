@@ -69,6 +69,10 @@ func _ready() -> void:
 	if OS.has_feature("mobile") or "--phone" in OS.get_cmdline_user_args():          # bigger words and buttons on a hand-held screen
 		get_tree().root.content_scale_factor = PHONE_SCALE
 	preload("res://scripts/lang.gd").apply()
+	if not has_node("DragScroll"):          # swipe anywhere on a list
+		var swipes: Node = (load("res://scripts/drag_scroll.gd") as GDScript).new()
+		swipes.name = "DragScroll"
+		add_child(swipes)
 	if not has_node("Playtime"):          # daily limits and breaks
 		var playtime: Node = (load("res://scripts/playtime.gd") as GDScript).new()
 		playtime.name = "Playtime"

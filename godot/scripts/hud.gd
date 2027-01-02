@@ -239,6 +239,9 @@ func _ready() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_END
 	v.add_child(row)
 	_next = _btn("Next  >    [Space]", func(): _on_next(), 170)
+	if OS.has_feature("mobile") or "--phone" in OS.get_cmdline_user_args():
+		_next.custom_minimum_size = Vector2(230, 56)
+		_next.add_theme_font_size_override("font_size", 24)
 	row.add_child(_next)
 
 	# ---- action bar + hint (interactive phases)
