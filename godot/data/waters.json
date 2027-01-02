@@ -110,6 +110,20 @@
    "depth": 0.6
   }
  ],
+ "jonah_fish": [
+  {
+   "kind": "sea",
+   "rect": [
+    -112,
+    40,
+    40,
+    60
+   ],
+   "bank": 12,
+   "bed": -7,
+   "shelf": 14
+  }
+ ],
  "jonah_flee": [
   {
    "kind": "sea",

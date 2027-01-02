@@ -10,6 +10,7 @@ extends RefCounted
 ##   cues:   {"<verse ref of the beat>": [actions]}; an action is [verb, args...] (see _act)
 
 const Props := preload("res://scripts/props.gd")
+const GreatFish := preload("res://scripts/great_fish.gd")
 const Kit := preload("res://scripts/kit.gd")
 const City := preload("res://scripts/city.gd")
 const Egypt := preload("res://scripts/egypt.gd")
@@ -313,6 +314,10 @@ func _act(a: Array) -> void:
 			_go(String(a[1]), a[2] if a.size() > 2 else [])
 		"toss":          # [toss, place] - thrown over the side into the sea
 			_toss(at_place(String(a[1])))
+		"swallow":          # [swallow, fish, belly] - the great fish rises, takes the player in its mouth and dives
+			_swallow(String(a[1]), String(a[2]))
+		"spit":          # [spit, fish, land] - it comes to the shore and sets the player on dry land
+			_spit(String(a[1]), String(a[2]))
 		"say":          # [say, who, text]
 			var key := String(a[1])
 			var speakers := _who(key)
@@ -525,6 +530,8 @@ func _go(key: String, companions: Array) -> void:
 	await _ch.hud.fade_out(0.6).finished
 	if not is_instance_valid(_ch):
 		return
+	if places.has(key):
+		(places[key] as Node3D).visible = true          # a place kept out of sight until the story gets there
 	var at := at_place(key)
 	at.y = Kit.Terrain.height(at.x, at.z) + 0.4
 	_ch.player.release_anim()
@@ -552,6 +559,108 @@ func _toss(to: Vector3) -> void:
 	tw.tween_callback(func() -> void:
 		Sfx.play_thunder(_ch)
 		_ch.player.release_anim())
+
+# ------------------------------------------------------------------ the great fish
+
+## Hold the player at a spot that a tween moves about, so gravity and swimming leave them be.
+func _carry(tw: Tween, from: Vector3, to: Vector3, secs: float, arc := 0.0) -> void:
+	tw.tween_method(func(t: float) -> void:
+		var p := from.lerp(to, t)
+		p.y += sin(t * PI) * arc
+		_ch.player.global_position = p
+		_ch.player.velocity = Vector3.ZERO
+		, 0.0, 1.0, secs)
+
+func _swallow(fish_key: String, belly_key: String) -> void:
+	var holder: Node3D = places[fish_key]
+	var fish := holder.get_child(0) as GreatFish
+	var player: Node3D = _ch.player
+	var could_move: bool = _ch.player.movement_enabled
+	_ch.player.movement_enabled = false
+	var at := player.global_position
+	at.y = holder.position.y - 0.6
+	var way := (at - holder.position) * Vector3(1, 0, 1)
+	way = way.normalized() if way.length() > 1.0 else Vector3(0, 0, -1)
+	var surface := Vector3(at.x, holder.position.y, at.z)
+	holder.visible = true
+	fish.global_position = surface - way * 18.0 + Vector3(0, -7.0, 0)
+	fish.rotation = Vector3(0, atan2(way.x, way.z), 0)
+	_ch.player.yaw = Kit.yaw_to(at, at - way.rotated(Vector3.UP, 0.75) * 10.0)          # turn to see it coming, side on
+	var tw: Tween = _ch.create_tween()
+	_carry(tw, player.global_position, at, 0.4)
+	tw.parallel().tween_property(fish, "global_position", surface - way * 13.0 + Vector3(0, -0.2, 0), 1.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(fish.spout)
+	tw.tween_callback(Sfx.play_thunder.bind(_ch))
+	_carry(tw, at, at, 1.0)
+	tw.tween_property(fish.jaw, "rotation:x", 0.8, 0.8)
+	tw.parallel().tween_property(fish, "rotation:x", -0.3, 0.8)
+	tw.parallel().tween_property(fish, "global_position", surface - way * 11.0 + Vector3(0, 1.5, 0), 0.8)
+	_carry(tw, at, at, 0.4)
+	tw.tween_property(fish, "global_position", surface - way * 5.5 + Vector3(0, 1.2, 0), 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_method(func(t: float) -> void:
+		player.global_position = at.lerp(at - way * 0.8 + Vector3(0, -0.4, 0), t)
+		_ch.player.velocity = Vector3.ZERO
+		, 0.0, 1.0, 1.3)
+	tw.tween_property(fish.jaw, "rotation:x", 0.0, 0.4)
+	tw.tween_callback(func() -> void: player.visible = false)
+	_carry(tw, at, at, 0.5)
+	tw.tween_property(fish, "global_position", surface + way * 5.0 + Vector3(0, -8.0, 0), 1.8).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(fish, "rotation:x", 0.45, 1.8)
+	await tw.finished
+	await _go(belly_key, [])
+	holder.visible = false
+	player.visible = true
+	_ch.player.movement_enabled = could_move
+
+func _spit(fish_key: String, land_key: String) -> void:
+	await _ch.hud.fade_out(0.6).finished
+	if not is_instance_valid(_ch):
+		return
+	var holder: Node3D = places[fish_key]
+	var fish := holder.get_child(0) as GreatFish
+	var player: Node3D = _ch.player
+	var could_move: bool = _ch.player.movement_enabled
+	_ch.player.movement_enabled = false
+	var inland := at_place(land_key)
+	var way := (inland - holder.position) * Vector3(1, 0, 1)
+	way = way.normalized()          # from the sea toward the land
+	var edge := inland          # walk down to the water to find where the beach really is
+	for step in 160:
+		if Kit.Terrain.height(edge.x, edge.z) < Kit.Terrain.WATER_LEVEL:
+			break
+		edge -= way
+	var land := Kit.ground(edge + way * 4.0) + Vector3(0, 0.4, 0)
+	holder.position = Vector3(edge.x, holder.position.y, edge.z) - way * 10.0
+	var all: Dictionary = spec.get("places", {})
+	for key: String in all:
+		if String((all[key] as Array)[0]) == "belly":
+			(places[key] as Node3D).visible = false          # out of the fish: its inside is gone from view
+	holder.visible = true
+	fish.global_position = holder.position - way * 10.0 + Vector3(0, -7.0, 0)
+	fish.rotation = Vector3(0, atan2(way.x, way.z), 0)
+	player.visible = false
+	var seat := land + way * 2.0          # a step inland, looking back at the sea
+	_ch.player.global_position = seat
+	_ch.player.yaw = Kit.yaw_to(seat, holder.position + way.rotated(Vector3.UP, PI / 2.0) * 7.0)
+	_ch.hud.fade_in(0.9)
+	var mouth := holder.position + way * 6.5 + Vector3(0, 0.4, 0)
+	var tw: Tween = _ch.create_tween()
+	_carry(tw, seat, seat, 1.0)
+	tw.parallel().tween_property(fish, "global_position", holder.position + Vector3(0, 1.0, 0), 1.8).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(fish.spout)
+	tw.tween_property(fish.jaw, "rotation:x", 0.8, 0.6)
+	tw.parallel().tween_property(fish, "rotation:x", -0.3, 0.6)
+	tw.tween_callback(func() -> void:
+		player.visible = true
+		_ch.player.force_anim("jump", 0.1)
+		Sfx.play_thunder(_ch))
+	_carry(tw, mouth, land, 1.5, 4.0)
+	tw.tween_callback(_ch.player.release_anim)
+	tw.tween_property(fish.jaw, "rotation:x", 0.0, 0.8)
+	tw.tween_property(fish, "global_position", holder.position - way * 12.0 + Vector3(0, -8.0, 0), 2.5).set_ease(Tween.EASE_IN)
+	await tw.finished
+	holder.visible = false
+	_ch.player.movement_enabled = could_move
 
 # ------------------------------------------------------------------ escorts and pits
 
@@ -887,15 +996,8 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 			Props.box(n, Vector3(6.4, 4.4, 0.12), Vector3(0, deck + 5.7, -1.8), Color("d8c9a0"))          # sail
 			Props.solid(n, Vector3(6.0, 0.6, 14.0), Vector3(0, deck - 0.3, 0))
 			Kit.Terrain.platforms.append({"x0": n.position.x - 2.9, "x1": n.position.x + 2.9, "z0": n.position.z - 6.9, "z1": n.position.z + 6.9, "y": n.position.y + deck})
-		"fish":          # the great fish the Lord prepared
-			var skin := Props.mat(Color("2e4a66"), 0.45)
-			var belly := Props.mat(Color("b9c6cc"), 0.6)
-			Props._blob(n, Vector3(0, 0.3, 0), Vector3(3.2, 2.4, 7.0), skin)
-			Props._blob(n, Vector3(0, -0.5, 1.0), Vector3(2.7, 1.8, 5.6), belly)
-			Props._blob(n, Vector3(0, 0.6, -6.8), Vector3(1.0, 0.8, 2.6), skin)
-			for x: float in [-1.0, 1.0]:
-				Props._blob(n, Vector3(x * 1.8, 1.0, -9.0), Vector3(1.8, 0.25, 0.9), skin)          # tail
-				Props._blob(n, Vector3(x * 2.75, 0.9, 4.2), Vector3(0.28, 0.28, 0.28), Props.mat(Color("0c0c10"), 0.2))          # eyes
+		"fish":          # the great fish the Lord prepared: it swims, and opens its mouth (great_fish.gd)
+			n.add_child(GreatFish.new())
 		"belly":          # inside the fish: soft red walls and great ribs all round
 			var flesh := StandardMaterial3D.new()
 			flesh.albedo_color = Color("5a2430")
@@ -909,6 +1011,9 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 			shell.material_override = flesh
 			shell.position.y = 1.0
 			n.add_child(shell)
+			var breath := shell.create_tween().set_loops()          # it is alive: the walls swell and settle
+			breath.tween_property(shell, "scale", Vector3(1.05, 1.03, 1.02), 2.2).set_trans(Tween.TRANS_SINE)
+			breath.tween_property(shell, "scale", Vector3.ONE, 2.2).set_trans(Tween.TRANS_SINE)
 			Roads.segments.append([Vector2(n.position.x, n.position.z), Vector2(n.position.x, n.position.z), 12.0])          # nothing grows in here
 			var floor_disc := CylinderMesh.new()
 			floor_disc.top_radius = 10.4

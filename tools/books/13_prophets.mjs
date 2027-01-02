@@ -123,11 +123,11 @@ chapter('jonah_flee', {
     ['1:12', 'Jonah'], ['1:15'], ['1:17'],
   ],
   scene: {
-    places: { joppa: ['village', -24, 14, { n: 7, label: 'Joppa' }], dock: ['spot', 31, 0, { label: 'The harbour' }], ship: ['ship', 46, 0, { label: 'The ship to Tarshish' }], deck: ['ship', 46, 0.1, { hidden: true }], overboard: ['sea', 58, 4], fish: ['fish', 62, 14, { hidden: true }], belly: ['belly', -120, -110, { gap: 30 }] },
+    places: { joppa: ['village', -24, 14, { n: 7, label: 'Joppa' }], dock: ['spot', 31, 0, { label: 'The harbour' }], ship: ['ship', 46, 0, { label: 'The ship to Tarshish' }], deck: ['ship', 46, 0.1, { hidden: true }], overboard: ['sea', 58, 4], fish: ['fish', 66, 14, { hidden: true }], belly: ['belly', -120, -110, { gap: 30, hidden: true }] },
     cast: { captain: ['ship', 'elder', '2a4a6a', { name: 'Shipmaster', off: [0, -4] }], sailor1: ['ship', 'cain', '8a5a2a', { name: 'Mariner', off: [-1.8, 2] }], sailor2: ['ship', 'builder', '4a6a4a', { name: 'Mariner', off: [1.8, 3] }] },
     start: ['joppa', 14, -6],
     goals: [{ to: 'dock', off: [0, 0], do: [['go', 'ship']] }, { get: ['ship', 4, 'jar', 2.4] }],
-    cues: { '1:2': [['say', 'player', 'Not Nineveh!']], '1:4': [['weather', 'storm'], ['thunder'], ['quake']], '1:5': [['do', 'sailor1', 'pray'], ['do', 'sailor2', 'pray']], '1:6': [['say', 'captain', 'Wake up, sleeper!']], '1:9': [['say', 'player', 'I fear the Lord']], '1:12': [['say', 'player', 'Cast me into the sea']], '1:15': [['toss', 'overboard'], ['weather', 'clear']], '1:17': [['show', 'fish'], ['chime'], ['go', 'belly']] },
+    cues: { '1:2': [['say', 'player', 'Not Nineveh!']], '1:4': [['weather', 'storm'], ['thunder'], ['quake']], '1:5': [['do', 'sailor1', 'pray'], ['do', 'sailor2', 'pray']], '1:6': [['say', 'captain', 'Wake up, sleeper!']], '1:9': [['say', 'player', 'I fear the Lord']], '1:12': [['say', 'player', 'Cast me into the sea']], '1:15': [['toss', 'overboard'], ['weather', 'clear']], '1:17': [['chime'], ['swallow', 'fish', 'belly']] },
   },
   trivia: [
     ['Where did God tell Jonah to go?', 'Nineveh', 'Tarshish', 'Joppa', 'Jerusalem', 'Jonah 1:2'],
@@ -149,11 +149,11 @@ chapter('jonah_fish', {
     ['2:10'],
   ],
   scene: {
-    places: { belly: ['belly', 0, 0], b1: ['spot', 5, 3], b2: ['spot', -5, -2], b3: ['spot', 1, -6], shore: ['spot', -60, 40, { label: 'Dry land' }] },
+    places: { belly: ['belly', 0, 0], b1: ['spot', 5, 3], b2: ['spot', -5, -2], b3: ['spot', 1, -6], shore: ['spot', -67, 40, { label: 'Dry land' }], coast: ['fish', -82, 40, { hidden: true }] },
     cast: {},
     start: ['belly', 0, 3],
     goals: [{ visit: ['b1', 'b2', 'b3'], off: [0, 0], each: [['chime']] }, { to: 'belly', off: [0, 0], do: [['do', 'player', 'pray']] }],
-    cues: { '2:2': [['do', 'player', 'pray']], '2:5': [['quake']], '2:9': [['say', 'player', 'Salvation is of the Lord'], ['chime']], '2:10': [['quake'], ['go', 'shore'], ['chime']] },
+    cues: { '2:2': [['do', 'player', 'pray']], '2:5': [['quake']], '2:9': [['say', 'player', 'Salvation is of the Lord'], ['chime']], '2:10': [['quake'], ['spit', 'coast', 'shore'], ['chime']] },
   },
   trivia: [
     ['What did Jonah do inside the fish?', 'He prayed unto the Lord', 'He slept all the time', 'He sang to the sailors', 'He fished', 'Jonah 2:1'],
