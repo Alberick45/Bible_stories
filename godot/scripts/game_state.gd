@@ -69,6 +69,10 @@ func _ready() -> void:
 	if OS.has_feature("mobile") or "--phone" in OS.get_cmdline_user_args():          # bigger words and buttons on a hand-held screen
 		get_tree().root.content_scale_factor = PHONE_SCALE
 	preload("res://scripts/lang.gd").apply()
+	if not has_node("Playtime"):          # daily limits and breaks
+		var playtime: Node = (load("res://scripts/playtime.gd") as GDScript).new()
+		playtime.name = "Playtime"
+		add_child(playtime)
 	var f :=FileAccess.open(STORY_PATH, FileAccess.READ)
 	if f == null:
 		push_error("Missing %s — run `node tools/export_story.mjs`" % STORY_PATH)

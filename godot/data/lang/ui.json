@@ -383,5 +383,365 @@
 "LANGUE :  %s",
 "IDIOMA:  %s",
 "IDIOMA:  %s"
+],
+"FOR PARENTS": [
+"POUR LES PARENTS",
+"PARA PADRES",
+"PARA OS PAIS"
+],
+"Two more minutes, then it is time for a rest.": [
+"Encore deux minutes, puis ce sera l'heure de se reposer.",
+"Dos minutos más y será hora de descansar.",
+"Mais dois minutos e será hora de descansar."
+],
+"Time to rest your eyes": [
+"C'est l'heure de reposer tes yeux",
+"Es hora de descansar la vista",
+"Hora de descansar os olhos"
+],
+"That is all for today": [
+"C'est tout pour aujourd'hui",
+"Eso es todo por hoy",
+"Por hoje é só"
+],
+"It is nearly bedtime": [
+"C'est bientôt l'heure de dormir",
+"Ya casi es hora de dormir",
+"Está quase na hora de dormir"
+],
+"Your place is saved. The story will wait for you.": [
+"Ta place est gardée. L'histoire t'attendra.",
+"Tu lugar está guardado. La historia te esperará.",
+"Seu lugar está guardado. A história vai esperar por você."
+],
+"Well played! Come back tomorrow.": [
+"Bien joué ! Reviens demain.",
+"¡Muy bien jugado! Vuelve mañana.",
+"Muito bem! Volte amanhã."
+],
+"Your mission away from the screen:": [
+"Ta mission loin de l'écran :",
+"Tu misión lejos de la pantalla:",
+"Sua missão longe da tela:"
+],
+"I did it!": [
+"J'ai réussi !",
+"¡Lo hice!",
+"Consegui!"
+],
+"Well done!  Stars: %d": [
+"Bravo !  Étoiles : %d",
+"¡Bien hecho!  Estrellas: %d",
+"Muito bem!  Estrelas: %d"
+],
+"Back in %d:%02d": [
+"De retour dans %d:%02d",
+"Volvemos en %d:%02d",
+"De volta em %d:%02d"
+],
+"Welcome back!": [
+"Content de te revoir !",
+"¡Bienvenido de nuevo!",
+"Que bom ter você de volta!"
+],
+"Keep playing": [
+"Continuer à jouer",
+"Seguir jugando",
+"Continuar a jogar"
+],
+"Grown-ups": [
+"Adultes",
+"Adultos",
+"Adultos"
+],
+"Close the game": [
+"Fermer le jeu",
+"Cerrar el juego",
+"Fechar o jogo"
+],
+"For grown-ups": [
+"Pour les adultes",
+"Para adultos",
+"Para adultos"
+],
+"Enter your PIN": [
+"Saisissez votre code",
+"Escriba su PIN",
+"Digite seu PIN"
+],
+"What is %d times %d?": [
+"Combien font %d fois %d ?",
+"¿Cuánto es %d por %d?",
+"Quanto é %d vezes %d?"
+],
+"That is not it. Ask a grown-up.": [
+"Ce n'est pas ça. Demande à un adulte.",
+"No es eso. Pide ayuda a un adulto.",
+"Não é isso. Peça ajuda a um adulto."
+],
+"OK": [
+"OK",
+"Aceptar",
+"OK"
+],
+"Play time": [
+"Temps de jeu",
+"Tiempo de juego",
+"Tempo de jogo"
+],
+"%s  ·  played today: %d min  ·  mission stars: %d": [
+"%s  ·  joué aujourd'hui : %d min  ·  étoiles de mission : %d",
+"%s  ·  jugado hoy: %d min  ·  estrellas de misión: %d",
+"%s  ·  jogado hoje: %d min  ·  estrelas de missão: %d"
+],
+"Player": [
+"Joueur",
+"Jugador",
+"Jogador"
+],
+"No limit": [
+"Sans limite",
+"Sin límite",
+"Sem limite"
+],
+"%d minutes": [
+"%d minutes",
+"%d minutos",
+"%d minutos"
+],
+"A day's play": [
+"Jeu par jour",
+"Juego al día",
+"Jogo por dia"
+],
+"One sitting": [
+"Une séance",
+"Una sesión",
+"Uma sessão"
+],
+"Rest between sittings": [
+"Pause entre les séances",
+"Descanso entre sesiones",
+"Pausa entre sessões"
+],
+"No play after": [
+"Plus de jeu après",
+"No jugar después de",
+"Não jogar depois das"
+],
+"Any time": [
+"Aucune heure limite",
+"Sin hora límite",
+"Sem hora limite"
+],
+"Allow 15 more minutes today": [
+"Accorder 15 minutes de plus aujourd'hui",
+"Permitir 15 minutos más hoy",
+"Permitir mais 15 minutos hoje"
+],
+"Set or change the PIN": [
+"Définir ou changer le code",
+"Crear o cambiar el PIN",
+"Criar ou mudar o PIN"
+],
+"Choose a PIN of 4 to 6 numbers": [
+"Choisissez un code de 4 à 6 chiffres",
+"Elija un PIN de 4 a 6 números",
+"Escolha um PIN de 4 a 6 números"
+],
+"Leave it empty to go back to the sum.": [
+"Laissez vide pour revenir au calcul.",
+"Déjelo vacío para volver a la multiplicación.",
+"Deixe vazio para voltar à conta."
+],
+"Stretch, drink some water and look out of the window.": [
+"Étire-toi, bois un peu d'eau et regarde par la fenêtre.",
+"Estírate, bebe un poco de agua y mira por la ventana.",
+"Alongue-se, beba um pouco de água e olhe pela janela."
+],
+"With a grown-up, find something green and something yellow.": [
+"Avec un adulte, trouve quelque chose de vert et quelque chose de jaune.",
+"Con un adulto, busca algo verde y algo amarillo.",
+"Com um adulto, encontre algo verde e algo amarelo."
+],
+"Clap your hands and stamp your feet, as happy as you can!": [
+"Tape dans tes mains et tape des pieds, aussi joyeusement que tu peux !",
+"¡Da palmas y zapatea tan alegre como puedas!",
+"Bata palmas e bata os pés, o mais alegre que puder!"
+],
+"Give someone in your family a big hug.": [
+"Fais un gros câlin à quelqu'un de ta famille.",
+"Dale un gran abrazo a alguien de tu familia.",
+"Dê um grande abraço em alguém da sua família."
+],
+"Go to a window with a grown-up. Can you see a bird or a tree?": [
+"Va à la fenêtre avec un adulte. Vois-tu un oiseau ou un arbre ?",
+"Ve a la ventana con un adulto. ¿Ves un pájaro o un árbol?",
+"Vá à janela com um adulto. Você vê um pássaro ou uma árvore?"
+],
+"Make an animal sound. Can your grown-up guess the animal?": [
+"Imite le cri d'un animal. Ton adulte peut-il deviner lequel ?",
+"Haz el sonido de un animal. ¿Puede adivinarlo tu adulto?",
+"Faça o som de um animal. O adulto consegue adivinhar?"
+],
+"Help put one toy back where it lives.": [
+"Aide à ranger un jouet à sa place.",
+"Ayuda a guardar un juguete en su sitio.",
+"Ajude a guardar um brinquedo no lugar dele."
+],
+"Touch something soft, then something rough. God made them both.": [
+"Touche quelque chose de doux, puis quelque chose de rugueux. Dieu a fait les deux.",
+"Toca algo suave y luego algo áspero. Dios hizo las dos cosas.",
+"Toque em algo macio e depois em algo áspero. Deus fez os dois."
+],
+"With a grown-up, go outside and find 3 different leaves.": [
+"Avec un adulte, sors et trouve 3 feuilles différentes.",
+"Con un adulto, sal y busca 3 hojas diferentes.",
+"Com um adulto, saia e encontre 3 folhas diferentes."
+],
+"God made the birds. Flap like a bird all round the room!": [
+"Dieu a fait les oiseaux. Bats des ailes comme un oiseau tout autour de la pièce !",
+"Dios hizo los pájaros. ¡Aletea como un pájaro por toda la habitación!",
+"Deus fez os pássaros. Bata as asas como um pássaro pela sala toda!"
+],
+"Count how many trees or plants you can see. Tell a grown-up.": [
+"Compte les arbres ou les plantes que tu vois. Dis-le à un adulte.",
+"Cuenta cuántos árboles o plantas ves. Díselo a un adulto.",
+"Conte quantas árvores ou plantas você vê. Conte a um adulto."
+],
+"Draw your favourite animal from the ark.": [
+"Dessine ton animal préféré de l'arche.",
+"Dibuja tu animal favorito del arca.",
+"Desenhe seu animal favorito da arca."
+],
+"Help set the table. Helping is a way of loving.": [
+"Aide à mettre la table. Aider, c'est une façon d'aimer.",
+"Ayuda a poner la mesa. Ayudar es una forma de amar.",
+"Ajude a pôr a mesa. Ajudar é um jeito de amar."
+],
+"Say thank you to someone for one thing they did today.": [
+"Dis merci à quelqu'un pour une chose qu'il a faite aujourd'hui.",
+"Dale las gracias a alguien por algo que hizo hoy.",
+"Agradeça a alguém por algo que fez hoje."
+],
+"Hop like a frog 10 times, then drink some water.": [
+"Saute comme une grenouille 10 fois, puis bois un peu d'eau.",
+"Salta como una rana 10 veces y luego bebe agua.",
+"Pule como um sapo 10 vezes e depois beba água."
+],
+"Ask a grown-up, then go outside for 5 minutes. Find a seed, a stone and a leaf.": [
+"Demande à un adulte, puis sors 5 minutes. Trouve une graine, un caillou et une feuille.",
+"Pide permiso a un adulto y sal 5 minutos. Busca una semilla, una piedra y una hoja.",
+"Peça a um adulto e saia por 5 minutos. Encontre uma semente, uma pedra e uma folha."
+],
+"Noah built with care. Build the tallest tower you can from safe things at home.": [
+"Noé a construit avec soin. Construis la plus haute tour possible avec des objets sans danger.",
+"Noé construyó con cuidado. Construye la torre más alta que puedas con cosas seguras de casa.",
+"Noé construiu com cuidado. Construa a torre mais alta que puder com coisas seguras de casa."
+],
+"Do one kind thing without being asked.": [
+"Fais une bonne action sans qu'on te le demande.",
+"Haz algo bondadoso sin que te lo pidan.",
+"Faça algo bondoso sem ninguém pedir."
+],
+"Look at the sky. Draw the shapes of the clouds you see.": [
+"Regarde le ciel. Dessine la forme des nuages que tu vois.",
+"Mira el cielo. Dibuja las formas de las nubes que veas.",
+"Olhe para o céu. Desenhe as formas das nuvens que você vê."
+],
+"Tell someone the story you just played, in your own words.": [
+"Raconte à quelqu'un l'histoire que tu viens de jouer, avec tes mots.",
+"Cuenta a alguien con tus palabras la historia que acabas de jugar.",
+"Conte a alguém, com suas palavras, a história que você acabou de jogar."
+],
+"Learn this by heart and say it to a grown-up: Be ye kind one to another.": [
+"Apprends par cœur et récite à un adulte : Soyez bons les uns envers les autres.",
+"Aprende de memoria y dilo a un adulto: Sed los unos con los otros benignos.",
+"Decore e diga a um adulto: Sede bondosos uns com os outros."
+],
+"Throw and catch a soft ball 20 times.": [
+"Lance et rattrape une balle molle 20 fois.",
+"Lanza y atrapa una pelota blanda 20 veces.",
+"Jogue e pegue uma bola macia 20 vezes."
+],
+"Water a plant, or help in the garden.": [
+"Arrose une plante ou aide au jardin.",
+"Riega una planta o ayuda en el jardín.",
+"Regue uma planta ou ajude no jardim."
+],
+"Go outside for 10 minutes. Find 3 living things and note what is different about each.": [
+"Sors 10 minutes. Trouve 3 êtres vivants et note ce qui les distingue.",
+"Sal 10 minutos. Busca 3 seres vivos y anota en qué se diferencian.",
+"Saia por 10 minutos. Encontre 3 seres vivos e anote o que há de diferente em cada um."
+],
+"David looked after sheep. Take care of a job at home without being reminded.": [
+"David gardait les moutons. Occupe-toi d'une tâche à la maison sans qu'on te le rappelle.",
+"David cuidaba ovejas. Haz una tarea de casa sin que te lo recuerden.",
+"Davi cuidava de ovelhas. Faça uma tarefa de casa sem ninguém lembrar você."
+],
+"Open a Bible, find Psalm 23 and read it aloud.": [
+"Ouvre une Bible, trouve le Psaume 23 et lis-le à voix haute.",
+"Abre una Biblia, busca el Salmo 23 y léelo en voz alta.",
+"Abra uma Bíblia, encontre o Salmo 23 e leia em voz alta."
+],
+"Write down 3 things you are thankful for.": [
+"Écris 3 choses pour lesquelles tu es reconnaissant.",
+"Escribe 3 cosas por las que das gracias.",
+"Escreva 3 coisas pelas quais você é grato."
+],
+"Ask an older relative about a story from when they were your age.": [
+"Demande à un aîné de ta famille une histoire de quand il avait ton âge.",
+"Pide a un familiar mayor una historia de cuando tenía tu edad.",
+"Peça a um parente mais velho uma história de quando tinha a sua idade."
+],
+"Sketch a map of your street, like a map of an old city.": [
+"Dessine le plan de ta rue, comme la carte d'une ville ancienne.",
+"Dibuja un mapa de tu calle, como el mapa de una ciudad antigua.",
+"Desenhe um mapa da sua rua, como o mapa de uma cidade antiga."
+],
+"Stretch, then run or skip for 5 minutes.": [
+"Étire-toi, puis cours ou saute à la corde 5 minutes.",
+"Estírate y luego corre o salta 5 minutos.",
+"Alongue-se e depois corra ou pule por 5 minutos."
+],
+"Make up a short prayer for a friend who needs help.": [
+"Compose une courte prière pour un ami qui a besoin d'aide.",
+"Inventa una oración corta por un amigo que necesite ayuda.",
+"Faça uma oração curta por um amigo que precisa de ajuda."
+],
+"Take a 10 minute walk without your phone.": [
+"Marche 10 minutes sans ton téléphone.",
+"Camina 10 minutos sin el teléfono.",
+"Caminhe 10 minutos sem o celular."
+],
+"Read the chapter you just played in a Bible. What did the game leave out?": [
+"Lis dans une Bible le chapitre que tu viens de jouer. Qu'est-ce que le jeu n'a pas montré ?",
+"Lee en una Biblia el capítulo que acabas de jugar. ¿Qué dejó fuera el juego?",
+"Leia numa Bíblia o capítulo que você acabou de jogar. O que o jogo deixou de fora?"
+],
+"Message or visit someone who may be lonely.": [
+"Écris ou rends visite à quelqu'un qui se sent peut-être seul.",
+"Escribe o visita a alguien que quizá se sienta solo.",
+"Mande mensagem ou visite alguém que talvez esteja sozinho."
+],
+"Look 20 feet away for a while, stretch your neck and shoulders, and drink water.": [
+"Regarde au loin, à 6 mètres, un moment, étire ta nuque et tes épaules, et bois de l'eau.",
+"Mira a 6 metros durante un rato, estira el cuello y los hombros y bebe agua.",
+"Olhe para um ponto a 6 metros por um tempo, alongue o pescoço e os ombros e beba água."
+],
+"Help cook or clean up a meal.": [
+"Aide à préparer un repas ou à débarrasser.",
+"Ayuda a cocinar o a recoger después de comer.",
+"Ajude a cozinhar ou a arrumar depois de uma refeição."
+],
+"Write three lines: what the story asks of you this week.": [
+"Écris trois lignes : ce que l'histoire te demande cette semaine.",
+"Escribe tres líneas: qué te pide la historia esta semana.",
+"Escreva três linhas: o que a história pede de você nesta semana."
+],
+"Learn one verse by heart and say it to someone.": [
+"Apprends un verset par cœur et récite-le à quelqu'un.",
+"Aprende un versículo de memoria y dilo a alguien.",
+"Decore um versículo e diga-o a alguém."
 ]
 }

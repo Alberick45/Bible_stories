@@ -283,6 +283,10 @@ func _build_main() -> void:
 		screen.set("closable", true)
 		screen.connect("chosen", func() -> void: get_tree().reload_current_scene())
 		add_child(screen)))
+	box.add_child(_button("FOR PARENTS", func() -> void:
+		var screen: CanvasLayer = (load("res://scripts/playtime_screen.gd") as GDScript).new()
+		add_child(screen)
+		screen.call("show_parents")))
 	box.add_child(_button("CREDITS", _open_credits))
 	box.add_child(_button("REPLAY INTRO", func(): get_tree().change_scene_to_file("res://scenes/intro.tscn")))
 	if not OS.has_feature("web"):

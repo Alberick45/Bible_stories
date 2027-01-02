@@ -20,6 +20,21 @@ static func set_setting(name: String, value: int) -> void:
 	c.set_value("settings", name, value)
 	c.save(path)
 
+## Play-time records and limits (playtime.gd): one small dictionary per section.
+static func time_data(section: String) -> Dictionary:
+	var c := _load()
+	var out := {}
+	if c.has_section(section):
+		for k in c.get_section_keys(section):
+			out[k] = c.get_value(section, k)
+	return out
+
+static func save_time(section: String, data: Dictionary) -> void:
+	var c := _load()
+	for k: String in data:
+		c.set_value(section, k, data[k])
+	c.save(path)
+
 ## The profile in use, or 0 when there are none.
 static func active() -> int:
 	return int(_load().get_value("player", "active", 0))
@@ -97,7 +112,7 @@ static func set_profile_age(key: int, band: String) -> void:
 ## Forgets a player on this computer: the profile, its scores and its finished chapters.
 static func remove_profile(key: int) -> void:
 	var c := _load()
-	for s: String in ["profile:%d" % key, "score:#%d" % key, "done:#%d" % key]:
+	for s: String in ["profile:%d" % key, "score:#%d" % key, "done:#%d" % key, "time:#%d" % key, "limits:#%d" % key]:
 		if c.has_section(s):
 			c.erase_section(s)
 	if int(c.get_value("player", "active", 0)) == key:

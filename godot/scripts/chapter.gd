@@ -934,6 +934,9 @@ func _break_then_go_on() -> void:
 func _next_beat() -> void:
 	if _ending or game != null:
 		return
+	if get_tree().paused:          # a play-time break is on: timers that were already running must wait for it
+		get_tree().create_timer(0.5).timeout.connect(_next_beat)
+		return
 	if Ages.every() > 0 and _since_game >= Ages.every() and beat_index + 1 < beats.size() and beats[beat_index + 1]["type"] == "narrative":
 		_break_then_go_on()
 		return
