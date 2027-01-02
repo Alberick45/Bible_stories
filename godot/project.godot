@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Bible Game"
+config/icon="res://assets/icon/icon.png"
 run/main_scene="res://scenes/intro.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
@@ -242,3 +243,4 @@ advance={
 [rendering]
 
 anti_aliasing/quality/msaa_3d=2
+textures/vram_compression/import_etc2_astc=true
