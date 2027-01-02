@@ -28,6 +28,7 @@ func build(ch) -> void:
 	ch.water.position.y = 1.3
 	ch.trees_root.visible = false
 	ch.fauna_root.visible = false
+	_air(ch, false)          # no dust and no butterflies before there is anything alive
 	if ch.grass_mi:
 		ch.grass_mi.visible = false
 		ch.grass_mat.set_shader_parameter("grow", 0.0)
@@ -37,6 +38,11 @@ func build(ch) -> void:
 		t.scale = Vector3.ONE * 0.001
 	for a in ch.fauna_root.get_children():
 		a.scale = Vector3.ONE * 0.001
+
+func _air(ch: Node, on: bool) -> void:
+	for c: Node in ch.player.get_children():
+		if c.is_in_group("air_life"):
+			(c as Node3D).visible = on
 
 func on_beat(ch, _i: int, b: Dictionary) -> void:
 	if b["type"] != "narrative":
@@ -78,6 +84,7 @@ func on_beat(ch, _i: int, b: Dictionary) -> void:
 		ch.hud.show_day("DAY FIVE", "Fish of the sea, and birds of the air")
 		ch.lake.visible = true
 		ch.fauna_root.visible = true
+		_air(ch, true)
 		for a in ch.fauna_root.get_children():
 			a.visible = a.is_bird
 		_grow(ch, ch.fauna_root.get_children().filter(func(a): return a.is_bird), 3.0)

@@ -138,6 +138,7 @@ static func _cloud(on: Node3D, amount: int, mesh: Mesh, box: Vector3, height: fl
 	p.draw_pass_1 = mesh
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.position.y = height
+	p.add_to_group("air_life")          # so a story can keep the air empty until there is life in it
 	on.add_child(p)
 
 static func _speck(col: Color, size: float, glow: float) -> SphereMesh:
