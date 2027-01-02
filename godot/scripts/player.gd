@@ -220,6 +220,12 @@ func _physics_process(delta: float) -> void:
 
 func _update_pose(dir: Vector3, speed: float, running: bool, delta: float) -> void:
 	var tilt := 0.0
+	if dir != Vector3.ZERO and movement_enabled:          # walking off ends a gesture or story pose, never a slide
+		if _forced != "":
+			release_anim()
+		elif _action_until > 0.0 and _current_anim != "jump":
+			_action_until = 0.0
+			_current_anim = ""
 	if dir != Vector3.ZERO:
 		var target := atan2(dir.x, dir.z)
 		pivot.rotation.y = lerp_angle(pivot.rotation.y, target, clamp(delta * 12.0, 0.0, 1.0))
