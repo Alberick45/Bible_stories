@@ -30,11 +30,11 @@ func _size() -> Vector2:
 
 func _stick_home() -> Vector2:
 	var s := _size()
-	return Vector2(130.0, s.y - 140.0)
+	return Vector2(350.0, s.y - 265.0)          # clear of the button column and above the story panel
 
 func _jump_rect() -> Rect2:
 	var s := _size()
-	return Rect2(s.x - 150.0, s.y - 150.0, 100.0, 100.0)
+	return Rect2(s.x - 160.0, s.y - 310.0, 100.0, 100.0)
 
 func _paint() -> void:
 	var base := _origin if _stick_id != -1 else _stick_home()

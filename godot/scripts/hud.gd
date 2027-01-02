@@ -92,7 +92,8 @@ func _style(bg: Color, border: Color, radius := 8, margin := 12) -> StyleBoxFlat
 
 func _btn(text: String, cb: Callable, min_w := 0) -> Button:
 	var b := Button.new()
-	b.text = text
+	# a phone has no keyboard, so its buttons do not name keys
+	b.text = text.get_slice("[", 0).strip_edges() if OS.has_feature("mobile") or "--phone" in OS.get_cmdline_user_args() else text
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(min_w, 34)
 	b.add_theme_stylebox_override("normal", _style(Color(0.08, 0.07, 0.11, 0.78), Color(0.85, 0.7, 0.35, 0.55), 6, 8))

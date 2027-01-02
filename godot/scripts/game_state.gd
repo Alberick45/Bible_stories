@@ -1,6 +1,7 @@
 extends Node
 ## Autoload: loads story.json (exported from the web version) and tracks progress.
 
+const PHONE_SCALE := 1.25
 const STORY_PATH := "res://data/story.json"
 const RELEASE_PATH := "res://data/release.json"
 
@@ -65,6 +66,8 @@ var day_minutes := 10         # real minutes for a full day and night (5, 10 or 
 
 func _ready() -> void:
 	preload("res://scripts/cursors.gd").apply(get_tree())
+	if OS.has_feature("mobile") or "--phone" in OS.get_cmdline_user_args():          # bigger words and buttons on a hand-held screen
+		get_tree().root.content_scale_factor = PHONE_SCALE
 	preload("res://scripts/lang.gd").apply()
 	var f :=FileAccess.open(STORY_PATH, FileAccess.READ)
 	if f == null:

@@ -27,8 +27,13 @@ static func label() -> String:
 static func apply(ch: Node) -> void:
 	var q: Array = LEVELS[level() - 1]
 	var view := ch.get_viewport()
-	view.scaling_3d_scale = float(q[0])
-	view.msaa_3d = int(q[1]) as Viewport.MSAA
+	var scale := float(q[0])
+	var smooth := int(q[1])
+	if OS.has_feature("mobile") and level() >= DEFAULT:          # small sharp screens show a soft, jagged picture at once
+		scale = maxf(scale, 0.9)
+		smooth = maxi(smooth, Viewport.MSAA_2X)
+	view.scaling_3d_scale = scale
+	view.msaa_3d = smooth as Viewport.MSAA
 	var sun: DirectionalLight3D = ch.get("sun")
 	if sun != null:
 		sun.shadow_enabled = int(q[2]) > 0
