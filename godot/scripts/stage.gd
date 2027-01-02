@@ -48,7 +48,9 @@ func build(ch: Node, scene: Dictionary) -> void:
 			at = Kit.ground(Vector3(float(p[1]), 0, float(p[2])))
 		if String(p[0]) == "ship" or String(p[0]) == "fish" or String(p[0]) == "sea" or String(p[0]) == "calm":          # afloat, exactly where the scene says
 			at = Vector3(float(p[1]), Kit.Terrain.WATER_LEVEL, float(p[2]))
-		if String(p[0]) == "seal" or String(p[0]) == "star" or String(p[0]) == "stable" or String(p[0]) == "goldstreet" or String(p[0]) == "newcity":          # exactly where the scene says, on the ground
+		if String(p[0]) == "belly":          # the fish is in the sea: its floor rides just above the water
+			at = Vector3(float(p[1]), Kit.Terrain.WATER_LEVEL + 0.8, float(p[2]))
+		if String(p[0]) == "mark" or String(p[0]) == "seal" or String(p[0]) == "star" or String(p[0]) == "stable" or String(p[0]) == "goldstreet" or String(p[0]) == "newcity":          # exactly where the scene says, on the ground
 			at = Kit.ground(Vector3(float(p[1]), 0, float(p[2])))
 		var node := Node3D.new()
 		node.position = at
@@ -69,6 +71,7 @@ func build(ch: Node, scene: Dictionary) -> void:
 		var from := at_place(String(s[0])) + Vector3(float(s[1]), 0, float(s[2]))
 		ch.player.global_position = Kit.ground(from) + Vector3(0, 0.4, 0)
 		ch.player.yaw = Kit.yaw_to(from, at_place(String(s[0])))
+		_air(not _enclosed(String(s[0])))
 	_clear_trees()
 	_wall_in()
 	_roads()
@@ -537,6 +540,7 @@ func _go(key: String, companions: Array) -> void:
 	_ch.player.release_anim()
 	_ch.player.global_position = at
 	_ch.player.velocity = Vector3.ZERO
+	_air(not _enclosed(key))
 	var i := 0
 	for who: String in companions:
 		for n: Node3D in _who(who):
@@ -562,12 +566,32 @@ func _toss(to: Vector3) -> void:
 
 # ------------------------------------------------------------------ the great fish
 
+## Whether a place is shut in from the world (the inside of the fish).
+func _enclosed(key: String) -> bool:
+	var all: Dictionary = spec.get("places", {})
+	return all.has(key) and String((all[key] as Array)[0]) == "belly"
+
+## Butterflies, dust and fireflies drift round the player out of doors only.
+func _air(on: bool) -> void:
+	for c: Node in _ch.player.get_children():
+		if c.is_in_group("air_life"):
+			(c as Node3D).visible = on
+
 ## Hold the player at a spot that a tween moves about, so gravity and swimming leave them be.
 func _carry(tw: Tween, from: Vector3, to: Vector3, secs: float, arc := 0.0) -> void:
 	tw.tween_method(func(t: float) -> void:
 		var p := from.lerp(to, t)
 		p.y += sin(t * PI) * arc
 		_ch.player.global_position = p
+		_ch.player.velocity = Vector3.ZERO
+		, 0.0, 1.0, secs)
+
+## Like _carry, between two places that may themselves be moving.
+func _ride(tw: Tween, from: Callable, to: Callable, secs: float, arc := 0.0) -> void:
+	tw.tween_method(func(t: float) -> void:
+		var a: Vector3 = from.call()
+		var b: Vector3 = to.call()
+		_ch.player.global_position = a.lerp(b, t) + Vector3(0, sin(t * PI) * arc, 0)
 		_ch.player.velocity = Vector3.ZERO
 		, 0.0, 1.0, secs)
 
@@ -585,7 +609,9 @@ func _swallow(fish_key: String, belly_key: String) -> void:
 	holder.visible = true
 	fish.global_position = surface - way * 18.0 + Vector3(0, -7.0, 0)
 	fish.rotation = Vector3(0, atan2(way.x, way.z), 0)
-	_ch.player.yaw = Kit.yaw_to(at, at - way.rotated(Vector3.UP, 0.75) * 10.0)          # turn to see it coming, side on
+	_ch.player.yaw = Kit.yaw_to(at, at - way.rotated(Vector3.UP, 0.5) * 10.0)          # turn to see it coming, looking into its mouth
+	var near: float = _ch.player.cam_distance
+	_ch.player.cam_distance = maxf(near, 10.0)          # stand back: the whole mouth has to be seen
 	var tw: Tween = _ch.create_tween()
 	_carry(tw, player.global_position, at, 0.4)
 	tw.parallel().tween_property(fish, "global_position", surface - way * 13.0 + Vector3(0, -0.2, 0), 1.6).set_trans(Tween.TRANS_SINE)
@@ -596,20 +622,19 @@ func _swallow(fish_key: String, belly_key: String) -> void:
 	tw.parallel().tween_property(fish, "rotation:x", -0.3, 0.8)
 	tw.parallel().tween_property(fish, "global_position", surface - way * 11.0 + Vector3(0, 1.5, 0), 0.8)
 	_carry(tw, at, at, 0.4)
-	tw.tween_property(fish, "global_position", surface - way * 5.5 + Vector3(0, 1.2, 0), 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_method(func(t: float) -> void:
-		player.global_position = at.lerp(at - way * 0.8 + Vector3(0, -0.4, 0), t)
-		_ch.player.velocity = Vector3.ZERO
-		, 0.0, 1.0, 1.3)
-	tw.tween_property(fish.jaw, "rotation:x", 0.0, 0.4)
+	tw.tween_property(fish, "global_position", surface - way * 5.4 + Vector3(0, 1.2, 0), 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_ride(tw, func() -> Vector3: return at, fish.tongue_point, 0.7)          # up onto the tongue
+	_ride(tw, fish.tongue_point, fish.throat_point, 1.2)          # and down the throat
 	tw.tween_callback(func() -> void: player.visible = false)
-	_carry(tw, at, at, 0.5)
+	tw.tween_property(fish.jaw, "rotation:x", 0.0, 1.0).set_trans(Tween.TRANS_SINE)          # gently: nobody is bitten
+	_ride(tw, fish.throat_point, fish.throat_point, 0.5)
 	tw.tween_property(fish, "global_position", surface + way * 5.0 + Vector3(0, -8.0, 0), 1.8).set_ease(Tween.EASE_IN)
 	tw.parallel().tween_property(fish, "rotation:x", 0.45, 1.8)
 	await tw.finished
 	await _go(belly_key, [])
 	holder.visible = false
 	player.visible = true
+	_ch.player.cam_distance = near
 	_ch.player.movement_enabled = could_move
 
 func _spit(fish_key: String, land_key: String) -> void:
@@ -639,11 +664,11 @@ func _spit(fish_key: String, land_key: String) -> void:
 	fish.global_position = holder.position - way * 10.0 + Vector3(0, -7.0, 0)
 	fish.rotation = Vector3(0, atan2(way.x, way.z), 0)
 	player.visible = false
+	_air(true)
 	var seat := land + way * 2.0          # a step inland, looking back at the sea
 	_ch.player.global_position = seat
 	_ch.player.yaw = Kit.yaw_to(seat, holder.position + way.rotated(Vector3.UP, PI / 2.0) * 7.0)
 	_ch.hud.fade_in(0.9)
-	var mouth := holder.position + way * 6.5 + Vector3(0, 0.4, 0)
 	var tw: Tween = _ch.create_tween()
 	_carry(tw, seat, seat, 1.0)
 	tw.parallel().tween_property(fish, "global_position", holder.position + Vector3(0, 1.0, 0), 1.8).set_trans(Tween.TRANS_SINE)
@@ -654,7 +679,8 @@ func _spit(fish_key: String, land_key: String) -> void:
 		player.visible = true
 		_ch.player.force_anim("jump", 0.1)
 		Sfx.play_thunder(_ch))
-	_carry(tw, mouth, land, 1.5, 4.0)
+	_ride(tw, fish.throat_point, fish.tongue_point, 0.6)          # out of the throat, along the tongue
+	_ride(tw, fish.tongue_point, func() -> Vector3: return land, 1.2, 1.4)          # and out of the open mouth
 	tw.tween_callback(_ch.player.release_anim)
 	tw.tween_property(fish.jaw, "rotation:x", 0.0, 0.8)
 	tw.tween_property(fish, "global_position", holder.position - way * 12.0 + Vector3(0, -8.0, 0), 2.5).set_ease(Tween.EASE_IN)
@@ -1005,7 +1031,7 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 			flesh.roughness = 0.5
 			var sm := SphereMesh.new()
 			sm.radius = 11.0
-			sm.height = 16.0
+			sm.height = 26.0
 			var shell := MeshInstance3D.new()
 			shell.mesh = sm
 			shell.material_override = flesh
@@ -1016,14 +1042,22 @@ func _piece(n: Node3D, kind: String, o: Dictionary) -> void:
 			breath.tween_property(shell, "scale", Vector3.ONE, 2.2).set_trans(Tween.TRANS_SINE)
 			Roads.segments.append([Vector2(n.position.x, n.position.z), Vector2(n.position.x, n.position.z), 12.0])          # nothing grows in here
 			var floor_disc := CylinderMesh.new()
-			floor_disc.top_radius = 10.4
-			floor_disc.bottom_radius = 10.4
+			floor_disc.top_radius = 11.0
+			floor_disc.bottom_radius = 11.0
 			floor_disc.height = 0.1
 			var tongue := MeshInstance3D.new()
 			tongue.mesh = floor_disc
 			tongue.material_override = Props.mat(Color("7a3038"), 0.4)
 			tongue.position.y = 0.04
 			n.add_child(tongue)
+			# closed all round: solid walls, roof and floor, so neither Jonah nor the camera can get outside
+			for k in 24:
+				var turn := TAU * k / 24.0
+				Props.solid(n, Vector3(2.5, 14.0, 0.6), Vector3(sin(turn) * 9.0, 7.0, cos(turn) * 9.0))
+				(n.get_child(n.get_child_count() - 1) as Node3D).rotation.y = turn
+			Props.solid(n, Vector3(20.0, 0.6, 20.0), Vector3(0, 11.0, 0))
+			Props.solid(n, Vector3(20.0, 0.6, 20.0), Vector3(0, -0.3, 0))
+			Kit.Terrain.platforms.append({"x0": n.position.x - 9.0, "x1": n.position.x + 9.0, "z0": n.position.z - 9.0, "z1": n.position.z + 9.0, "y": n.position.y})
 			for k in 6:          # the great ribs: unbroken arches, one behind another
 				var bone := Props.mat(Color("d9b9a8").darkened(k % 2 * 0.15), 0.6)
 				for i in 16:
